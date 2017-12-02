@@ -8,12 +8,12 @@ Features:
 
 * 8 triggers with pitch, number of pulses, slide and skip parameters
 * Each trig has its own gate mode :
-- closed 0.0V on pulses
-- first pulse open 10.0V then closed
-- each pulse open according to gate time setting
-- fully open
-- fully open passing Gate 1 input (you can send gates or audio :) )
-- fully open passing Gate 2 input
+    - closed 0.0V on pulses
+    - first pulse opened 10.0V then closed
+    - each pulse opened according to gate time setting
+    - fully opened
+    - fully opened passing Gate 1 input (you can send gates or audio :) )
+    - fully opened passing Gate 2 input
 * Up to 16 steps pattern
 * 5 play modes : forward, backward, ping-pong, random, random neighbor
 * 2 count modes : steps and pulses
@@ -26,15 +26,15 @@ OUAIve is no more a simple sample player ...
 
 Features:
 * TRIG Mode :
-sample start position CV controlled
-sample play rate CV controlled x0.5 to x10. No time stretching just vinyl like speed change
+    - sample start position CV controlled
+    - sample play rate CV controlled x0.5 to x10. No time stretching just vinyl like speed change
 * GATE Mode :
-free control on play head
+    - free control on play head
 * SLICE Mode :
-up to 128 slices CV controlled (I know 128 is a little bit too much but can lead to produce strange sounds)
-3 slice play modes => forward, backward and repeat. CV controlled
-sample play rate CV controlled x0.5 to bla bla bla ...
-slice index selection follows triggers but can be overridden by "POS"
+    - up to 128 slices CV controlled (I know 128 is a little bit too much but can lead to produce strange sounds)
+    - 3 slice play modes => forward, backward and repeat. CV controlled
+    - sample play rate CV controlled x0.5 to bla bla bla ...
+    - slice index selection follows triggers but can be overridden by "POS"
 
 # ChUTE
 
@@ -51,8 +51,8 @@ ACnE is a very simple and compact patch bay/mixer. 16 in x 8 out. For a faster p
 # MOiRE
 
 Just 16 scenes of 16 CV controllers and a fader to morph between them. All outputs can be switched between -5v/+5v and 0v/10v. Last addition, CV control of Fader and scenes. Each control can be switched between two modes:
-Morph the value of the control will be rescaled all along fader movements
-Target the value of the control will be updated only when the fader reaches the highest value
+- Morph the value of the control will be rescaled all along fader movements
+- Target the value of the control will be updated only when the fader reaches the highest value
 
 # vOId
 
