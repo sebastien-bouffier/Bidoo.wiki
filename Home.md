@@ -50,9 +50,9 @@ ACnE is a very simple and compact patch bay/mixer. 16 in x 8 out. For a faster p
 
 # MOiRE
 
-Just 16 scenes of 16 CV controllers and a fader to morph between them. All outputs can be switched between -5v/+5v and 0v/10v. Last addition, CV control of Fader and scenes. Each control can be switched between two modes:
-- Morph the value of the control will be rescaled all along fader movements
-- Target the value of the control will be updated only when the fader reaches the highest value
+Just 16 scenes of 16 CV controllers and a fader to morph between them. All outputs can be switched between -5v/+5v and 0v/10v. Each control can be switched between two modes (click on the little light at the bottom right of each button to toggle, default is Morph):
+- Morph = light off -> the value of the control will be rescaled all along fader movements
+- Target = light on -> the value of the control will be updated only when the fader reaches the highest value
 
 # vOId
 
