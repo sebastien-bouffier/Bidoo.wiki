@@ -54,6 +54,10 @@ Just 16 scenes of 16 CV controllers and a fader to morph between them. All outpu
 - Morph = light off -> the value of the control will be rescaled all along fader movements
 - Target = light on -> the value of the control will be updated only when the fader reaches the highest value
 
+# lATe
+
+Takes a clock in input and applies a delay on even ticks to create swing. Reset set the next tick of the incoming clock to odd.
+
 # vOId
 
 vOId is the ultimate mastering tool for Rack. Once plugged in your Rack you gonna sound FAAAAT. Picture is taken from a very good LP of TERA MELOS.
