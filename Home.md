@@ -58,6 +58,11 @@ Just 16 scenes of 16 CV controllers and a fader to morph between them. All outpu
 
 Takes a clock in input and applies a delay on even ticks to create swing. Reset set the next tick of the incoming clock to odd.
 
+# ForK 
+
+ForK is an oscillator based on a particular approach of formant synthesis.
+It is the first attempt of an adaptation of Paul Sernine and Doc Rochebois's work (http://www.musicdsp.org/pdf/musicdsp.pdf). Warning this model creates DC offset at high frequencies. Vowels sounds are more fun at low and mid frequencies. You can tweak frequency F and gain G on 4 bands. Presets button lets you hear typical french vowels settings.
+
 # vOId
 
 vOId is the ultimate mastering tool for Rack. Once plugged in your Rack you gonna sound FAAAAT. Picture is taken from a very good LP of TERA MELOS.
