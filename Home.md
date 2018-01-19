@@ -2,7 +2,7 @@ Hello and welcome on bId°°'s wiki!!
 
 # dTrOY
 
-dTrOY is a single line sequencer but with nice features inspired by Metropolis hardware sequencer. dTrOy = Detroit + Toy ...
+dTrOY is a single line sequencer but with nice features inspired by Roland 185, DU-SEQ, Metropolis hardware sequencers. dTrOy = Detroit + Toy ...
 
 Features:
 
@@ -14,27 +14,30 @@ Features:
     - fully opened
     - fully opened passing Gate 1 input (you can send gates or audio :) )
     - fully opened passing Gate 2 input
-* Up to 16 steps pattern
+* Up to 16 steps per pattern
 * 5 play modes : forward, backward, ping-pong, random, random neighbor
 * 2 count modes : steps and pulses
 * Scale quantization and root note
 * Sync & reset sequencer
+* 16 patterns
 
 # OUAIve
 
-OUAIve is no more a simple sample player ...
+OUAIve is a sample player ...
 
 Features:
 * TRIG Mode :
-    - sample start position CV controlled
+    - sample start position CV controlled by POS
+- play triggered by TRIG CV
     - sample play rate CV controlled x0.5 to x10. No time stretching just vinyl like speed change
 * GATE Mode :
-    - free control on play head
+    - free control on play head by CV on POS
+- play opened by GATE
 * SLICE Mode :
     - up to 128 slices CV controlled (I know 128 is a little bit too much but can lead to produce strange sounds)
     - 3 slice play modes => forward, backward and repeat. CV controlled
     - sample play rate CV controlled x0.5 to bla bla bla ...
-    - slice index selection follows triggers but can be overridden by "POS"
+    - slice index selection follows triggers but can be overridden by POS
 
 # ChUTE
 
@@ -58,10 +61,22 @@ Just 16 scenes of 16 CV controllers and a fader to morph between them. All outpu
 
 Takes a clock in input and applies a delay on even ticks to create swing. Reset set the next tick of the incoming clock to odd.
 
+# TiARE
+
+TiARE is a phase distortion oscillator based on VCO1 meaning that you have 4 the same 4 waves but you can modify how they are generated within each cycle. By default the phase is linear meaning that oscillators behave as VCO1 but if you speed up or slow down the phase in a part of the cycle then you will morph the waveform accordingly.
+
+# clACos
+
+It is a phase distortion oscillator like TiARE but here you have only one output and each cycle is split in 4 parts. You can choose your wave form and phase distortion per part.
+
 # ForK 
 
 ForK is an oscillator based on a particular approach of formant synthesis.
 It is the first attempt of an adaptation of Paul Sernine and Doc Rochebois's work (http://www.musicdsp.org/pdf/musicdsp.pdf). Warning this model creates DC offset at high frequencies. Vowels sounds are more fun at low and mid frequencies. You can tweak frequency F and gain G on 4 bands. Presets button lets you hear typical french vowels settings.
+
+# bAR
+
+Is a peak compressor showing 300ms and 100ms RMS of the signal.
 
 # vOId
 
