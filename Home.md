@@ -28,14 +28,14 @@ OUAIve is a sample player ...
 Features:
 * TRIG Mode :
     - sample start position CV controlled by POS
-- play triggered by TRIG CV
+    - play triggered by TRIG CV
     - sample play rate CV controlled x0.5 to x10. No time stretching just vinyl like speed change
 * GATE Mode :
     - free control on play head by CV on POS
-- play opened by GATE
+    - play opened by GATE CV
 * SLICE Mode :
     - up to 128 slices CV controlled (I know 128 is a little bit too much but can lead to produce strange sounds)
-    - 3 slice play modes => forward, backward and repeat. CV controlled
+    - 3 slices play modes => forward, backward and repeat. CV controlled
     - sample play rate CV controlled x0.5 to bla bla bla ...
     - slice index selection follows triggers but can be overridden by POS
 
@@ -63,7 +63,7 @@ Takes a clock in input and applies a delay on even ticks to create swing. Reset 
 
 # TiARE
 
-TiARE is a phase distortion oscillator based on VCO1 meaning that you have 4 the same 4 waves but you can modify how they are generated within each cycle. By default the phase is linear meaning that oscillators behave as VCO1 but if you speed up or slow down the phase in a part of the cycle then you will morph the waveform accordingly.
+TiARE is a phase distortion oscillator based on VCO1 meaning that you have the same 4 waves but you can modify how they are generated within each cycle. By default the phase is linear meaning that oscillators behave as VCO1 but if you speed up or slow down the phase in a part of the cycle then you will morph the waveform accordingly. You can shape manually the phase curve or automate it by X and Y CVs.
 
 # clACos
 
@@ -76,7 +76,21 @@ It is the first attempt of an adaptation of Paul Sernine and Doc Rochebois's wor
 
 # bAR
 
-Is a peak compressor showing 300ms and 100ms RMS of the signal.
+Is a stereo peak compressor showing 300ms and 100ms RMS of the signal. Nothing really crazy, controls are standards..
+
+# lIMbO
+
+Is 4th order stereo LP ladder filter. By default the model is linear, in that case GAIN is an output gain to compensate global signal energy loss at high resonance. If you switch to non linear, a non linear tanh() function is applied to the signal in each stage and GAIN becomes the gain factor of that function.
+
+# pErCO
+
+Is simple LP,BP,HP filter.
+
+# ziNC
+
+Is a 16 bands vocoder. A and D stands for attack and decay of the envelope follower. MOD CAR and OUT are gain stages for each path.
+
+
 
 # vOId
 
