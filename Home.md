@@ -21,6 +21,10 @@ Features:
 * Sync & reset sequencer
 * 16 patterns
 
+# bordL
+
+bordL is based on dTrOY but it is a little bit more powerful. I have removed the sliders to put more controls. So from top to bottom, you have big pitch knobs and little random pitch knobs. Then you have a secondary CV line that is linked to the "V" output with a line of big knobs for value (not quantized .. continuous voltage) and a line with small knobs for randomness. You can use that line to animate an accent or what you want. The gate controls have small buttons to setup the probability for the gate to be opened at 100% or closed at 0%.
+
 # OUAIve
 
 OUAIve is a sample player ...
