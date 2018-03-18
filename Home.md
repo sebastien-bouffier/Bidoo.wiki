@@ -53,7 +53,7 @@ dUKe is a simple but very efficient 4 x CV controller. Yo can choose between -5V
 
 # ACnE
 
-ACnE is a very simple and compact patch bay/mixer. 16 in x 8 out. For a faster patching, reset is still the right click on knobs but with ACnE center click set them to their maximum value. You have 16 scenes you can choose from and a copy/paste function that allows you to quickly initialize them. Mute on all outputs, Mute and Solo on all inputs. Main outputs have a dedicated volume control.
+ACnE is a very simple and compact patch bay/mixer. 16 in x 8 out. For a faster patching, reset is still the right click on knobs but with ACnE center click set them to their maximum value. You have 16 scenes you can choose from and a copy/paste function that allows you to quickly initialize them. Mute on all outputs, Mute and Solo on all inputs. Main outputs have a dedicated volume control. Ramp param allows smooth transitions between scenes.
 
 # MOiRE
 
@@ -94,7 +94,13 @@ Is simple LP,BP,HP filter.
 
 Is a 16 bands vocoder. A and D stands for attack and decay of the envelope follower. MOD CAR and OUT are gain stages for each path.
 
+# tOCAnTe
 
+Clock with triplets and measure management.
+
+# cANARd
+
+Is a live sampler. You can chose between two REC modes, the first one each record replaces the previous, the second mode allows to stack samples. You can delete a slice by right clicking the waveform. You can chose between two inputs for Gate or Trig and 3 slice play modes : one shot, repeat and ping pong. 
 
 # vOId
 
