@@ -102,6 +102,10 @@ Clock with triplets and measure management.
 
 Is a live sampler. You can chose between two REC modes, the first one each record replaces the previous, the second mode allows to stack samples. You can delete a slice by right clicking the waveform. You can chose between two inputs for Gate or Trig and 3 slice play modes : one shot, repeat and ping pong. The menu allows you to delete slices and add/remove slice markers. You can load/save samples too.
 
+# antN
+
+mp3/pls/m3u stream player. Put a valid url in the text field and push listen. That's all :)
+
 # vOId
 
 vOId is the ultimate mastering tool for Rack. Once plugged in your Rack you gonna sound FAAAAT. Picture is taken from a very good LP of TERA MELOS.
