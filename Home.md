@@ -1,5 +1,82 @@
 Hello and welcome on bId°°'s wiki!!
 
+# póUPrè 
+
+póUPrè is a 16x sample player.
+When your sample is loaded via the right click menu the red light becomes green.
+You have 16 channels to pick sounds in the sample.
+On each channel you can define the starting point, the length and the speed of the segment picked in the sample.
+You can choose between 2 types of trig behavior:
+    - trig : the segment will be played and then stopped when reaching its length
+    - gate : the segment is read while the trig input is at +10V. If the trig is still activated at +10V when reaching the segment length if loop is enabled the segment will be read again until the trig input is released.
+All ports are polyphonic so you can automate every param with CV with the help of vcv merge modules.
+To connect the output use a vcv split.
+The current version doesn't re-sample the sample when its sample rate is not the same as the engine's one.
+There is no zero crossing algorithm when setting start and length so you might hear some clicks.
+
+# maGma
+
+maGma is a póUPrè with a filter on each channel.
+You can disable the filter or choose between LP, BP and HP.
+LP can be useful to remove or attenuate some clicks.
+
+# zOù MAï
+
+Sequencer.
+
+# bAFIs
+
+Multiband distortion.
+
+# liMonADe
+
+Wavetable synth.
+
+# dFUZE
+
+Reverb based on Freeverb with a pitch sifter in a feedback loop. Quite unstable but can produce nice textures.
+
+# REI
+
+Portage of Gverb.
+
+# EMILE
+
+Image to sound. Load a png via the menu and EMILE reads the picture as a spectrogram. Low frequencies are at the bottom of the picture.
+
+# FFilTr
+
+LP filter using FFT.
+
+# Garçon
+
+Diplays the real time spectrum of the incoming signal.
+
+# HCTIP
+
+Pitch shifter.
+
+# LoURdE
+
+Comparator. If the sum of the 3 weighted inputs is greater than the floor of the output the output sends +10V, if not 0V.
+
+# MS
+
+Mid/Side decoder/encoder
+
+# PeNEqUe
+
+Draw the FFT in order to define your cycle waveform.
+
+# rabBIT
+
+rabBIT is a bit crusher. The left column let you disable bits and the right one reverse bits.
+For example if your current sample is 01100101 if you disable the last bit you obtain 01100100.
+If you reverse the 5th and 6th bits you obtain 01101000.
+Be careful with your monitors it can produce very distorted sounds.
+
+# SIGMA is SIGMA :) it is a merge tool.
+
 # dTrOY
 
 dTrOY is a single line sequencer but with nice features inspired by Roland 185, DU-SEQ, Metropolis hardware sequencers. dTrOy = Detroit + Toy ...
@@ -82,6 +159,10 @@ It is the first attempt of an adaptation of Paul Sernine and Doc Rochebois's wor
 
 Is a stereo peak compressor showing 300ms and 100ms RMS of the signal. Nothing really crazy, controls are standards..
 
+# mINIBar
+
+Is a mono version of bAR
+
 # lIMbO
 
 Is 4th order stereo LP ladder filter. By default the model is linear, in that case GAIN is an output gain to compensate global signal energy loss at high resonance. If you switch to non linear, a non linear tanh() function is applied to the signal in each stage and GAIN becomes the gain factor of that function.
@@ -92,7 +173,7 @@ Is simple LP,BP,HP filter.
 
 # ziNC
 
-Is a 16 bands vocoder. A and D stands for attack and decay of the envelope follower. MOD CAR and OUT are gain stages for each path.
+Is a 16 bands vocoder. A and D stands for the attack and decay of the envelope follower. MOD CAR and OUT are gain stages for each channel.
 
 # tOCAnTe
 
@@ -100,7 +181,7 @@ Clock with triplets and measure management.
 
 # cANARd
 
-Is a live sampler. You can chose between two REC modes, the first one each record replaces the previous, the second mode allows to stack samples. You can delete a slice by right clicking the waveform. You can chose between two inputs for Gate or Trig and 3 slice play modes : one shot, repeat and ping pong. The menu allows you to delete slices and add/remove slice markers. You can load/save samples too.
+Is a live sampler. You can chose between two REC modes, the first one each record replaces the previous, the second mode allows to stack samples. You can delete a slice by right clicking the waveform. You can chose between two inputs for Gate or Trig and 3 slice play modes : one shot, repeat and ping pong. The menu allows you to delete slices and add/remove slice markers. You can load/save samples too. You can split the sample with transient detection via the right click menu and set the sensitivity with the little knob under the EOC (End Of Cycle) output.
 
 # antN
 
