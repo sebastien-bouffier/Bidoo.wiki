@@ -34,11 +34,13 @@ Multiband distortion.
 
 # liMonADe
 
-![liMonADe](https://github.com/sebastien-bouffier/Bidoo/blob/v1.0/images/limo.png)
+<p align="center">
+   <img src="https://github.com/sebastien-bouffier/Bidoo/blob/v1.0/images/limo.png"/>
+</p>
 
-liMonADe is a wavetable oscillator.
+liMonADe wavetable oscillator.
 
-Its oscillator can read up to 256 wave cycles (that I call frames) of 2048 samples each.
+liMonADe's wavetable can store up to 256 wave cycles (that I call frames) of 2048 samples each.
 
 You can design your own wave cycles by setting their frequencies magnitude and phase or you can import ready to run wavetables.
 
