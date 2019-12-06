@@ -34,11 +34,33 @@ Multiband distortion.
 
 # liMonADe
 
-Wavetable synth.
+![liMonADe](https://github.com/sebastien-bouffier/Bidoo/blob/v1.0/images/limo.png)
+
+liMonADe is a wave table oscillator.
+
+Its oscillator can read up to 256 wave cycles (that I call frames) of 2048 samples each.
+
+You can design your own wave cycles by setting their frequencies magnitude and phase or you can import ready to run wave tables.
+
+1) Those three buttons allows you to toggle on/off the 3D display (12), the edited wave cycle display (2) and the played wave cycle display (2).
+
+2) The edited and played wave cycles can be displayed on top of the spectrum management window.
+
+3) The spectrum management window allows you to modify magnitude and phase of each partial of the edited wave cycle. Each time you change a parameter in this window the selected wave cycle is updated accordingly. You can edit high frequencies with the help of the horizontal scroll bar on the bottom of the window.
+
+In the picture above the wave table contains 5 wave cycles, the edited wave cycle is the first one, displayed in green in the 3D view (12) and in the 2D view (2), and the played one is the fourth, displayed in red in (12) and (2). In order to select the edited wave cycle use the green button (4). In order to select the played wave cycle use the red button (13).
+
+4) Edited wave cycle selection button
+
+5) This text box allows you to change the default number of samples per wave cycle used when opening ready made wave tables. Most part of the free wave tables available are made of 2048 samples length wave cycles. If your wave table is made of 1024 samples wave cycles for example you have to change that value before opening the wave table. When reading the file liMonADe will split the file in n x 1024 samples wave cycles and interpolate them on the 2048 samples available per frame. In our example if you don't change the number of samples you will see two wave cycles per frame.
+
+6) In order of appearance, the first button stands for opening wave tables, the second one for opening pictures (png) and the last one for opening a single wave cycle.
+
+
 
 # dFUZE
 
-Reverb based on Freeverb with a pitch sifter in a feedback loop. Quite unstable but can produce nice textures.
+Reverb based on Freeverb with a pitch sifter in the feedback loop. Quite unstable but can produce nice textures.
 
 # REI
 
