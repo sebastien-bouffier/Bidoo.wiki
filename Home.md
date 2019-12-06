@@ -7,10 +7,13 @@ When your sample is loaded via the right click menu the red light becomes green.
 You have 16 channels to pick sounds in the sample.
 On each channel you can define the starting point, the length and the speed of the segment picked in the sample.
 You can choose between 2 types of trig behavior:
-    - trig : the segment will be played and then stopped when reaching its length
-    - gate : the segment is read while the trig input is at +10V. If the trig is still activated at +10V when reaching the segment length if loop is enabled the segment will be read again until the trig input is released.
+* trig : the segment will be played and then stopped when reaching its length
+* gate : the segment is read while the trig input is at +10V. If the trig is still activated at +10V when reaching the segment length if loop is enabled the segment will be read again until the trig input is released.
+
 All ports are polyphonic so you can automate every param with CV with the help of vcv merge modules.
+
 To connect the output use a vcv split.
+
 The current version doesn't re-sample the sample when its sample rate is not the same as the engine's one.
 There is no zero crossing algorithm when setting start and length so you might hear some clicks.
 
@@ -18,6 +21,7 @@ There is no zero crossing algorithm when setting start and length so you might h
 
 maGma is a póUPrè with a filter on each channel.
 You can disable the filter or choose between LP, BP and HP.
+
 LP can be useful to remove or attenuate some clicks.
 
 # zOù MAï
