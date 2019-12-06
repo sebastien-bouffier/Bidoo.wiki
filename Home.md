@@ -36,27 +36,41 @@ Multiband distortion.
 
 ![liMonADe](https://github.com/sebastien-bouffier/Bidoo/blob/v1.0/images/limo.png)
 
-liMonADe is a wave table oscillator.
+liMonADe is a wavetable oscillator.
 
 Its oscillator can read up to 256 wave cycles (that I call frames) of 2048 samples each.
 
-You can design your own wave cycles by setting their frequencies magnitude and phase or you can import ready to run wave tables.
+You can design your own wave cycles by setting their frequencies magnitude and phase or you can import ready to run wavetables.
 
 1) Those three buttons allows you to toggle on/off the 3D display (12), the edited wave cycle display (2) and the played wave cycle display (2).
 
-2) The edited and played wave cycles can be displayed on top of the spectrum management window.
+2) The edited and played wave cycles are drawn on top of the spectrum management window.
 
-3) The spectrum management window allows you to modify magnitude and phase of each partial of the edited wave cycle. Each time you change a parameter in this window the selected wave cycle is updated accordingly. You can edit high frequencies with the help of the horizontal scroll bar on the bottom of the window.
+3) The spectrum management window allows you to modify magnitude and phase for each partial of the edited wave cycle. Each time you change a parameter in this window the selected wave cycle is updated accordingly. You can edit high frequencies with the help of the horizontal scroll bar on the bottom of the window.
 
-In the picture above the wave table contains 5 wave cycles, the edited wave cycle is the first one, displayed in green in the 3D view (12) and in the 2D view (2), and the played one is the fourth, displayed in red in (12) and (2). In order to select the edited wave cycle use the green button (4). In order to select the played wave cycle use the red button (13).
+In the picture above the wavetable contains 5 wave cycles, the edited wave cycle is the first one, displayed in green in the 3D view (12 note that you can rotate the view) and in the 2D view (2), and the played one is the fourth, displayed in red in (12) and (2). In order to select the edited wave cycle use the green button (4). In order to select the played wave cycle use the red button (13).
 
 4) Edited wave cycle selection button
 
 5) This text box allows you to change the default number of samples per wave cycle used when opening ready made wave tables. Most part of the free wave tables available are made of 2048 samples length wave cycles. If your wave table is made of 1024 samples wave cycles for example you have to change that value before opening the wave table. When reading the file liMonADe will split the file in n x 1024 samples wave cycles and interpolate them on the 2048 samples available per frame. In our example if you don't change the number of samples you will see two wave cycles per frame.
 
-6) In order of appearance, the first button stands for opening wave tables, the second one for opening pictures (png) and the last one for opening a single wave cycle.
+6) From left to right the first button opens ready to run wavetables. liMonADe split the wav file into n (256 max) wave cycles according to "frame length" definition in (5). The second button opens picture files with .png extension. In that situation liMonADe uses contrast to create the wavetable. The last button opens a wav file and write it in the current wave cycle. If no frame exists a frame is created.
 
+7) Those buttons are morphing functions. If the number of frames is less than 256 liMonADe can insert frames between the loaded or created ones. The first morphing is a simple linear interpolation of the samples between frames. The second one is a linear interpolation of magnitudes and phases between frames. The third performs the linear interpolation of the magnitudes between frames but keeps the phase of the first frame constant for all other frames (constant phase morphing). The last button removes all the interpolated frames.
 
+8) The first button normalizes every frame of the wavetable. The second one removes the DC offset of all frames. The third one normalize the wavetable i.e. the maximum gain is searched across the entire wavetable and shared with all frames, instead of the first button that searches the maximum for each frame. The last button normalize the current edited frame.
+
+9) If the wave cycles are not perfectly looped it may produce some unwanted clicks. The first button applies a window on every frames of the wavetable, it is a kind of fade in and fade out. The second one performs an average on the last samples of both sides of every frame. Both following buttons do the same thing on the edited frame.
+
+10) Those controls allow you to add and remove frames.
+
+11) liMonADe can activate up to 3 oscillators slightly de-tuned to create an unison. The number of "active voices" is displayed in the bottom right of the 3D view in (12). RNG is the range between the oscillators.
+
+12) The 3D view.
+
+13) The button to chose the played wave cycle in the wavetable, in red in (12) and (2).
+
+14) Sampling. The button on top records the signal into the entire wavetable and the one below into the edited frame.
 
 # dFUZE
 
