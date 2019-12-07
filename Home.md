@@ -1,8 +1,20 @@
 Hello and welcome on bId°°'s wiki!!
 
+# oAï
+
+It is a sample player with 16 channels (one sample per channel).
+Each channel has its own sample, and the same parameters as maGma.
+
+# maGma
+
+maGma is a póUPrè with a filter on each channel.
+You can disable the filter or choose between LP, BP and HP.
+
+LP can be useful to remove or attenuate some clicks.
+
 # póUPrè 
 
-póUPrè is a 16x sample player.
+póUPrè is a 16x single sample player.
 When your sample is loaded via the right click menu the red light becomes green.
 You have 16 channels to pick sounds in the sample.
 On each channel you can define the starting point, the length and the speed of the segment picked in the sample.
@@ -16,13 +28,6 @@ To connect the output use a vcv split.
 
 The current version doesn't re-sample the sample when its sample rate is not the same as the engine's one.
 There is no zero crossing algorithm when setting start and length so you might hear some clicks.
-
-# maGma
-
-maGma is a póUPrè with a filter on each channel.
-You can disable the filter or choose between LP, BP and HP.
-
-LP can be useful to remove or attenuate some clicks.
 
 # zOù MAï
 
