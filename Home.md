@@ -33,6 +33,12 @@ There is no zero crossing algorithm when setting start and length so you might h
 
 Sequencer.
 
+Actions toolbox:
+First row contains actions for patterns so in order of appearance COPY, PASTE, CLEAR, RAND and FULL RAND.
+Second row contains the same actions for trigs. The third and fourth rows are dedicated to tracks with the same actions on the first row and the second row stands for moving all trigs of the track right, then left, up (push trigs one semitone upward) and down (push trigs one semitone downward).
+For a trig, RAND randomizes its active status and its pitch, FULL RAND randomize its pulse count too.
+For a track , RAND randomizes its length, its read mode (forward, backward etc ...) and applies a RAND on its trigs and FULL RAND randomizes its speed too and applies a FULL RAND on its trigs. For patterns RAND and FULL RAND are applied on all tracks of the current pattern.
+
 # bAFIs
 
 Multiband distortion.
