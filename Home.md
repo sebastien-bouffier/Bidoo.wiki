@@ -247,3 +247,7 @@ mp3/pls/m3u stream player. Put a valid url in the text field and push listen. Th
 # vOId
 
 vOId is the ultimate mastering tool for Rack. Once plugged in your Rack you gonna sound FAAAAT. Picture is taken from a very good LP of TERA MELOS.
+
+# fREIN
+
+Tape stop module. Quite simple.
