@@ -1,15 +1,25 @@
 Hello and welcome on bId°°'s wiki!!
 
+# πlOT
+
+πlOT is an evolution of MOiRE. Some controls have been added to select scenes (left right and random *).
+You have direct access saving, randomizing and full randomizing (control types) for both scenes.
+Each control has 3 behaviors available. In Blue mode the control follows the MORPH control between both scenes.
+In Yellow mode the control jumps to the target value when MORPH is zero or full.
+Green mode generates a gate whose length is defined by the value of the control.
+Each control can navigate between 0V/10V or -5V/5V.
+πlOT can navigate by itself thru the 16 scenes when triggered. You can define the speed of the MORPH automation and the way πlOT chooses scenes.
+WAIT defines if min and max of MORPH must be reached in order to choose the next scene.
+
 # oAï
 
 It is a sample player with 16 channels (one sample per channel).
-Each channel has its own sample, and the same parameters as maGma.
+Each channel has its own sample and the same parameters as maGma.
 
 # maGma
 
 maGma is a póUPrè with a filter on each channel.
 You can disable the filter or choose between LP, BP and HP.
-
 LP can be useful to remove or attenuate some clicks.
 
 # póUPrè 
