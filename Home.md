@@ -5,7 +5,7 @@ Hello and welcome on bId°°'s wiki!!
 πlOT is an evolution of MOiRE. Some controls have been added to select scenes (left right and random *).
 You have direct access saving, randomizing and full randomizing (control types) for both scenes.
 Each control has 3 behaviors available. In Blue mode the control follows the MORPH control between both scenes.
-In Yellow mode the control jumps to the target value when MORPH is zero or full.
+In Yellow mode the control jumps to the target value when MORPH is min or max.
 Green mode generates a gate whose length is defined by the value of the control.
 Each control can navigate between 0V/10V or -5V/5V.
 πlOT can navigate by itself thru the 16 scenes when triggered. You can define the speed of the MORPH automation and the way πlOT chooses scenes.
