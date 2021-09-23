@@ -11,6 +11,8 @@ Each control can navigate between 0V/10V or -5V/5V.
 πlOT can navigate by itself thru the 16 scenes when triggered. You can define the speed of the MORPH automation and the way πlOT chooses scenes.
 WAIT defines if min and max of MORPH must be reached in order to choose the next scene.
 
+You can override scenes values by moving controls directly while morphing. In order to let the control follow the morphing again you have to click on the morph button, so all the overridden controls will be automatically morphed again.
+
 # oAï
 
 It is a sample player with 16 channels (one sample per channel).
