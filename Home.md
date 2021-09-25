@@ -2,8 +2,9 @@ Hello and welcome on bId°°'s wiki!!
 
 # πlOT
 
-πlOT is an evolution of MOiRE. Some controls have been added to select scenes (left right and random *).
-You have direct access saving, randomizing and full randomizing (control types) for both scenes.
+πlOT is an evolution of MOiRE. 
+Controls have been added to select scenes (left right and random *).
+You have direct access to saving, randomizing and full randomizing (control types) for both scenes.
 Each control has 3 behaviors available. In Blue mode the control follows the MORPH control between both scenes.
 In Yellow mode the control jumps to the target value when MORPH is min or max.
 Green mode generates a gate whose length is defined by the value of the control.
