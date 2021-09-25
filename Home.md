@@ -5,12 +5,22 @@ Hello and welcome on bId°°'s wiki!!
 πlOT is an evolution of MOiRE. 
 Controls have been added to select scenes (left right and random *).
 You have direct access to saving, randomizing and full randomizing (control types) for both scenes.
-Each control has 3 behaviors available. In Blue mode the control follows the MORPH control between both scenes.
-In Yellow mode the control jumps to the target value when MORPH is min or max.
-Green mode generates a gate whose length is defined by the value of the control.
-Each control can navigate between 0V/10V or -5V/5V.
+
+Each control has 4 behaviors available. 
+* Blue mode, the control follows the MORPH control between both scenes.
+* Yellow mode, the control jumps to the target value.
+* Green mode generates a gate whose length is defined by the value of the control.
+* Red mode, the output is quantized to its nearest semi-tone, the note value is displayed when edited in the curve display.
+
+Each control can be scaled 0V/10V or -5V/5V except for Red mode where output is -4V/+6V
+
 πlOT can navigate by itself thru the 16 scenes when triggered. You can define the speed of the MORPH automation and the way πlOT chooses scenes.
-WAIT defines if min and max of MORPH must be reached in order to choose the next scene.
+The sequence has 3 WAIT modes
+* Blue mode, the sequencer waits the MORPH control to reach min or max in order to go a step ahead.
+* Yellow mode, each time the sequencer is triggered the morphing changes its direction and scenes are changed. Yellow and Green controls work even if morph doesn't reach min or max
+* Red mode, each time the sequencer is triggered the morphing changes its direction and scenes are changed. Yellow and Green controls work only if morph  reaches min or max
+
+You can switch between two types of curves for the auto morphing, linear and Bezier.
 
 You can override scenes values by moving controls directly while morphing. In order to let the control follow the morphing again you have to click on the morph button, so all the overridden controls will be automatically morphed again.
 
