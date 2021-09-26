@@ -11,6 +11,7 @@ Each control has 4 behaviors available.
 * Yellow mode, the control jumps to the target value.
 * Green mode generates a gate whose length is defined by the value of the control.
 * Red mode, the output is quantized to its nearest semi-tone, the note value is displayed when edited in the curve display.
+* Orange mode, the output is quantized to its nearest semi-tone, but it jumps as in Yellow mode.
 
 Each control can be scaled 0V/10V or -5V/5V except for Red mode where output is -4V/+6V
 
@@ -23,6 +24,8 @@ The sequence has 3 WAIT modes
 You can switch between two types of curves for the auto morphing, linear and Bezier.
 
 You can override scenes values by moving controls directly while morphing. In order to let the control follow the morphing again you have to click on the morph button, so all the overridden controls will be automatically morphed again.
+
+When the sequencer is in play forward mode and WAIT is in Blue mode you can start recording controls movements. When triggered the sequencer wait 2 round trips before recording, it flashes blue during the first round then yellow and passes red when recording. It stops when the round starts again.
 
 # oAï
 
