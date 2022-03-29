@@ -158,7 +158,7 @@ Be careful with your monitors it can produce very distorted sounds.
 
 # dTrOY
 
-dTrOY is a single line sequencer but with nice features inspired by Roland 185, DU-SEQ, Metropolis hardware sequencers. dTrOy = Detroit + Toy ...
+dTrOY is a single line sequencer but with nice features inspired by RYK M185, DU-SEQ, Metropolis hardware sequencers. dTrOy = Detroit + Toy ...
 
 Features:
 
