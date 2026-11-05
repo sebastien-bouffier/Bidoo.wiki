@@ -48,7 +48,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 
 | Module | HP | What it does |
 |---|---|---|
-| [sOUNAiRe](SOUNAIRE) | 26 | A 16-voice sampler |
+| [sOUNAiRe](SOUNAIRE) | 28 | A 16-voice sampler with two modes |
 | [OUAIve](OUAIve) | 9 | A stereo sample player with three trigger modes |
 | [eDsaroS](eDsaroS) | 9 | A polyphonic, pitched sample player in the style of a classic hardware sampler |
 | [póUPrè](POUPRE) | 5 | Plays one sample as up to 16 polyphonic voices |
