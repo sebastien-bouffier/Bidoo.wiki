@@ -1,0 +1,67 @@
+# REI
+
+![REI](https://raw.githubusercontent.com/wiki/sebastien-bouffier/Bidoo/images/REI.png)
+
+**Reverb · Effect** · 7 HP
+
+REI is a stereo reverb with a shimmer (pitched feedback) and a freeze. It runs the Prism reverb from Bidoo's shared DSP library, with eight algorithms chosen in the context menu: Hall, Room, Chamber, Plate, Spring, Non-lin, Reverse and Cloud. It has its own dry and wet levels, so you can use it inline or on a send.
+
+## Quick start
+1. Patch a signal into IN L (and IN R for stereo).
+2. Patch OUT L and R to your mixer or Audio module.
+3. Set SIZE (decay) around the middle and WET to taste. DRY is at 100 % by default.
+4. Right-click to pick another algorithm (Hall by default).
+5. Turn FDBK up for a shimmer, and choose its interval with PITCH.
+
+## How to use it
+- **Inline reverb**: keep DRY at 100 % and set WET between 20 and 50 %. Use WIDTH to narrow (below 50 %) or widen (above 50 %) the reverb only.
+- **Send reverb**: turn DRY to 0 and WET to 100 %, and put REI on a send of VCV Mixer.
+- **Shimmer pad**: choose Hall or Cloud, SIZE high, FDBK around 30-60 % and PITCH on +OCT. Play slow chords: the tail climbs an octave each time round.
+- **Freeze a drone**: on a Hall, Room, Chamber, Plate or Cloud algorithm, press FREEZE (or send a trigger, for example from a VCV SEQ-3 gate) to hold the tail; new input is shut out while frozen. Press again to release.
+- **Gated drums**: choose Non-lin, keep SIZE low for a short gate, and run a drum bus through it with DRY at 100 %.
+
+## Controls
+| Control | Range | Description |
+|---|---|---|
+| SIZE (decay) | 0-100 % | Decay time. The range depends on the algorithm (see Notes). On Non-lin and Reverse it sets the gate length. At the very top it freezes the Hall, Room, Chamber, Plate and Cloud algorithms. |
+| DAMP (damping) | 0-100 % | 0 is bright, 100 % is dark. |
+| WIDTH | 0-100 % | Stereo width of the reverb only: 0 mono, 50 % as the algorithm makes it, 100 % twice the side signal. |
+| FREEZE | Off / On | Toggles the freeze. The button lights while frozen. |
+| FDBK (shimmer) | 0-100 % | Amount of pitched feedback in the tail. |
+| PITCH (shimmer interval) | -OCT, -5TH, +4TH, +5TH, +OCT, +OCT+5, +2OCT, +OCT/+5TH, +OCT/-OCT, +OCT/+2OCT | Interval of the shimmer. The last three stack two intervals. Default +OCT. |
+| DRY | 0-100 % | Level of the input in the output. |
+| WET | 0-100 % | Level of the reverb in the output. |
+| CLIPPING | Soft / Hard | Soft: soft limit above 8 V, never far above 10 V. Hard: clip at ±10 V. |
+
+## Inputs
+| Input | Description |
+|---|---|
+| SIZE CV | Added to the knob: 0-10 V = full range. |
+| DAMP CV | Added to the knob: 0-10 V = full range. |
+| WIDTH CV | Added to the knob: 0-10 V = full range. |
+| FREEZE | Trigger: toggles the freeze. |
+| FDBK CV | Added to the knob: 0-10 V = full range. |
+| PITCH CV | Added to the knob: 1 V per interval step. |
+| DRY CV | Added to the knob: 0-10 V = full range. |
+| WET CV | Added to the knob: 0-10 V = full range. |
+| IN L | Left audio. A polyphonic cable is summed. |
+| IN R | Right audio. Follows L when unpatched. A polyphonic cable is summed. |
+
+## Outputs
+| Output | Description |
+|---|---|
+| OUT L | Left: dry plus reverb. |
+| OUT R | Right: dry plus reverb. |
+
+## Context menu
+- **Algorithm**: HALL, ROOM, CHAMBER, PLATE, SPRING, NON-LIN, REVERSE, CLOUD. Default HALL.
+- **Pre-delay**: 0, 10, 20, 40, 80 or 150 ms before the reverb starts. Default 10 ms.
+- **Modulation**: 0, 15, 30, 50, 75 or 100 %. Line modulation: chorus in the tail, wobble on the spring. Default 30 %.
+
+## Notes
+- SIZE ranges per algorithm: Hall 0.8-14 s, Room 0.2-3 s, Chamber 0.4-6 s, Plate 0.4-9 s, Cloud 2-40 s, Spring 0.5-6 s. Non-lin gates from 0.08 to 0.6 s, Reverse from 0.1 to 0.8 s.
+- Freeze (button, trigger or SIZE at the top) only acts on Hall, Room, Chamber, Plate and Cloud. While frozen, the shimmer is off and new input does not enter the tail.
+- The decay glides over about 100 ms when SIZE moves, so modulating it bends the tail instead of clicking.
+- The reverb is processed in blocks of 32 samples: the wet signal is 32 samples late (0.7 ms at 48 kHz). The dry signal is not delayed.
+- CV inputs are mono.
+- Saved with the patch: freeze state, algorithm, pre-delay and modulation. Initialize resets them to Hall, 10 ms, 30 %, freeze off.

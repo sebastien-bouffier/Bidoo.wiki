@@ -1,0 +1,55 @@
+# ziNC
+
+![ziNC](https://raw.githubusercontent.com/wiki/sebastien-bouffier/Bidoo/images/ziNC.png)
+
+**Effect · Vocoder** · 13 HP
+
+ziNC is a 16-band vocoder. It measures the level of the modulator (usually a voice or a drum loop) in 16 frequency bands and applies those levels to the same bands of the carrier (usually a rich synth sound). The result is the carrier "speaking" with the modulator's articulation.
+
+## Quick start
+1. Patch a voice, a speech sample or a drum loop into MOD.
+2. Patch a bright, sustained sound into CAR, for example a VCV VCO saw or a chord of several saws mixed together.
+3. Patch OUT to your mixer or Audio module.
+4. Play both at once: you hear the carrier shaped by the modulator.
+5. If it is too quiet, raise MOD, CAR or GAIN (each 0 to +20 dB).
+
+## How to use it
+- **Robot voice**: a speech or vocal sample (for example from [[OAI]] or [[POUPRE]]) into MOD, a VCV VCO saw playing a note or chord into CAR. Keep ATTACK and DECAY low so the words stay intelligible.
+- **Rhythmic pad**: a drum loop into MOD and a pad or chord into CAR. The pad pulses with the drums. Raise DECAY for smoother, longer swells.
+- **Whisper effect**: VCV Noise (white) into CAR and a voice into MOD gives a whispered, unpitched voice.
+- **Band EQ on the result**: the 16 knobs set the level of each band in the output. Turn down the lowest row to remove rumble, or boost the top bands for more intelligibility. The knobs light up as the modulator hits their band, which helps you see which bands are busy.
+- **Narrow, ringing bands**: raise Q1-Q4 for a more resonant, metallic vocoder; lower them for a smoother, more blended sound.
+
+## Controls
+| Control | Range | Description |
+|---|---|---|
+| 16 band knobs | -inf..+6 dB | Output level of each band, default 0 dB. The number above each knob is its centre frequency: 125, 185, 270, 350, 430, 530, 630, 780, 950, 1150, 1380, 1680, 2070, 2780, 3800, 6400 Hz, from top left to bottom right. |
+| ATTACK | about 20-530 ms | How fast a band's envelope rises when the modulator gets louder in that band. |
+| DECAY (release time) | about 20-530 ms | How fast a band's envelope falls when the modulator gets quieter. |
+| Q1 (modulator filter 1 Q) | 1-10 | Q of the first band-pass filter on the modulator, default 5. |
+| Q2 (modulator filter 2 Q) | 1-10 | Q of the second band-pass filter on the modulator (the two are in series), default 5. |
+| Q3 (carrier filter 1 Q) | 1-10 | Q of the first band-pass filter on the carrier, default 5. |
+| Q4 (carrier filter 2 Q) | 1-10 | Q of the second band-pass filter on the carrier, default 5. |
+| MOD (modulator gain) | 0..+20 dB | Gain on the modulator before analysis. |
+| CAR (carrier gain) | 0..+20 dB | Gain on the carrier. |
+| GAIN (output gain) | 0..+20 dB | Output level. |
+
+## Inputs
+| Input | Description |
+|---|---|
+| MOD | Modulator, the sound whose spectrum is followed. Mono. |
+| CAR | Carrier, the sound that is filtered. Mono. |
+
+## Outputs
+| Output | Description |
+|---|---|
+| OUT | Vocoded signal. Softly limited above 8 V so it stays under 10 V. |
+
+## Display and mouse
+- The band knobs change colour with the modulator level in their band: blue when quiet, towards red when loud.
+
+## Notes
+- **Polyphony**: none. A polyphonic cable on MOD or CAR only uses its first channel; mix a polyphonic carrier down first (for example with VCV Sum).
+- The carrier must have energy in the bands you want to hear: a saw, a square or noise works well; a sine gives almost nothing.
+- Each band uses two band-pass filters in series on each side, so high Q values make the bands very narrow and the output can get quiet. Raise CAR or GAIN to compensate.
+- Bands above 0.45 x the sample rate are moved down to that limit.
