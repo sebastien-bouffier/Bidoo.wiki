@@ -39,7 +39,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 | Module | HP | What it does |
 |---|---|---|
 | [antN](antN) | 9 | Plays an internet radio stream or an online MP3 file inside Rack |
-| [TiARE](TiARE) | 10 | A phase distortion oscillator |
+| [TiARE](TiARE) | 12 | A phase distortion oscillator |
 | [liMonADe](liMonADe) | 30 | A wavetable oscillator with a built-in wavetable editor |
 | [ForK](ForK) | 6 | A formant oscillator |
 | [BanCoù](BanCau) | 15 | A dual slope generator modelled on the Serge Dual Universal Slope Generator |

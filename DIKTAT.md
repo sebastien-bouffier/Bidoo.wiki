@@ -21,9 +21,9 @@ dIKT@T quantizes a 1V/oct pitch to a scale and builds a chord on top of it. It o
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| CHANNEL | 1-16 | Chooses the channel whose root and scale the ROOT NOTE and SCALE knobs show and edit. The display shows the number. |
-| GLOBAL (mode) | OFF (Individual) / ON (Global) | ON: every channel uses the root and scale stored for channel 1. OFF: each channel uses its own settings. Default OFF. |
-| ROOT NOTE | No, C ... B | Root of the scale. **No** quantizes to the nearest semitone and gives no chord: all 7 outputs carry the same note. The display shows the root in use (CV included). |
+| CHANNEL | 1-16 | In Individual mode, chooses the channel whose root and scale the ROOT NOTE and SCALE knobs show and edit. In both modes it chooses the channel shown on the displays and ports. The display shows the number. |
+| GLOBAL (mode) | OFF (Individual) / ON (Global) | ON: every channel uses one shared root and scale (the one stored for channel 1), and the knobs edit it whatever CHANNEL shows. OFF: each channel uses its own settings. Default OFF. |
+| ROOT NOTE | No, C ... B | Root of the scale. Default C. **No** quantizes to the nearest semitone and gives no chord: all 7 outputs carry the same note. The display shows the root in use (CV included). |
 | SCALE | No, Ionian ... Chromatic (46 scales) | Scale used for quantizing and for the chord notes. **No** means no quantizing: the input goes straight to all 7 outputs. Default Ionian. The display shows the scale in use (CV included). |
 
 The scale list: No, Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian, Ionian Min, Dorian b9, Lydian Aug, Lydian Dom, Mixoly. b6, Aeolian Dim, Super Loc., Aeolian nat7, Locrian nat6, Ionian Aug, Dorian #4, Phry. Dom, Lydian #9, Super Loc. bb7, Blues, Melodic Min, Pentatonic, Pentatonic m7, Pentatonic m6, Pentatonic M7, Whole tones, Sym 124, Sym 134, Diminished, Dom Dim, Augmented, Bebop Maj, Bebop Dom, Bebop Dorian, Bebop Melodic, Bebop Harmonic, Bebop Locrian, Persian, Hirojoshi, Arabian, Scottish, Turkish, Chromatic.
@@ -32,8 +32,8 @@ The scale list: No, Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locri
 | Input | Description |
 |---|---|
 | Pitch (black port, bottom left) | 1V/oct pitch to quantize. Polyphonic: sets the number of channels of every output. |
-| ROOT NOTE input | 0-10 V adds 0 to 11 semitones to the knob's root (1.1 semitone per volt). The result stops at B, it does not wrap. No effect when the root is No. |
-| SCALE input | 0-10 V moves forward through the scale list from the knob's scale, up to the whole list at 10 V. Stops at the last scale (Chromatic). |
+| ROOT NOTE input | 0-10 V adds 0 to 11 semitones to the knob's root (1.1 semitone per volt). The result wraps round the octave: A plus 4 semitones gives C#. No effect when the root is No. Polyphonic (see Notes). |
+| SCALE input | 0-10 V moves forward through the scale list from the knob's scale, up to the whole list at 10 V. Stops at the last scale (Chromatic). Polyphonic (see Notes). |
 
 ## Outputs
 | Output | Description |
@@ -48,7 +48,7 @@ Each chord note is found by counting scale degrees from the quantized note: the 
 - Each port shows the note name (for example C4) of its voltage on the selected channel, so you can read the chord directly on the panel.
 
 ## Notes
-- Polyphony: the pitch input sets the channel count. In Individual mode, the ROOT NOTE and SCALE inputs are read per channel. A mono CV there only affects channel 1; in Global mode the first channel of those inputs drives all channels.
-- In Global mode, set CHANNEL to 1 before turning ROOT NOTE and SCALE: the knobs always edit the selected channel, but Global mode only uses channel 1's settings.
+- Polyphony: the pitch input sets the channel count. In Individual mode, the ROOT NOTE and SCALE inputs are read per channel, and a mono CV there applies to every channel. In Global mode the first channel of those inputs drives all channels.
+- Every channel starts at root C and scale Ionian, the knob defaults. Initialize (right-click > Initialize) sets them all back.
 - Quantized notes cover -4 V to +6 V. Input outside this range gives the lowest or highest note of the scale. Chord notes above the range are built an octave lower and raised back up, so they stay correct.
 - Saved with the patch: the root and scale of all 16 channels, the selected channel and the mode.

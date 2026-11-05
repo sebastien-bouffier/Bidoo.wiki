@@ -8,7 +8,7 @@ DilEMO is a set of logic gates: AND, OR and XOR with two inputs each, their inve
 
 ## Quick start
 
-1. Set THRESHOLD to about 1 V for ordinary 0/10 V gates.
+1. Leave THRESHOLD at 0 V for ordinary 0/10 V gates.
 2. Patch two gate streams into the two IN jacks of the top block.
 3. Use && for "both high" and !&& for its inverse.
 4. Do the same with the || block (either high) or the ^ block (only one high).
@@ -24,7 +24,7 @@ DilEMO is a set of logic gates: AND, OR and XOR with two inputs each, their inve
 
 | Control | Range | Description |
 |---|---|---|
-| THRESHOLD | 0-10 V | Level that separates low from high, for every input. There is 0.1 V of hysteresis on each side. |
+| THRESHOLD | 0-10 V | Level that separates low from high, for every input. An input goes high above THRESHOLD + 0.1 V and low at or below THRESHOLD. |
 
 ## Inputs
 
@@ -49,7 +49,7 @@ DilEMO is a set of logic gates: AND, OR and XOR with two inputs each, their inve
 
 ## Notes
 
-- An input turns high above THRESHOLD + 0.1 V and turns low again at or below THRESHOLD - 0.1 V. With THRESHOLD at its default of 0 V, an input must go below -0.1 V to count as low, so a 0/10 V gate that returns to 0 V stays high. Set THRESHOLD to 1 V or more for unipolar gates.
+- An input turns high above THRESHOLD + 0.1 V and turns low again at or below THRESHOLD. This 0.1 V of hysteresis stops noisy or slow CVs from chattering. At the default of 0 V, a 0/10 V gate goes high when it rises and low when it returns to 0 V.
 - An unpatched input is 0 V, so with the default threshold it is low; with the NOT block unpatched, ! sits at 10 V.
 - Polyphony: each block has as many channels as its widest input. A mono input is shared by every channel.
 - Inverted outputs (!&&, !||, !^, !) are 10 V when their block has nothing patched.

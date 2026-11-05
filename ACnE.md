@@ -32,7 +32,7 @@ ACnE is a matrix mixer: 16 inputs, 8 outputs, and one level knob for every input
 | M (right, unmute all inputs) | Button | Clears all input mutes. |
 | S (clear all solos) | Button | Clears all solos. |
 | SNAPSHOTS 1-16 | Buttons | Selects a scene. The blue light shows the current scene. Ignored while the scene CV input is patched. |
-| COPY/PASTE | Button | First press copies the current scene (the small green light turns on). Select another scene, press again: the copied scene replaces it. |
+| COPY/PASTE | Button | First press copies the current scene (the small green light turns on). Select another scene, press again: the copied scene replaces it. Press it again on the copied scene itself to cancel the copy. |
 | AUTOSAVE | Off / On | On (default, light lit): every change is written into the current scene at once. Off: changes are heard but only stored when you press SAVE; switching scenes without SAVE discards them. |
 | SAVE | Button | Writes the current levels, mutes and solos into the current scene. The light flashes. |
 | RAMP (scene morph time) | 0-10 s | Time for all levels to glide to the new scene when you switch. 0 = instant. A new switch during a morph starts from the levels heard at that moment. |
@@ -61,4 +61,4 @@ Outputs are mono and not limited: the sum of several loud inputs can go well abo
 - **Saved with the patch**: all 16 scenes (levels, input mutes, solos, output mutes), the current scene, AUTOSAVE and the link buttons. The patch reopens at the stored levels without fading in.
 - **Initialize** clears every scene, mute, solo and link, and turns AUTOSAVE back on.
 - Mutes and solos are part of each scene; the link buttons are global.
-- Once you pressed COPY/PASTE, the copy stays armed until you paste it into a different scene.
+- Once you pressed COPY/PASTE, the copy stays armed until you paste it into a different scene, or press COPY/PASTE again on the same scene to cancel it.

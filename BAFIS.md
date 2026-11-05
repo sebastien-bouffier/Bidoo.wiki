@@ -25,7 +25,7 @@ bAFIs is a 4-band distortion. Three crossovers split the signal into four bands;
 |---|---|---|
 | Top knobs 1-3 (crossover 1-3) | 22.6 Hz-16.4 kHz | The three split frequencies, defaults 200 Hz, 1 kHz, 5 kHz. Each crossover is kept at or above the one before it. |
 | Q (band 1-4 resonance) | 10-100 % | Resonance of the band's filters (Q from 1 to 10). Default 10 %. |
-| GAIN (band 1-4 drive) | 0-90 % (drive x1 to x10) | Drive into the band's distortion. The tooltip shows 0-90 %; the actual drive factor is x1 to x10. |
+| GAIN (band 1-4 drive) | x1 to x10 | Drive into the band's distortion, default x1. |
 | TYPE (band 1-4 distortion) | tanh / sin / digital | Distortion curve: tanh soft clipping, sine wavefolding, or digital hard clipping. |
 | PRE/POST (band 1-4) | Before the filter / After the filter | Down (default): distort, then filter the band. Up: filter the band, then distort. |
 | VOL (band 1-4 volume) | 0-100 % | Level of the band in the output mix, default 50 %. |

@@ -34,7 +34,7 @@ The tooltips show note names for ROOT, LOW, HIGH and CUTOFF.
 | REVERSE | Off / On | Plays the whole sample backward: playback starts from END and goes towards START. Loop modes still apply, mirrored. The button is lit blue when on. |
 | LEGATO (one voice) | Off / On | One voice only. A new note while another is held changes the pitch without restarting the sample. The button is lit blue when on. |
 | ROOT (root note) | C-1..G9 | The note at which the sample plays at its own pitch. Set automatically when a sample loads (see Context menu). |
-| LOW (lowest note) | C-1..G9 | Notes below this are ignored. |
+| LOW (lowest note) | C-1..G9 | Notes below this are ignored. If LOW is above HIGH, the two are swapped, so the range played is the one the keyboard strip shows. |
 | HIGH (highest note) | C-1..G9 | Notes above this are ignored. |
 | TUNE | -24..+24 semitones | Transposition in semitones. |
 | FINE (fine tune) | -100..+100 cents | Fine transposition. |
@@ -56,9 +56,9 @@ The tooltips show note names for ROOT, LOW, HIGH and CUTOFF.
 | VEL | Velocity, 0-10 V, polyphonic, scales the voice level linearly. Unpatched = full level. |
 | BEND | Pitch bend, -5..+5 V = minus/plus the bend range set in the context menu (2 semitones by default). Polyphonic. |
 | START | Start offset, 0-10 V, polyphonic. Moves the start of each new note through the START-END region (0 V = START, 10 V = END). Read only when a note starts. |
-| SPEED | Speed CV, 1 V doubles the speed (added to the SPEED knob in octaves). Range clamped to 1/16x..8x. Monophonic: channel 1 drives every voice. |
+| SPEED | Speed CV, 1 V doubles the speed (added to the SPEED knob in octaves). Range clamped to 1/16x..8x. Polyphonic: channel *n* drives voice *n*, a mono CV drives every voice. Followed while the note plays. |
 | CUTOFF | Cutoff CV, 1 V/oct, polyphonic, added to the CUTOFF knob. |
-| RES | Resonance CV, 0-10 V adds 0-100 %. Monophonic. |
+| RES | Resonance CV, 0-10 V adds 0-100 %. Polyphonic, like SPEED. Followed while the note plays. |
 
 The number of voices is the larger of the channel counts on V/OCT and GATE.
 
@@ -88,16 +88,16 @@ Under the display, a keyboard strip shows all 128 MIDI notes: the LOW-HIGH range
 - **Load sample...**: opens a file dialog for a WAV, AIFF or FLAC file. Loading a new file resets the markers to the whole sample. Notes that are already playing keep the previous sample until they end.
 - **Find the root note again (whole sample)**: runs the root detection on the whole sample and sets ROOT.
 - **Normalize the sample**: on by default. Plays the sample so that its peak sits at about -1 dBFS, whatever its recorded level. The display follows this setting.
-- **Find the root note when loading**: on by default. Detects the pitch of the sample when it loads (YIN algorithm, median pitch of the voiced parts between 40 Hz and 2 kHz) and sets ROOT to the nearest note, keeping the remaining offset in cents for tuning. If nothing pitched is found, ROOT is not changed.
+- **Find the root note when loading**: on by default. Detects the pitch of the sample when it loads (YIN algorithm, median pitch of the voiced parts between 40 Hz and 2 kHz) and sets ROOT to the nearest note, keeping the remaining offset in cents for tuning. If nothing pitched is found, ROOT is not changed and the cents offset is cleared.
 - **Polyphonic outputs (one channel per voice)**: on by default. When off, all voices are mixed into one channel on L and R. Legato always gives one channel.
 - **Pitch bend range**: 1, 2, 7, 12 or 24 semitones for -5..+5 V on BEND. Default 2.
 - Three reminder lines about the display gestures (marker drag with Shift, Ctrl+Shift+drag, Alt+click).
 
 ## Notes
-- **Polyphony**: up to 16 voices, one per input channel. V/OCT, GATE, VEL, BEND, START and CUTOFF are polyphonic; SPEED and RES use channel 1 for all voices.
+- **Polyphony**: up to 16 voices, one per input channel. All the CV inputs are polyphonic (V/OCT, GATE, VEL, BEND, START, SPEED, CUTOFF, RES); a mono cable on SPEED, CUTOFF or RES applies to every voice.
 - **Saved with the patch**: the sample itself, written as `sample.flac` in the patch storage (16 or 24 bit, as the source; mono or stereo, only the first two channels of a multichannel file are kept). Markers and ROOT are kept when the patch reloads. The options of the context menu, the cents offset of the detected root and the sample name are also saved.
 - **Stretch voices**: at most 6 voices are stretched at once; extra voices fall back to Repitch. The stretchers are prepared in the background the first time you pick a Stretch mode (or change sample rate), so the very first notes may play in Repitch. Switching between "default" and "cheaper" stops the stretched voices that are playing.
 - **Ends and retriggers are declicked**: a 2 ms fade before the end of a sample that does not loop, a 3 ms fade on a retriggered note, at least 1 ms of attack.
 - **Legato**: only one voice plays and the output is mono. When you release the latest note while others are held, the pitch goes to another held note without restarting.
-- **LOW and HIGH**: a note is checked against the range only when it starts. Keep LOW at or below HIGH.
-- **Detected cents offset**: the cents shown next to the root stay applied when you turn ROOT by hand. Run a detection again (or load another sample) to change them.
+- **LOW and HIGH**: a note is checked against the range only when it starts.
+- **Detected cents offset**: the cents shown next to the root apply until you turn ROOT by hand, which clears them. Loading another sample replaces them with its own detected offset, or clears them when no root is detected (or **Find the root note when loading** is off).

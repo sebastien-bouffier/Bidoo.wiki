@@ -22,7 +22,7 @@ pErCO is a simple 12 dB/oct state-variable filter with low-pass, band-pass and h
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| FREQ (cutoff) | about 8 Hz-8 kHz | Cutoff frequency, exponential (10 octaves around C4), default fully open. |
+| FREQ (cutoff) | about 8 Hz-8.4 kHz | Cutoff frequency, exponential (10 octaves around C4), default fully open. |
 | RES (resonance) | 10-100 % | Resonance (Q from 1 to 10). The minimum, 10 %, gives almost no peak. |
 | F.MOD (cutoff CV amount) | -100..+100 % | Attenuverter for the FREQ input, with a quadratic curve: 100 % = 1 V/oct, 50 % = 0.25 V/oct. Default 0 %: the FREQ input does nothing until you turn it. |
 
@@ -44,5 +44,5 @@ Outputs are softly limited above 8 V so they stay under 10 V.
 
 ## Notes
 - **Polyphony**: up to 16 channels, as many as on IN. The CV inputs are read per channel.
-- The cutoff, with CV, is limited to 1 Hz-8 kHz. The tooltip of FREQ goes up to 8.4 kHz, but the last bit of the knob stays at 8 kHz.
+- The cutoff, with CV, is limited to 1 Hz-8.4 kHz (the top of the FREQ knob).
 - At high resonance the band-pass peak gets louder: lower the level after the filter if needed.

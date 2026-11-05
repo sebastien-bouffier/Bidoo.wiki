@@ -10,10 +10,10 @@ BanCoù is a dual slope generator modelled on the Serge Dual Universal Slope Gen
 1. On the left side, patch a clock or gate into **TRIG**.
 2. Patch **OUT** into the CV input of a VCA (VCV VCA) that your audio goes through.
 3. Turn the top **RISE** and **FALL** knobs: each trigger now makes an attack-decay envelope.
-4. To get an LFO instead, set the middle switch **c** up (cycle on) and leave TRIG unpatched.
+4. To get an LFO instead, set the middle switch **CYC** up (cycle on) and leave TRIG unpatched.
 
 ## How to use it
-- **AD envelope**: clock into TRIG, OUT into a VCA or filter cutoff. RISE is the attack, FALL the decay. Set the f switches up for a more natural, curved (exponential) shape.
+- **AD envelope**: clock into TRIG, OUT into a VCA or filter cutoff. RISE is the attack, FALL the decay. Set the EXP switches up for a more natural, curved (exponential) shape.
 - **Slew / portamento**: patch a sequencer's pitch CV into IN and take OUT to a VCO. With TRIG unpatched and cycle off, OUT glides towards IN at the RISE time going up and the FALL time going down. Keep times short for portamento, long for a slow lag.
 - **Voltage-controlled LFO or VCO**: cycle on. The frequency is about 1 / (rise time + fall time). Patch a 1V/oct pitch into VO to play it: +1 V halves both times, so the pitch goes up an octave. With rise near zero you get a saw, with equal times a triangle. Use the right side's NORM output for a centred ±5 V wave.
 - **Clock divider / delay**: patch a trigger into TRIG and use EOC: it goes high when the cycle ends. Triggers that arrive while the slope is rising are ignored, so a long RISE skips beats. Patch EOC of the left side into TRIG of the right side to chain two envelopes.
@@ -28,9 +28,9 @@ Each side has the same set (left = side 1, right = side 2).
 | FALL (top knob) | 0.2 ms - 20 s (63 ms default) | Time for a full 10-0 V fall. |
 | RISE CV amount (knob under RISE) | -100..+100 % | How much the RISE CV input and the middle (both) input change the rise time. At 100 %, +1 V halves the time; negative values make it longer. |
 | FALL CV amount (knob under FALL) | -100..+100 % | Same for the fall time. |
-| f (left switch) | down: Linear / up: Exponential | Shape of the rise. Exponential is a curve like a charging capacitor. |
-| c (middle switch) | down: Off / up: On | Cycle: the slope restarts at the end of each fall, so it runs as an LFO/VCO. |
-| f (right switch) | down: Linear / up: Exponential | Shape of the fall. |
+| EXP (left switch) | down: Linear / up: Exponential | Shape of the rise. Exponential is a curve like a charging capacitor. |
+| CYC (middle switch) | down: Off / up: On | Cycle: the slope restarts at the end of each fall, so it runs as an LFO/VCO. |
+| EXP (right switch) | down: Linear / up: Exponential | Shape of the fall. |
 
 ## Inputs
 | Input | Description |

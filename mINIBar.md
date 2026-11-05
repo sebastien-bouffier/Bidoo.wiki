@@ -30,7 +30,7 @@ mINIBar is the compact, polyphonic version of [[baR]]. It runs one peak compress
 | KNEE | 0-24 dB | Width of the soft knee. |
 | GAIN (make-up) | 0-60 dB | Gain added after compression. |
 | MIX | 0-100 % | Dry/wet balance. |
-| LOOKUP (lookahead) | 0-200 % of the attack | Delays the audio by this share of the attack time (up to 200 ms) so the compressor reacts before the sound arrives. |
+| AHEAD (lookahead) | 0-200 % of the attack | Delays the audio by this share of the attack time (up to 200 ms) so the compressor reacts before the sound arrives. |
 
 ## Inputs
 | Input | Description |
@@ -55,4 +55,4 @@ mINIBar is the compact, polyphonic version of [[baR]]. It runs one peak compress
 - The detector holds the loudest peak over the last 25 to 50 ms.
 - The output is soft-limited above 8 V.
 - The bypass state is saved with the patch. Rack's bypass (Ctrl+E) passes IN to OUT.
-- The lookahead delay stays in the path when the LED bypass is on.
+- When the LED bypass is on, the lookahead delay crossfades to 0 as well: the bypassed output is not delayed.

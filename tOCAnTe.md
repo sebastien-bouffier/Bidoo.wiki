@@ -19,6 +19,7 @@ tOCAnTe is a master clock with a time signature. It sends the bar, the beat and 
 - **Odd meters**: set BEATS to 7 and BAR to 8 for 7/8. BPM then fires on each eighth, M once per bar, and every division restarts on the bar line.
 - **Triplet hats over a straight kick**: patch /4 into a kick trigger and /12 into a hi-hat trigger for eighth-note triplets against quarters.
 - **Start a whole patch**: patch RUN's gate output into the gate or run input of other modules, and RESET's output into their reset, so one click starts and rewinds everything.
+- **Remote start and rewind**: patch triggers from another module (a MIDI-CV start message, a button module, or the end-of-sequence output of a sequencer) into the RUN and RESET input jacks. A RUN trigger toggles the clock like the button; a RESET trigger rewinds it to the top of the bar.
 - **Tempo from another module**: patch a 1V/oct tempo CV (0 V = 120 BPM), such as the BPM output of [[MU]], into the BPM input.
 
 ## Controls
@@ -29,7 +30,7 @@ tOCAnTe is a master clock with a time signature. It sends the bar, the beat and 
 | FINE | 0.00-0.99 | Adds hundredths of a BPM. |
 | BEATS (beats per measure) | 1-32 | Number of beats in a bar. |
 | BAR (note value) | /2, /4, /8, /16 | The note value of one beat. Knob positions 1-4 give 2, 4, 8 and 16. Default /4. |
-| RESET | button | Rewinds to the start of the bar and sends a pulse at the jack below it. While running, every output fires at once. The blue light flashes. |
+| RESET | button | Rewinds to the start of the bar and sends a pulse at the output jack below it. While running, every output fires at once. The blue light flashes. |
 | RUN | button | Starts or stops the clock. Starting always begins at the start of the bar. The light shows the running state. |
 
 ## Inputs
@@ -40,6 +41,8 @@ tOCAnTe is a master clock with a time signature. It sends the bar, the beat and 
 | FINE (jack under FINE) | 0-10 V adds 0-0.99 BPM to the FINE knob. |
 | BEATS (jack under BEATS) | 0-10 V adds 0-32 beats to the knob. Total clamped to 1-32. |
 | BAR (jack under BAR) | 0-10 V adds 0-3 steps of note value to the knob. Total clamped to /2../16. |
+| RESET (left jack under RESET) | A trigger does the same as the RESET button. |
+| RUN (left jack under RUN) | A trigger does the same as the RUN button: it starts or stops the clock. |
 
 ## Outputs
 
@@ -56,8 +59,8 @@ All clock outputs give 10 V pulses of 1 ms (shorter at very fast rates so they s
 | /32 | Thirty-second notes. |
 | /64 | Sixty-fourth notes. |
 | enCORE | 128 pulses per quarter (32 per sixteenth), a fast clock for [[ENCORE]], which counts 32 ticks per step. |
-| Jack under RESET | 1 ms, 10 V pulse when the clock is reset or started. |
-| Jack under RUN | 10 V gate while running, 0 V when stopped. |
+| RESET (right jack under RESET, red) | 1 ms, 10 V pulse when the clock is reset or started. |
+| RUN (right jack under RUN, red) | 10 V gate while running, 0 V when stopped. |
 
 ## Display and mouse
 

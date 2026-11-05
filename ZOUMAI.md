@@ -40,8 +40,8 @@ Trig section (applies to the selected trig):
 | Control | Range | Description |
 |---|---|---|
 | Len. | 0-64 steps (default 0.9) | Gate length of the trig, and of each pulse. |
-| Puls. | 0-64 | Number of gates (ratchets) the trig plays. 0 and 1 both play one gate. |
-| Dist. | 0-64 steps | Distance between two pulses. |
+| Puls. | 1-64 | Number of gates (ratchets) the trig plays. |
+| Dist. | 0-64 steps (default 0.5) | Distance between two pulses. |
 | Type | INT. / GATE1 / GATE2 | INT.: 10 V gate. GATE1 / GATE2: the gate output copies the GTE1 or GTE2 input while the trig's gate is open. |
 | Trim | -1..+1 step | Moves the trig earlier or later than its step. |
 | Slide | 0-1 | Glide from the previous note. 0 = no glide. Small values jump almost at once, 1 is a linear glide. |
@@ -58,12 +58,12 @@ Note entry and navigation:
 | Keyboard (12 keys) | C..B | Click a key to give the selected trig that note and turn it on. Click the key it already has to turn the trig on or off. |
 | OCT 1-7 | -3..+3 V | Octave of the selected trig (OCT 4 = 0 V, C4). |
 | Step buttons (16) | | Click: select the trig for editing. Shift+click: turn the trig on/off and select it. |
-| PAGE 1:4-4:4 | | Show steps 1-16, 17-32, 33-48 or 49-64 on the step buttons. |
+| PAGE 1:4-4:4 | | Show steps 1-16, 17-32, 33-48 or 49-64 on the step buttons. The selected trig moves to the same position in the new page. |
 | PTRN knob | 1-8 | Pattern. |
 | ON/OFF 1-8 | | Click: mute / unmute the track. Shift+click: solo / unsolo the track and select it. |
 | SEL 1-8 | | Select the track to edit. |
 | FILL | button | Toggles fill mode (blue light). |
-| RUN | button | Starts / stops. Starting plays every track from the top. |
+| RUN | button | Starts / stops. Starting plays every track from the top, including tracks whose own RST input is patched. |
 | REC | on / off | Live recording on the selected track (red when on). |
 | QNT | on / off (default on) | Quantize recorded notes to the nearest step. Off: notes keep their timing as trim. |
 
@@ -112,14 +112,14 @@ Hover the mouse over a control and press a key.
 | The PTRN knob | C copy pattern, V paste pattern into the current one, E erase pattern, R random pattern, T full random pattern |
 
 What the random actions change:
-- **Random note**: on/off, octave (OCT 3-4), semitone (C to A#) and pulse count (0-9).
+- **Random note**: on/off, octave (OCT 3-4), semitone (C to A#) and pulse count (1-9).
 - **Random note+**: the same, plus slide, slide type, length (0-2 steps) and pulse distance (0-2 steps).
-- **Random condition**: condition (DICE to NEI), Val. and Base (0-99).
+- **Random condition**: condition (DICE to !NEI), Val. and Base (0-99).
 - **Full random** (trig): note+, condition, CV1 and CV2. **Random CV1/CV2**: 0-10 V.
-- **Random track**: length (1-63) and read mode (forward, backward, pendulum or random); trigs are not changed.
+- **Random track**: length (1-63) and read mode (any of the five); trigs are not changed.
 - **Random pattern**: random track settings on all 8 tracks. **Full random pattern**: also speed, and full random on every trig.
 
-Copy and paste work across patterns and tracks: copy, change the pattern or track, then paste.
+Copy and paste work across patterns and tracks: copy, change the pattern or track, then paste. Paste does nothing until something has been copied.
 
 ## Context menu
 
@@ -130,7 +130,7 @@ Copy and paste work across patterns and tracks: copy, change the pattern or trac
 - **Pattern**: erase, copy, paste, random, full random on the current pattern.
 - **Page**: erase, copy, paste and the random actions on the page shown.
 
-The menu also prints a shortcut for each item; a few of those hints (Rand Prob / Full Rand for trigs, Rand Notes+ / Rand Probs for tracks and pages) name the wrong key. The table above gives the keys the module really uses.
+The menu prints the same key next to each item.
 
 ## Notes
 

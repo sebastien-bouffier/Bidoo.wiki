@@ -8,13 +8,13 @@ liMonADe is a wavetable oscillator with a built-in wavetable editor. A wavetable
 
 ## Quick start
 1. Press the first load button (**≈**, top-left of the button grid) and open a wavetable WAV file, or drop a WAV, AIFF or PNG file on the panel.
-2. Patch **OUT** to a mixer or VCV Audio, and a 1V/oct pitch into the **V/O** input.
+2. Patch **OUT** to a mixer or VCV Audio, and a 1V/oct pitch into the jack under **FREQ**.
 3. Turn **SCAN** to move through the frames. The red line in the 3D view shows the frame being played.
 4. Patch a slow LFO into the SCAN input and open the small attenuverter under SCAN to animate the timbre.
 5. Turn **UNI** to 2 or 3 and raise **RNG** for a thicker, detuned sound.
 
 ## How to use it
-- **Classic wavetable sweep**: load a wavetable, then VCV MIDI-CV V/OCT into V/O, an ADSR from the same MIDI-CV into the SCAN input (attenuverter at about +50 %) and OUT through VCV VCA. Each note opens up through the table as the envelope rises.
+- **Classic wavetable sweep**: load a wavetable, then VCV MIDI-CV V/OCT into the jack under FREQ, an ADSR from the same MIDI-CV into the SCAN input (attenuverter at about +50 %) and OUT through VCV VCA. Each note opens up through the table as the envelope rises.
 - **Make a table from two waves**: on an empty table, press **+** to add a frame and load a single-cycle WAV into it with **~**. Press **+** again, turn the green knob fully right so the new frame is the edited one, and load a second WAV. Then press **∞** (spectral morph): the two frames are spread over the whole table with 254 in-between frames. Scan it with an LFO.
 - **Record a wavetable from a patch**: set the frame size field to 2048, patch any sound (for example a [[TiARE]] being swept) into **IN** and press the red **≈** button. liMonADe records 256 frames in a row (about 11 s at 48 kHz) and plays them right away.
 - **Draw your own spectrum**: add a frame with **+** on an empty table, then drag up in the top half of the large display on bin 1, 2, 3... to build a sound harmonic by harmonic. Turn on the **e** button to see the resulting waveform.
@@ -27,12 +27,12 @@ liMonADe is a wavetable oscillator with a built-in wavetable editor. A wavetable
 | Green knob (edited frame) | first to last frame | Chooses the frame shown in the spectrum editor and changed by the frame tools, the frame loader, frame recording, + and -. The editor shows its number. |
 | UNI (voices number) | 1-3 | Unison voices per note. 2 voices are detuned up and down by RNG; 3 voices add an undetuned one. Voices start at random phases. |
 | RNG (voices range) | 0-0.02 V (0-24 cents) | Detune between unison voices. |
-| V/O (frequency) | about 11.6 Hz to 5.9 kHz (C4 = 261.6 Hz default) | Base pitch, ±54 semitones around C4. |
+| FREQ | about 11.6 Hz to 5.9 kHz (C4 = 261.6 Hz default) | Base pitch, ±54 semitones around C4. |
 | FINE | ±3 semitones | Fine tuning, finer near the centre. |
 | FM | 0-100 % | Amount of the FM input (exponential, 1V/oct at 100 %). Finer near zero. |
 | SCAN (played frame) | 0-100 % of the table | Position in the wavetable. Between two frames the sound crossfades smoothly. |
 | Small knob under SCAN (attenuation) | -100..+100 % (+100 % default) | Attenuverter for the SCAN input. |
-| H / S switch (sync mode) | S (Soft) / H (Hard) | Hard sync restarts the cycle; soft sync reverses its direction. Default H. |
+| H / S switch (sync mode) | S (Soft) / H (Hard) | Hard sync restarts the cycle; soft sync reverses its direction. Default H. The small jack next to it can also set the mode (see Inputs). |
 | d / e / p (top right) | toggles | **d**: 3D wavetable view on/off. **e**: draws the edited frame's waveform (green) over the spectrum editor. **p**: draws the played frame's waveform (red) over the spectrum editor. |
 
 ### Editing buttons
@@ -70,12 +70,12 @@ A new recording cannot start while one is running.
 | Input | Description |
 |---|---|
 | RNG (under the RNG knob) | Added to RNG: 10 V = the full 0.02 V range. Polyphonic. |
-| V/O | 1V/oct pitch, added to the V/O knob. Polyphonic: sets the number of voices. |
+| V/O (jack under FREQ) | 1V/oct pitch, added to FREQ. Polyphonic: sets the number of voices. |
 | SYNC | Sync, triggered when the signal rises through 0 V. Polyphonic. |
 | FM | Frequency modulation, scaled by FM. Polyphonic. |
 | SCAN | Moves the played frame: 10 V at +100 % attenuation = the whole table. Polyphonic. |
 | IN | Audio to record (channel 1). ±10 V maps to full scale in the table. |
-| Small port next to the H / S switch | Not used: it has no effect (see Notes). |
+| Small port next to the H / S switch (sync mode) | Added to the switch (S = 0, H = 1): a total above 0 selects hard sync. With the switch on S, any positive voltage gives hard sync; with the switch on H, -1 V or lower gives soft sync. Channel 1 only. |
 
 ## Outputs
 | Output | Description |
@@ -111,6 +111,7 @@ The export items are greyed out while the table is empty.
 - Polyphony: up to 16 notes from V/O, each with 1 to 3 unison voices. Mono FM, SYNC, SCAN and RNG cables apply to all notes.
 - Playback is band-limited: each frame is stored at several harmonic resolutions and the right one is chosen for each note's pitch, so high notes do not alias.
 - Saved with the patch: your original (non-morphed) frames, the morph type (morphing is redone on load), the frame size and the three display options.
-- Frame tools (↕~, ∩~, ƒ~) used on a morphed frame are lost when the patch is saved, because morphing is recomputed on load. Editing a morphed frame in the spectrum editor turns it into an original frame, which then takes part in the next morph.
+- Editing a morphed frame, with the spectrum editor or the frame tools (↕~, ∩~, ƒ~), turns it into an original frame: it is saved with the patch and takes part in the next morph.
+- On a morphed table, the whole-table tools ↕, ↨, ∩≈ and ƒ≈ work on your original frames, then the in-between frames are morphed again from them. A reloaded patch rebuilds the same table.
 - Initialize (right-click > Initialize) empties the table.
 - Loading a whole wavetable or a PNG removes the previous morphing.

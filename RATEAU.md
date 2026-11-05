@@ -8,7 +8,7 @@ ratEaU is a trigger generator modelled on the Tiptop Audio Trigger Riot. Each of
 
 ## Quick start
 
-1. Patch the right-hand outputs into four drum voices. With CLK unpatched, ratEaU runs on its own clock at 120 BPM.
+1. Patch the right-hand outputs into four drum voices. With CLK unpatched, ratEaU runs on its own clock at 120 BPM (the blue RUN light in the CLK box is on).
 2. Make sure the DIV page is selected (yellow) and MATRIX is lit.
 3. Turn knob 1 up a little (hold Ctrl while dragging for fine steps): the display shows `# 1 => n`. With n = 4, the first right-hand output fires every four sixteenth notes.
 4. Turn other knobs to other values (3, 5, 7...) for polyrhythms. Each knob also feeds the bottom output of its column.
@@ -20,12 +20,14 @@ ratEaU is a trigger generator modelled on the Tiptop Audio Trigger Riot. Each of
 - **Shifted backbeat**: set knob 5 to DIV 8, then on the CKS page set it to 4. Its row output now fires on counts 12, 20, 28..., halfway between the hits of a DIV 8 knob, like a snare answering a kick.
 - **Fills and probability**: on the PRB page lower the probability of a few knobs to about 50 %, so their hits come and go; use the STP page to add one single hit at a chosen count of the cycle.
 - **Fixed-length loops**: in the context menu set **Cycle end** to 16 so the counter wraps every bar of 16 sixteenths, and every division starts again from **Cycle start**.
+- **Start with the rest of the patch**: when ratEaU runs on its internal clock, patch the start/stop trigger of another module into the small RUN jack in the CLK box. Each trigger starts or stops ratEaU's clock.
 - **Song sections**: store variations in several patterns, then switch with the PTRN knob or a CV from a sequencer into the PTRN jack (0.625 V per pattern). Turn on **Pattern changes wait for the cycle start** so the change lands at the loop point.
 
 ## Controls
 
 | Control | Range | Description |
 |---|---|---|
+| RUN (small button in the CLK box) | button | Starts or stops the internal clock. The blue light is on while it runs. No effect on an external clock. |
 | INDEP A / B (independent mode) | button | Independent mode: the right-hand outputs read one set of settings (A) and the bottom outputs another (B). A edits the right-hand set, B the bottom set. |
 | MATRIX | button | Matrix mode: one set of settings per knob, feeding both its row and its column output. |
 | PTRN (pattern) | 1-16 | Pattern in use. A change resets the cycle (or waits for the cycle start, see the context menu). |
@@ -50,6 +52,7 @@ What the knobs set on each page:
 | Input | Description |
 |---|---|
 | CLK | External clock: one pulse per sixteenth note, or 24 PPQ (see the context menu). When unpatched, the internal clock runs. |
+| RUN (small jack in the CLK box) | Each trigger starts or stops the internal clock, like the RUN button. |
 | RST | Back to the cycle start. With an external clock, the next clock edge plays the start count. |
 | Small jack under MATRIX (mode) | Each trigger toggles between matrix mode and the last independent mode. |
 | PTRN | Pattern CV, added to the knob: 0.625 V per pattern (10 V = 16 patterns). |
@@ -58,8 +61,8 @@ What the knobs set on each page:
 
 | Output | Description |
 |---|---|
-| Right-hand column, top to bottom (strip marked A; tooltips Output 1-4) | Gates of rows 1-4: knobs 1-4, 5-8, 9-12, 13-16. In independent mode they use set A. |
-| Bottom row, left to right (strip marked B; tooltips Output A-D) | Gates of columns 1-4: knobs 1/5/9/13, 2/6/10/14, 3/7/11/15, 4/8/12/16. In independent mode they use set B. |
+| Right-hand column, top to bottom (strip marked A; outputs A1-A4) | Gates of rows 1-4: knobs 1-4, 5-8, 9-12, 13-16. In independent mode they use set A. |
+| Bottom row, left to right (strip marked B; outputs B1-B4) | Gates of columns 1-4: knobs 1/5/9/13, 2/6/10/14, 3/7/11/15, 4/8/12/16. In independent mode they use set B. |
 
 All outputs are 0/10 V gates; when several knobs of a row or column fire together they merge.
 
@@ -74,7 +77,7 @@ All outputs are 0/10 V gates; when several knobs of a row or column fire togethe
 - **Cycle start** (slider, 1-255): count the cycle starts and resets to, per pattern.
 - **Cycle end (0 = endless)** (slider, 0-255): last count of the cycle, per pattern. At 0 the counter never wraps.
 - **Clear this mode of the pattern**: resets the 16 knobs of the current mode (matrix, A or B) of the current pattern to their defaults, and resets its cycle start and end.
-- **Internal clock running**: starts or stops the internal clock.
+- **Internal clock running**: starts or stops the internal clock, like the RUN button.
 - **Clock input at 24 PPQ (DIN sync)**: CLK reads 24 pulses per quarter instead of one per sixteenth.
 - **Pattern changes wait for the cycle start**: a new pattern is applied only when the cycle restarts (at the cycle end or on a reset).
 

@@ -16,7 +16,7 @@ SPORE (SpOre on the panel) is a granular pitch shifter and time smearer. It cuts
 - **Pitch shifter**: keep ANALYSIS and SYNTHESIS equal and SIZE at 20-50 ms, then move PITCH or patch a 1V/oct sequence into its CV.
 - **Stutter and smear**: set ANALYSIS short (a few ms) and SYNTHESIS long (50-200 ms). SPORE takes grains often but plays them slowly, and each grain repeats to fill its slot: buzzy, stuttering textures.
 - **Sparse grains**: set SIZE short (5-10 ms), ANALYSIS and SYNTHESIS long (100 ms or more): isolated clicks and blips from the input, good on a long reverb such as [[REI]].
-- **Moving cloud**: patch slow LFOs (VCV LFO, unipolar) into the SIZE and SYNTHESIS CV inputs and try the WINDOW shapes: Welch and Hann are smooth, Tukey with a high ATTACK is harder.
+- **Moving cloud**: patch slow LFOs (VCV LFO, unipolar) into the SIZE and SYNTHESIS CV inputs and try the WINDOW shapes: Welch and Hann are smooth, Tukey with a high SHAPE is harder.
 
 ## Controls
 | Control | Range | Description |
@@ -26,7 +26,7 @@ SPORE (SpOre on the panel) is a granular pitch shifter and time smearer. It cuts
 | ANALYSIS (analysis hop) | 1-200 ms | A new grain is taken from the input every this many ms. |
 | SYNTHESIS (synthesis hop) | 1-200 ms | A grain is played every this many ms, in the order they were taken. |
 | WINDOW | Welch, Tukey, Hann, Blackman, Blackman-Nuttall, Blackman-Harris | Envelope shape of each grain. |
-| ATTACK (window shape) | 0-100 % | Shape of the Tukey and Blackman windows. No effect on the others. |
+| SHAPE (window shape) | 0-100 % | Shape of the Tukey and Blackman windows. No effect on the others. |
 
 ## Inputs
 | Input | Description |

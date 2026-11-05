@@ -25,7 +25,7 @@ ziNC is a 16-band vocoder. It measures the level of the modulator (usually a voi
 |---|---|---|
 | 16 band knobs | -inf..+6 dB | Output level of each band, default 0 dB. The number above each knob is its centre frequency: 125, 185, 270, 350, 430, 530, 630, 780, 950, 1150, 1380, 1680, 2070, 2780, 3800, 6400 Hz, from top left to bottom right. |
 | ATTACK | about 20-530 ms | How fast a band's envelope rises when the modulator gets louder in that band. |
-| DECAY (release time) | about 20-530 ms | How fast a band's envelope falls when the modulator gets quieter. |
+| DECAY (decay time) | about 20-530 ms | How fast a band's envelope falls when the modulator gets quieter. |
 | Q1 (modulator filter 1 Q) | 1-10 | Q of the first band-pass filter on the modulator, default 5. |
 | Q2 (modulator filter 2 Q) | 1-10 | Q of the second band-pass filter on the modulator (the two are in series), default 5. |
 | Q3 (carrier filter 1 Q) | 1-10 | Q of the first band-pass filter on the carrier, default 5. |

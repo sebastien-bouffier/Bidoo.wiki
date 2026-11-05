@@ -82,7 +82,7 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 ## Context menu
 
 - **Randomize pitches**: random values on the 8 PITCH knobs (-4..+6 V).
-- **Randomize gates**: random pulse counts (1-7) and gate modes (Rest to G1).
+- **Randomize gates**: random pulse counts (1-7) and gate modes (Rest to G2).
 - **Randomize slides & skips**: about 20 % of stages get a slide, 15 % a skip, on the edited pattern.
 - **Stage outputs on every pulse**: the stage outputs fire on every pulse of the stage instead of only its first.
 

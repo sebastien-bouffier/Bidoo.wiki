@@ -20,7 +20,7 @@ fLAME is a scrolling spectrum display (a waterfall of FFT frames). Draw a box on
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| FFT SIZE 256 / 1024 / 2048 | 512 / 1024 / 2048 points | FFT frame size. Larger sizes resolve frequencies better and scroll slower. Changing it clears the history. |
+| FFT SIZE 512 / 1024 / 2048 | 512 / 1024 / 2048 points | FFT frame size. Larger sizes resolve frequencies better and scroll slower. Changing it clears the history. |
 | COLOR NaCl / CuCl₂ / CuSO₄ | Yellow / Blue / Green | Colour of the spectrum. |
 
 ## Inputs
@@ -42,4 +42,3 @@ fLAME is a scrolling spectrum display (a waterfall of FFT frames). Draw a box on
 
 ## Notes
 - Saved with the patch: the box, the FFT size and the colour.
-- The FFT SIZE button labelled 256 actually selects 512 points.

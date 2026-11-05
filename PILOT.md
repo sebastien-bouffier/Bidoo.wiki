@@ -38,7 +38,7 @@
 | Display | 01-16 | The top or bottom scene. |
 | S | button | Saves the 16 knob values into this scene (current bank) and releases every overridden control. |
 | First ? | button | Fills this scene with random values. |
-| Second ? | button | Fills this scene with random values and gives each control a random type among blue, yellow and green. |
+| Second ? | button | Fills this scene with random values and gives each control a random type (any of the five). |
 | Scene knob | 1-16 | Selects the scene directly. |
 | ◄ / ► | buttons | Previous / next scene, wrapping within LENGTH. |
 | * | button | Random scene within LENGTH. |
@@ -85,7 +85,7 @@ Click the upper LED of a control to cycle through the five types. Types are per 
 
 - **Blue (morph)**: the value slides with MORPH between the bottom and top scene values, following CURVE. Output 0 to 10 V or -5 to 5 V.
 - **Yellow (jump)**: the value stays put and jumps to the top scene value when MORPH reaches 100%, to the bottom value when it reaches 0% (with WAIT red, it jumps at the trigger, see below).
-- **Green (gate)**: same jumps as yellow, but the output is a gate. A gate fires on every accepted TRIG (or, with WAIT yellow, while MORPH rests at an end). Its length is value^8 seconds: 100% gives 1 s, 50% about 4 ms, 0% gives no gate. High level is 10 V, or 5 V with VOLTAGE yellow.
+- **Green (gate)**: same jumps as yellow, but the output is a gate. A gate fires on every accepted TRIG (or, with WAIT yellow, once each time MORPH reaches an end). Its length is value^8 seconds: 100% gives 1 s, 50% about 4 ms, 0% gives no gate. High level is 10 V, or 5 V with VOLTAGE yellow.
 - **Red (note, jump)**: the output is a pitch, value 0-100% = -4 to +6 V, quantized to the control's root note and scale. Jumps like yellow.
 - **Orange (note, slide)**: same pitch range, but the value morphs like blue and the output is quantized all along, so it steps through the scale notes during the morph.
 
@@ -104,7 +104,7 @@ TYPE picks the new scene (always within 01 to LENGTH):
 
 WAIT sets when triggers count and when jump and gate controls act:
 - **Blue**: a trigger is ignored while the morph is still moving. Yellow and red controls jump when MORPH reaches an end; green controls fire on each accepted trigger.
-- **Yellow**: every trigger counts, even mid-morph. Yellow and red controls jump only when MORPH reaches an end. Green controls fire while MORPH rests at an end, retriggering each time their gate ends.
+- **Yellow**: every trigger counts, even mid-morph. Yellow and red controls jump only when MORPH reaches an end. Green controls fire once each time MORPH reaches an end.
 - **Red**: every trigger counts. Yellow and red controls jump right away to the new scene's value at the trigger; green controls fire on each trigger.
 
 ## Recording
@@ -124,16 +124,16 @@ Recording works only with TYPE ► and WAIT blue.
 
 ## Context menu
 Module menu:
-- **Randomize top scene only**: random values in the top scene and random types (blue, yellow or green) for all controls.
+- **Randomize top scene only**: random values in the top scene and random types (any of the five) for all controls.
 - **Copy bank (over+C)** / **Paste bank (over+V)**: copy the current bank, paste into the current bank.
 - **Show/Hide masking tape**: shows a strip of tape above each knob with its label.
 - **Toggle override types**: flips **Const. override** for all 16 controls.
-- **Label 0 to 15**: text fields for the tape labels of controls 1 to 16.
+- **Label 1 to 16**: text fields for the tape labels of controls 1 to 16.
 
 Right-click a control knob:
 - **Ramp Up**: this control rises from 0 at scene 01 to 100% at scene LENGTH (current bank).
 - **Ramp Down**: falls from 100% at scene 01 to 0 at scene LENGTH.
-- **Sinus**: half a sine, 0 at scene 01, 100% in the middle, 0 at scene LENGTH.
+- **Sinus**: half a sine, 0 at scene 01, 100% in the middle, 0 at scene LENGTH. With LENGTH 1 the scene is set to 0.
 - **Randomize**: random values for this control in all 16 scenes of the bank.
 - **Init**: sets this control to 0 in scenes 01 to LENGTH.
 - **Const. override**: when checked (default), an overridden knob stays overridden across scene changes.
@@ -145,7 +145,7 @@ Right-click a scene knob:
 
 ## Notes
 - Note quantization needs a scale: with Scale on **No** (the default) red and orange outputs are not quantized. With Root note on **No** and any scale, they snap to the nearest semitone.
-- Copy a bank or a scene before you paste one.
+- Paste does nothing until a bank or a scene has been copied. A copied scene can be pasted into another bank.
 - Saved with the patch: all 16 banks of 16 scenes, control types, VOLTAGE settings, root notes, scales, Const. override flags, labels, tape visibility, move type, WAIT mode and CURVE.
-- Initialize clears every scene of every bank, sets all controls to blue and TYPE to Ф. Randomize fills all scenes of the current bank with random values and gives random types among blue, yellow and green.
+- Initialize clears every scene of every bank, sets all controls to blue with VOLTAGE blue (0 to 10 V), Root note and Scale to No, Const. override on and empty labels, and TYPE to Ф. Randomize fills all scenes of the current bank with random values and gives each control a random type (any of the five).
 - POLY always carries 16 channels.

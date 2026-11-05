@@ -11,7 +11,7 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 2. Patch the polyphonic V/OCT and GATE outputs of VCV MIDI-CV into **VO** and **GATE**.
 3. Patch **OUT** to a mixer and play: each note plays the sample transposed, 0 V = original pitch.
 4. Set **L MODE** to forward loop and move **L STRT** and **L END** so the held part of the note loops smoothly. Press **Z+** to snap the points to zero crossings.
-5. Set **R MODE** to "play to the end" and turn **REL** up for a release tail.
+5. **R MODE** is on "play to the end" by default: turn **REL** up for a longer release tail.
 
 ## How to use it
 - **Sustaining instrument from one note**: load a long note, set L MODE to forward loop and put L STRT and L END on a steady part of the sound. Turn Z+ on to avoid clicks at the loop points. The loop plays as long as you hold the key.
@@ -37,7 +37,7 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 | SUS (sustain) | 0-100 % | Level held after the decay while the gate is high. Default 100 %. |
 | GAIN | x1 - x10 | Sample gain. The waveform in the display is drawn with this gain. |
 | L MODE (loop mode) | None / Forward / Ping-pong | What happens while the gate is held. None: plays to S END. Forward: loops from L STRT to L END. Ping-pong: plays back and forth between them. The small box below shows ⇥, ⇉ or ⇄. |
-| R MODE (release mode) | Cut / Play to the end / Forward loop / Ping-pong loop | What happens after the gate falls. Cut: the sound stops at once. Play to the end: plays on to S END with the release envelope. Forward loop: loops from R STRT to S END. Ping-pong: back and forth between R STRT and S END. The box below shows -, ⇥, ⇉ or ⇄. |
+| R MODE (release mode) | Cut / Play to the end / Forward loop / Ping-pong loop | What happens after the gate falls. Default: Play to the end. Cut: the sound stops at once. Play to the end: plays on to S END with the release envelope. Forward loop: loops from R STRT to S END. Ping-pong: back and forth between R STRT and S END. The box below shows -, ⇥, ⇉ or ⇄. |
 | LINK (link points mode) | None / Offset / Offset widening / Offset narrowing | Makes the other points follow S STRT. Offset: they move by the same amount as the start. Widening: they move further than the start, so the region grows as the start moves later. Narrowing: they move less, so the region shrinks. The box below shows -, ⇥, ⇉ or ⇄. |
 | Z+ (zero crossing) | On / Off | Snaps every point to the nearest zero crossing of the sample (start points snap forward, end points backward), to avoid clicks. The green light shows it is on. |
 
@@ -59,7 +59,7 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 ## Display and mouse
 - Click a sample-point knob (S STRT, S END, L STRT, L END, R STRT, GAIN, L MODE, R MODE, LINK) and the display shows the waveform. Click an envelope knob (ATT, DEC, REL, the slopes, INIT, PEAK, SUS) and it shows the envelope shape.
 - In waveform view, yellow markers show the points: the tall markers are L STRT and L END, the shorter ones S STRT, R STRT and S END. Flags point right for start points and left for end points. A blue line shows the play head of the first voice.
-- Drag down on the display to zoom in (x1.1, or x2 with Shift), drag up to zoom out (/2, or /3 with Shift). The zoom is centred on where you clicked. Drag sideways to scroll.
+- Drag up on the display to zoom in, drag down to zoom out, around the click position. Hold Shift for bigger steps (x2 instead of x1.1). Drag sideways to scroll.
 
 ## Context menu
 - **Load sample**: opens a file dialog (WAV or AIFF) in the folder of the last sample.
@@ -67,8 +67,9 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 
 ## Notes
 - Polyphony: one voice per channel of GATE or VO, whichever has more channels (up to 16).
-- With R MODE on Cut (the default), the sound stops as soon as the gate falls and REL does nothing. Choose another release mode to hear a release.
-- With L MODE on None, a gate held past S END starts the sample again from S STRT.
+- With R MODE on Cut, the sound stops as soon as the gate falls and REL does nothing.
+- With L MODE on None, the note stops at S END even if the gate is still held. It stays silent until the gate falls and a new gate or trigger arrives.
+- The loop points only matter while their loop is in use: L STRT and L END with L MODE on Forward or Ping-pong, R STRT with R MODE on Forward loop or Ping-pong loop.
 - In trigger mode with R MODE on Cut, the note stops right after the decay.
 - Stereo files are summed to mono. The file is resampled to the engine rate, and loaded again if you change the engine sample rate.
 - Saved with the patch: the sample path (not the audio), the Z+ state and the trigger mode option. Keep the file where it is.

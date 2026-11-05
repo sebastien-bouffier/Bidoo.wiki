@@ -32,7 +32,7 @@ antN plays an internet radio stream or an online MP3 file inside Rack. Type a UR
 | OUT R | Right audio. A mono stream gives the same signal on both. |
 
 ## Display and mouse
-- The text field is the URL entry. A changed URL is used the next time you press LISTEN.
+- The text field is the URL entry. A changed URL is used the next time you press LISTEN. Emptying the field clears the URL and stops playback.
 - **DATA BUFFER** bar: compressed data received but not yet decoded.
 - **AUDIO BUFFER** bar: decoded audio waiting to be played (full at about 5 s at 48 kHz).
 - The light in the LISTEN button: red = stopped; blinking red = the last stream failed (bad URL, network error, not MP3); green = connecting or buffering; blue = playing; blue with green = playing but the buffer runs low.

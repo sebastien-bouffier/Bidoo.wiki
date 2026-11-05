@@ -31,7 +31,7 @@
 | BPM (upper left) | 1-800 | Tempo in whole BPM. Used when the BPM input is unpatched (or while a followed clock is not measured yet). |
 | BPM (lower left, fine) | 0.00-0.99 | Adds hundredths of a BPM. |
 | SL (upper right, step length) | 0-1600 % | Step length in percent of a beat, in whole percent: 100 % = one beat, 50 % = half a beat, 400 % = four beats. |
-| SL (lower right, fine) | -0.50..+0.50 | Adds hundredths of a percent to the step length (the tooltip shows this as -50..50 %). |
+| SL (lower right, fine) | -0.50..+0.50 % of a beat | Added to the step length, in hundredths of a percent. |
 | TL (trigs length) | 0-100 % of the step | Length of each gate. At least 1 ms, so 0 % gives a trigger. |
 | T0 (trigs offset) | 0-100 % of the step | Delay before the first gate. |
 | CV | -5..+5 V | CV of the step. |

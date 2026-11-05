@@ -4,7 +4,7 @@
 
 **Effect · Distortion** · 7 HP
 
-rabBIT is a stereo bit crusher you play bit by bit. Each sample is turned into an 8-bit word (a sign bit and 7 level bits over ±5 V). The OFF column clears bits and the REV column flips them, then the word is turned back into a voltage. Each bit can be toggled by a button or a trigger, so you can sequence the damage.
+rabBIT is a stereo bit crusher you play bit by bit. Each sample is turned into an 8-bit word (a sign bit and 7 level bits over ±5 V). The OFF column clears bits and the REV column flips them, then the word is turned back into a voltage. With no bit switched, the signal passes clean. Each bit can be toggled by a button or a trigger, so you can sequence the damage.
 
 ## Quick start
 1. Patch a signal into IN L (and IN R for stereo) and OUT L/R to your mixer. Turn your monitors down first: it can get very loud and harsh.
@@ -39,9 +39,10 @@ rabBIT is a stereo bit crusher you play bit by bit. Each sample is turned into a
 | OUT R | Right, crushed. Same channel count as IN R. |
 
 ## Notes
-- The signal is always reduced to 127 steps per polarity over ±5 V (about 39 mV per step), even with every switch off. Anything beyond ±5 V is clipped to ±5 V.
+- With every switch off, the input passes clean: no steps, no clipping. As soon as one OFF or REV switch is on, the crushing fades in over 5 ms (and fades out the same way when the last one is turned off).
+- While crushing, the signal is reduced to 127 steps per polarity over ±5 V (about 39 mV per step). Anything beyond ±5 V is clipped to ±5 V.
 - Clearing a level bit pulls the signal towards 0 V. Clearing bit 8 makes negative halves positive (full-wave rectification); flipping it inverts the signal.
 - When OFF and REV are both on for the same bit, OFF wins.
 - The same switches apply to both sides and every channel. IN R does not follow IN L: patch both for stereo.
-- The OFF and REV states are saved with the patch. Randomize sets them at random. Initialize does not clear them: press the lit buttons to turn them off.
+- The OFF and REV states are saved with the patch. Randomize sets them at random. Initialize turns them all off.
 - Rack's bypass passes IN to OUT on each side.

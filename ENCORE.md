@@ -59,12 +59,12 @@ Note entry and navigation:
 | Keyboard (12 keys) | C..B | Click a key to give the selected trig that note and turn it on. Click the key it already has to turn the trig on or off. |
 | OCT 1-7 | -3..+3 V | Octave of the selected trig (OCT 4 = 0 V, C4). |
 | Step buttons (16) | | Click: select the trig for editing. Shift+click: turn the trig on/off and select it. |
-| PAGE 1:4-4:4 | | Show steps 1-16, 17-32, 33-48 or 49-64 on the step buttons. |
+| PAGE 1:4-4:4 | | Show steps 1-16, 17-32, 33-48 or 49-64 on the step buttons. The selected trig moves to the same position in the new page. |
 | PTRN knob | 1-8 | Pattern. |
 | ON/OFF 1-8 | | Click: mute / unmute the track. Shift+click: solo / unsolo the track and select it. |
 | SEL 1-8 | | Select the track to edit. |
 | FILL | button | Toggles fill mode (blue light). |
-| RUN | button | Starts / stops. Starting plays every track from the top. |
+| RUN | button | Starts / stops. Starting plays every track from the top, including tracks whose own RST input is patched. |
 | REC | on / off | Live recording on the selected track (red when on). |
 | QNT | on / off (default on) | Quantize recorded notes to the nearest step. Off: notes keep their timing as trim. |
 
@@ -72,8 +72,8 @@ Note entry and navigation:
 
 | Input | Description |
 |---|---|
-| CLK | Tick clock: each rising edge (threshold about 2 V) moves the tracks by Speed ticks; 32 ticks make one step. Nothing moves between clocks. |
-| RST | Reset (threshold about 2 V): all tracks restart from the top, except tracks whose own RST input is patched. |
+| CLK | Tick clock: each rising edge (high above 1 V, low below 0.1 V) moves the tracks by Speed ticks; 32 ticks make one step. Nothing moves between clocks. |
+| RST | Reset (high above 1 V, low below 0.1 V): all tracks restart from the top, except tracks whose own RST input is patched. |
 | GTE1, GTE2 | Signals passed to the gate outputs by trigs of Type GATE1 / GATE2. |
 | PTRN | Pattern CV: 0-10 V adds 0-8 to the PTRN knob, result patterns 1-8. |
 | RST 1-8 (track) | Restart that track from the top. |
@@ -113,14 +113,14 @@ Hover the mouse over a control and press a key.
 | The PTRN knob | C copy pattern, V paste pattern into the current one, E erase pattern, R random pattern, T full random pattern |
 
 What the random actions change:
-- **Random note**: on/off, octave (OCT 3-4), semitone (C to A#) and pulse count (0-9).
+- **Random note**: on/off, octave (OCT 3-4), semitone (C to A#) and pulse count (1-9).
 - **Random note+**: the same, plus slide, slide type, length (0-30 ticks) and pulse distance (0-30 ticks).
-- **Random condition**: condition (DICE to NEI), Val. and Base (0-99).
+- **Random condition**: condition (DICE to !NEI), Val. and Base (0-99).
 - **Full random** (trig): note+, condition, CV1 and CV2. **Random CV1/CV2**: 0-10 V.
-- **Random track**: length (1-63) and read mode (forward, backward, pendulum or random); trigs are not changed.
+- **Random track**: length (1-63) and read mode (any of the five); trigs are not changed.
 - **Random pattern**: random track settings on all 8 tracks. **Full random pattern**: also speed, and full random on every trig.
 
-Copy and paste work across patterns and tracks: copy, change the pattern or track, then paste.
+Copy and paste work across patterns and tracks: copy, change the pattern or track, then paste. Paste does nothing until something has been copied.
 
 ## Context menu
 
@@ -131,7 +131,7 @@ Copy and paste work across patterns and tracks: copy, change the pattern or trac
 - **Pattern**: erase, copy, paste, random, full random on the current pattern.
 - **Page**: erase, copy, paste and the random actions on the page shown.
 
-The menu also prints a shortcut for each item; a few of those hints (Rand Prob / Full Rand for trigs, Rand Notes+ / Rand Probs for tracks and pages) name the wrong key. The table above gives the keys the module really uses.
+The menu prints the same key next to each item.
 
 ## Notes
 

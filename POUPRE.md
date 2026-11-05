@@ -54,4 +54,5 @@ póUPrè plays one sample as up to 16 polyphonic voices. Each voice (channel) ha
 - Presets: **8** sets channels 1-8 to the 8 slices of the whole sample. **16** sets channels 1-16 to 16 slices. **32** and **64** give channels 1-16 the first 16 slices only, so they cover the first half or the first quarter of the sample. A preset also sets speed to x1, loop off and trigger mode on the channels it touches.
 - Stereo files are summed to mono. The file is resampled to the engine rate, and loaded again if you change the engine sample rate.
 - Saved with the patch: the path of the sample (not the audio itself) and the settings of all 16 channels. Keep the file where it is, or the module comes back empty.
+- Randomize changes the settings of all 16 channels (start, length, speed, loop, mode), not only the one shown.
 - Reset sets all 16 channels back to default (start 0 %, length 100 %, x1, trigger mode, loop off) and selects channel 1.

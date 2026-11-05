@@ -61,4 +61,4 @@ The knobs have no printed labels; the display shows each value under a short nam
 - The level detector holds the loudest peak over the last 25 to 50 ms, so low notes do not make the gain follow the waveform.
 - The output is soft-limited above 8 V (it never goes much above 10 V).
 - The bypass state of the LED button is saved with the patch. Rack's own bypass (Ctrl+E) passes IN straight to OUT.
-- The lookahead delay stays in the signal path when the LED bypass is on: the output is still delayed.
+- When the LED bypass is on, the lookahead delay crossfades to 0 over 10 ms as well: the bypassed output is not delayed.

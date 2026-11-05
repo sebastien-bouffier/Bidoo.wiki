@@ -8,7 +8,7 @@ EMILE turns a PNG image into sound. It reads one row of pixels at a time as a sp
 
 ## Quick start
 1. Right-click the panel and choose **Load image (png)**, or drop a PNG file on the panel. The image appears in the display.
-2. Press at least one of the four colour buttons (red, green, blue, white = alpha). All four are off on a new module, and EMILE is silent until one is on.
+2. The four colour buttons (red, green, blue, white = alpha) are all on for a new module, so the image plays straight away. Turn some off to hear only part of the colours.
 3. Patch **OUT** to a mixer. You hear the row under the blue line.
 4. Turn **POS** to move through the image, or patch a slow ramp into the **POS** input.
 5. Adjust **TUNE**, **CURVE** and **GAIN** to taste.
@@ -22,7 +22,7 @@ EMILE turns a PNG image into sound. It reads one row of pixels at a time as a sp
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| Red / green / blue / white buttons | On / Off | Toggle which colour channels of the image are heard: red, green, blue and alpha (white light). The level of each pixel is the average of the channels that are on. All off by default. |
+| Red / green / blue / white buttons | On / Off | Toggle which colour channels of the image are heard: red, green, blue and alpha (white light). The level of each pixel is the average of the channels that are on. All on by default; Initialize turns them all on again. EMILE is silent with all four off. |
 | TUNE | -4..+6 octaves | Shifts all frequencies, in octaves. Frequencies pushed above the top of the spectrum are dropped. |
 | POS (position) | 0-100 % | The row being played: 0 % = top row, 100 % = bottom row. |
 | CURVE (frequency curve) | 0.01-0.1 | How the width of the image maps to frequency. Low values squeeze the picture toward the bass, high values spread it toward the treble. Default 0.05. |
