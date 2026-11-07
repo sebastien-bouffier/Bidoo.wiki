@@ -32,6 +32,7 @@
 **Samplers**
 
 - [sOUNAiRe](SOUNAIRE)
+- [cOPIA](COPIA)
 - [[OUAIve]]
 - [[eDsaroS]]
 - [póUPrè](POUPRE)
