@@ -106,6 +106,6 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 
 ## Common to every module
 
-- **Theme**: right-click any bId°° module and pick a panel colour under **Theme** (Light, Dark, Black, Blue or Green). Your choice also becomes the default for the next Bidoo modules you add.
+- **Theme**: right-click any bId°° module and pick a panel colour under **Theme** (Light, Dark or Black). Your choice also becomes the default for the next Bidoo modules you add. sOUNAiRe has a single look (its Riso panel), so it has no Theme menu.
 - Panel pictures on these pages are taken with no module running, so displays and screens are blank.
 - Polyphony, what is saved with the patch and the expanders are described in the **Notes** section of each page.
