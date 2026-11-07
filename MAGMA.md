@@ -60,7 +60,7 @@ maGma plays one sample as up to 16 polyphonic voices, each with its own slice, s
 - Polyphony: the number of voices is the channel count of TRIG. Channel *n* of TRIG plays with the settings of channel *n*; a mono TRIG cable only plays channel 1. CV inputs are polyphonic: channel *n* modulates voice *n*, a mono CV modulates every voice.
 - Presets: **8** sets channels 1-8 to the 8 slices of the whole sample, **16** sets channels 1-16 to 16 slices. **32** and **64** give channels 1-16 the first 16 slices only (first half or first quarter of the sample). A preset also sets speed x1, loop off and trigger mode; filter and kill settings are kept.
 - A choked voice is stopped, not muted: it only plays again on its next trigger.
-- When two channels choke each other, the one triggered last plays and cuts the other.
+- When two channels choke each other, the one triggered last plays and cuts the other. If both are triggered on the same sample, the lower channel plays and the higher one is cut.
 - Stereo files are summed to mono. The file is resampled to the engine rate, with its timing and length kept exactly, and loaded again if you change the engine sample rate.
 - A sample loads even while the module is bypassed.
 - No clicks: starts, retriggers, gate releases, chokes and loop jumps crossfade over 2 ms, and a slice played to its end fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (files longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long files.

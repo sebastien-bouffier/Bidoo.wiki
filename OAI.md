@@ -60,7 +60,7 @@ oAï is a 16-channel polyphonic sample player with one sample per channel. Each 
 - The light at the top shows the selected channel: red = no sample, green = sample loaded.
 - Polyphony: the number of voices is the channel count of TRIG. A mono TRIG cable only plays channel 1. CV inputs are polyphonic: channel *n* modulates voice *n*, a mono CV modulates every voice.
 - A choked voice is stopped, not muted: it only plays again on its next trigger.
-- When two channels choke each other, the one triggered last plays and cuts the other.
+- When two channels choke each other, the one triggered last plays and cuts the other. If both are triggered on the same sample, the lower channel plays and the higher one is cut.
 - Stereo files are summed to mono. Files are resampled to the engine rate, with their timing and length kept exactly, and loaded again if you change the engine sample rate.
 - Samples load even while the module is bypassed.
 - No clicks: starts, retriggers, gate releases, chokes and loop jumps crossfade over 2 ms, and a slice played to its end fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (files longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long files.
