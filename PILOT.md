@@ -148,4 +148,5 @@ Right-click a scene knob:
 - Paste does nothing until a bank or a scene has been copied. A copied scene can be pasted into another bank.
 - Saved with the patch: all 16 banks of 16 scenes, control types, VOLTAGE settings, root notes, scales, Const. override flags, labels, tape visibility, move type, WAIT mode and CURVE.
 - Initialize clears every scene of every bank, sets all controls to blue with VOLTAGE blue (0 to 10 V), Root note and Scale to No, Const. override on and empty labels, and TYPE to Ф. Randomize fills all scenes of the current bank with random values and gives each control a random type (any of the five).
+- After loading a patch or adding the module, the first trigger leaves the scene MORPH sits on: from the bottom scene (MORPH at 0%) it morphs to the top scene, from the top scene it goes back to the bottom one.
 - POLY always carries 16 channels.

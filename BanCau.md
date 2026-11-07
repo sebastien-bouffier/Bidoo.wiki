@@ -2,7 +2,7 @@
 
 ![BanCoù](https://raw.githubusercontent.com/wiki/sebastien-bouffier/Bidoo/images/BanCau.png)
 
-**Envelope generator · Oscillator · VCO · LFO · Waveshaper** · 15 HP
+**Envelope generator · Function generator · Oscillator · LFO · Waveshaper** · 15 HP
 
 BanCoù is a dual slope generator modelled on the Serge Dual Universal Slope Generator. Each of the two sides makes a rise-then-fall shape from 0 to 10 V. Trigger it and it is an attack-decay envelope; switch on cycle and it is an LFO or, with fast times and V/oct, a VCO; feed a signal into IN and it is a slew limiter (lag processor). Both sides are identical except for their middle output.
 
