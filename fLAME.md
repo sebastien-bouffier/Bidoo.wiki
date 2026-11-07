@@ -38,7 +38,7 @@ fLAME is a scrolling spectrum display (a waterfall of FFT frames). Draw a box on
 - Low frequencies are on the left and get most of the width; Nyquist is at the right edge. At 48 kHz the middle of the display is around 1.6 kHz.
 - The dark shape along the right edge shows, row by row, the amplitude of the band chosen by the box.
 - Click to set one corner of the box, drag to size it. A click without a drag removes the box (OUT goes to 0 V).
-- OUT is the RMS of the band amplitude over the rows covered by the box. It updates once per row, so it moves in small steps.
+- OUT is the RMS of the band amplitude over the rows covered by the box. It updates once per row and is smoothed over 5 ms, so it glides from one value to the next instead of moving in steps.
 
 ## Notes
 - Saved with the patch: the box, the FFT size and the colour.

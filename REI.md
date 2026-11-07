@@ -55,8 +55,8 @@ REI is a stereo reverb with a shimmer (pitched feedback) and a freeze. It runs t
 | OUT R | Right: dry plus reverb. |
 
 ## Context menu
-- **Algorithm**: HALL, ROOM, CHAMBER, PLATE, SPRING, NON-LIN, REVERSE, CLOUD. Default HALL.
-- **Pre-delay**: 0, 10, 20, 40, 80 or 150 ms before the reverb starts. Default 10 ms.
+- **Algorithm**: HALL, ROOM, CHAMBER, PLATE, SPRING, NON-LIN, REVERSE, CLOUD. Default HALL. On a change the wet output fades out over 10 ms, the new algorithm starts empty and fades in over 10 ms.
+- **Pre-delay**: 0, 10, 20, 40, 80 or 150 ms before the reverb starts. Default 10 ms. A change crossfades over 10 ms, without a click.
 - **Modulation**: 0, 15, 30, 50, 75 or 100 %. Line modulation: chorus in the tail, wobble on the spring. Default 30 %.
 
 ## Notes
@@ -66,4 +66,5 @@ REI is a stereo reverb with a shimmer (pitched feedback) and a freeze. It runs t
 - The decay glides over about 100 ms when DECAY moves, so modulating it bends the tail instead of clicking.
 - The reverb is processed in blocks of 32 samples: the wet signal is 32 samples late (0.7 ms at 48 kHz). The dry signal is not delayed.
 - CV inputs are mono.
-- Saved with the patch: freeze state, algorithm, pre-delay and modulation. Initialize resets them to Hall, 10 ms, 30 %, freeze off.
+- The shimmer sounds the same at 44.1, 48, 96 and 192 kHz.
+- Saved with the patch: algorithm, pre-delay and modulation. The freeze is not saved: a patch always opens with freeze off. Initialize resets them to Hall, 10 ms, 30 %, freeze off.

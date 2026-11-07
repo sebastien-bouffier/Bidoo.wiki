@@ -56,8 +56,9 @@ OUAIve is a stereo sample player with three trigger modes: one-shot trigger, gat
 
 ## Notes
 - **TRIG mode**: a trigger plays the whole sample from the start (from the end when backward), or from the POS position when POS is patched. Forward and backward stop at the end; repeat loops to the start (or to the POS position).
-- **GATE mode**: without POS, the sample plays from the start when the gate opens and stops when it closes. With POS patched, POS sets the play head directly and you hear it only while the gate is high; speed has no effect then.
+- **GATE mode**: without POS, the sample plays from the start when the gate opens and stops when it closes. With POS patched, POS sets the play head directly (smoothed over about 5 ms) and you hear it only while the gate is high; speed has no effect then.
 - **SLICE mode**: each trigger plays the next slice, or the slice chosen by POS. Forward plays the slice once, backward plays it from its end to its start, repeat loops it.
 - In TRIG and SLICE modes, repeat keeps looping until the next trigger. To stop it, send a trigger to the reset input.
+- No clicks: starts, retriggers, stops, resets and loop jumps crossfade over 2 ms, and playback that stops at the end of the sample or slice fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (files longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long files.
 - Not polyphonic.
-- Saved with the patch: the sample path (not the audio), the trigger mode and the read mode. Keep the file where it is. The file is resampled to the engine rate and loaded again if you change the engine sample rate.
+- Saved with the patch: the sample path (not the audio), the trigger mode and the read mode. Keep the file where it is. The file is resampled to the engine rate, with its timing and length kept exactly, and loaded again if you change the engine sample rate. A sample loads even while the module is bypassed.

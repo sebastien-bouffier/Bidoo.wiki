@@ -109,7 +109,8 @@ The export items are greyed out while the table is empty.
 
 ## Notes
 - Polyphony: up to 16 notes from V/O, each with 1 to 3 unison voices. Mono FM, SYNC, SCAN and RNG cables apply to all notes.
-- Playback is band-limited: each frame is stored at several harmonic resolutions and the right one is chosen for each note's pitch, so high notes do not alias.
+- Playback is band-limited: each frame is stored at several harmonic resolutions and the right one is chosen for each note's pitch, so high notes do not alias. Between two resolutions the next one fades in, so the top harmonics fade out smoothly as the pitch rises.
+- Any change to the table (an edit, a load, a morph) crossfades into the sound over 10 ms, without a click.
 - Saved with the patch: your original (non-morphed) frames, the morph type (morphing is redone on load), the frame size and the three display options.
 - Editing a morphed frame, with the spectrum editor or the frame tools (↕~, ∩~, ƒ~), turns it into an original frame: it is saved with the patch and takes part in the next morph.
 - On a morphed table, the whole-table tools ↕, ↨, ∩≈ and ƒ≈ work on your original frames, then the in-between frames are morphed again from them. A reloaded patch rebuilds the same table.

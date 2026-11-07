@@ -81,7 +81,7 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 
 ## Display and mouse
 
-- The main display shows the play mode (►, ◄, ►◄, ►* random, ►? brownian), "steps:N" or "pulses:N", the root note (including the KEY CV) and scale, the edited pattern "Pn" and, blinking, the played pattern.
+- The main display shows the play mode (►, ◄, ►◄, ►* random, ►? brownian), "steps:N" or "pulses:N", the root note (including the KEY CV) and scale, the edited pattern "Pn" and the played pattern, blinking (0.5 s on, 0.25 s off).
 - The display above the PITCH row shows each stage's note name after sensitivity, transposition and quantizing (without the random offset).
 - The display above the PULSE row shows each pulse count; the one above the GATE row shows each gate mode as an icon (empty bar = Rest, empty bar with a filled first square = Single, three squares = Multiple, full bar = Hold, G1, G2).
 - The SL and SK lights show the slide and skip state; they flash (inverted) when the stage plays.

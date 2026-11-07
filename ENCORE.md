@@ -30,7 +30,7 @@ Track section (applies to the selected track of the current pattern):
 | Control | Range | Description |
 |---|---|---|
 | Steps | 1-64 | Track length. |
-| Speed | x1-x8 | Ticks played per clock (a step is 32 ticks). |
+| Speed | x1-x8 | Ticks played per clock (a step is 32 ticks). At x3, x5, x6 and x7 a step does not end on a clock; the ticks played past the end of the track carry into the next loop, so tracks keep exact time against each other. |
 | Read | ►, ◄, ►◄, ►*, ►? | Play direction: forward, backward, pendulum, random, brownian (50 % forward, 25 % back, 25 % repeat). |
 | Root | C..B | Root note of the track's scale. |
 | Scale | No, Ionian ... Chromatic | Quantizer scale for V/O. "No" = not quantized. |

@@ -28,15 +28,15 @@ mINIBar is the compact, polyphonic version of [[baR]]. It runs one peak compress
 | ATTACK | 1-100 ms | How fast the gain goes down. |
 | RELEASE | 1-300 ms | How fast the gain comes back. |
 | KNEE | 0-24 dB | Width of the soft knee. |
-| GAIN (make-up) | 0-60 dB | Gain added after compression. |
-| MIX | 0-100 % | Dry/wet balance. |
+| GAIN (make-up) | 0-60 dB | Gain added after compression. Glides over about 10 ms when it moves. |
+| MIX | 0-100 % | Dry/wet balance. Glides over about 10 ms when it moves. |
 | AHEAD (lookahead) | 0-200 % of the attack | Delays the audio by this share of the attack time (up to 200 ms) so the compressor reacts before the sound arrives. |
 
 ## Inputs
 | Input | Description |
 |---|---|
 | IN | Audio, polyphonic. One compressor per channel. |
-| SC | Sidechain. When patched, it drives the compressors instead of the audio. A mono cable drives every channel; a polyphonic one drives channel by channel. |
+| SC | Sidechain. When patched, it drives the compressors instead of the audio. A mono cable drives every channel; a polyphonic one drives channel by channel, wrapping around when it has fewer channels than IN. |
 
 ## Outputs
 | Output | Description |
@@ -52,7 +52,7 @@ mINIBar is the compact, polyphonic version of [[baR]]. It runs one peak compress
 
 ## Notes
 - The channels are not linked: each one has its own detector and gain.
-- The detector holds the loudest peak over the last 25 to 50 ms.
+- The detector follows peaks at once and falls back with the release time (at most 25 ms), so even a 1 ms release works.
 - The output is soft-limited above 8 V.
 - The bypass state is saved with the patch. Rack's bypass (Ctrl+E) passes IN to OUT.
-- When the LED bypass is on, the lookahead delay crossfades to 0 as well: the bypassed output is not delayed.
+- When the LED bypass is on, the lookahead delay stays: the output keeps the same delay, so no audio is skipped or repeated when you switch the bypass.

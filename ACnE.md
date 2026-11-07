@@ -42,7 +42,7 @@ ACnE is a matrix mixer: 16 inputs, 8 outputs, and one level knob for every input
 | Input | Description |
 |---|---|
 | IN 1-16 | The 16 sources. A polyphonic cable is summed to mono. |
-| Small jack left of SNAPSHOTS (scene) | Scene select: 0.625 V per scene, 0 V = scene 1, 9.375 V and above = scene 16. When patched, it replaces the scene buttons. |
+| Small jack left of SNAPSHOTS (scene) | Scene select: 0.625 V per scene, 0 V = scene 1, 9.375 V and above = scene 16. A scene is left only once the CV is 50 mV past the edges of its band, so a CV sitting on a boundary does not flip between two scenes. When patched, it replaces the scene buttons. |
 
 ## Outputs
 | Output | Description |

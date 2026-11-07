@@ -41,7 +41,7 @@ fREIN is a tape stop. A STOP trigger slows the signal down to a halt, like a tur
 - The LED at the top: green when the input passes, blue while the tape slows down or spins up, red when stopped.
 - The time is read when the trigger arrives; moving TIME during a stop does not change it.
 - After STOP the output stays silent until START.
-- START plays from the moment it is pressed, slowed down at first. Once up to speed, the output crossfades to the live input over 10 ms.
-- The sound fades in and out over the slowest tenth of the speed, so there is no click at the stop.
+- START plays from the moment it is pressed, slowed down at first. Once up to speed, the output crossfades to the live input over 10 ms (equal-power).
+- The sound fades in and out over the slowest tenth of the speed, so there is no click at the stop. Every STOP and START, even in the middle of a stop or spin-up, crossfades from the last output over 5 ms, so there is no click there either.
 - A new STOP during a stop or spin-up starts a new stop from full speed.
 - Rack's bypass passes IN to OUT. The state (playing or stopped) is not saved with the patch.

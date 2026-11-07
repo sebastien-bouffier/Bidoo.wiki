@@ -25,9 +25,9 @@ lIMbO is a stereo 4-pole (24 dB/oct) low-pass ladder filter, polyphonic. In LIN 
 |---|---|---|
 | FREQ (cutoff) | 22.6 Hz-16.4 kHz | Cutoff frequency, exponential, default fully open. |
 | RES (resonance) | 0-100 % | Feedback around the ladder. At 100 % the peak is strong but the filter does not self-oscillate. |
-| GAIN (gain boost) | 0-100 % | LIN: output gain from x1 to x8 (0 to +18 dB). NON LIN: drive into the saturating stages; the output level is not boosted. |
+| GAIN (gain boost) | 0-100 % | LIN: output gain from x1 to x8 (0 to +18 dB). NON LIN: drive into the saturating stages; the output level is not boosted. In both modes the resonance stays where RES sets it. |
 | F.MOD (cutoff CV amount) | -100..+100 % | Attenuverter for the FREQ input. 100 % = 1 V/oct. Default 0 %: the FREQ input does nothing until you turn it. |
-| NON LIN / LIN (mode) | Linear / Saturated | LIN (down, default): clean filter. NON LIN (up): tanh saturation in each stage. |
+| NON LIN / LIN (mode) | Linear / Saturated | LIN (down, default): clean filter. NON LIN (up): tanh saturation in each stage, oversampled 2x to keep aliasing down. |
 
 ## Inputs
 | Input | Description |

@@ -15,10 +15,9 @@ maGma plays one sample as up to 16 polyphonic voices, each with its own slice, s
 
 ## How to use it
 - **Chop and rearrange a break**: load a break, press **16**, and drive TRIG from a polyphonic gate sequencer (or 16 gate rows merged with VCV Merge). Each channel plays one sixteenth of the bar.
-- **Hi-hat choke**: put an open hat slice on channel 2 and a closed hat on channel 1. Select channel 1 and set KILL to 2. When channel 1 plays, channel 2 stops.
+- **Hi-hat choke**: put an open hat slice on channel 2 and a closed hat on channel 1. Select channel 1 and set KILL to 2. When channel 1 plays, channel 2 stops. Set channel 2's KILL to 1 as well and each hat cuts the other: the one played last wins.
 - **Tighter slice chains**: when slices play in order (1, 2, 3...), set each channel's KILL to the channel before it (channel 2 kills 1, channel 3 kills 2...). Each new slice cuts the previous one, so long slices do not overlap. Each channel can choke only one other channel.
 - **Filter sweeps per slice**: select a channel, set FLT.TYP. to LP, and patch a VCV ADSR or LFO into FREQ (1V/oct). With a polyphonic CV, each voice gets its own sweep.
-- **Clean up clicks**: a low-pass at a few kHz on short slices softens the clicks at slice edges.
 
 ## Controls
 | Control | Range | Description |
@@ -61,6 +60,9 @@ maGma plays one sample as up to 16 polyphonic voices, each with its own slice, s
 - Polyphony: the number of voices is the channel count of TRIG. Channel *n* of TRIG plays with the settings of channel *n*; a mono TRIG cable only plays channel 1. CV inputs are polyphonic: channel *n* modulates voice *n*, a mono CV modulates every voice.
 - Presets: **8** sets channels 1-8 to the 8 slices of the whole sample, **16** sets channels 1-16 to 16 slices. **32** and **64** give channels 1-16 the first 16 slices only (first half or first quarter of the sample). A preset also sets speed x1, loop off and trigger mode; filter and kill settings are kept.
 - A choked voice is stopped, not muted: it only plays again on its next trigger.
-- Stereo files are summed to mono. The file is resampled to the engine rate, and loaded again if you change the engine sample rate.
+- When two channels choke each other, the one triggered last plays and cuts the other.
+- Stereo files are summed to mono. The file is resampled to the engine rate, with its timing and length kept exactly, and loaded again if you change the engine sample rate.
+- A sample loads even while the module is bypassed.
+- No clicks: starts, retriggers, gate releases, chokes and loop jumps crossfade over 2 ms, and a slice played to its end fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (files longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long files.
 - Saved with the patch: the sample path (not the audio) and the settings of all 16 channels.
 - Randomize changes the settings of all 16 channels (start, length, speed, loop, mode, filter, kill). Reset sets all 16 channels back to default and selects channel 1.

@@ -48,6 +48,7 @@ ForK is a formant oscillator: it sings vowels. Four formants, each with a freque
 ## Notes
 - Polyphony: up to 16 voices, set by V/O. A mono CV on an F or G input applies to all voices.
 - Formant frequencies and levels glide over about 20 ms, so presets and CV jumps do not click.
+- Each formant rides on clean cosine carriers, so it adds no ghost formant at three times its frequency.
 - Saved with the patch: the preset position, so Presets goes on from the next vowel after a reload. The knob values are saved as usual.
 - Initialize (right-click > Initialize) goes back to the first preset: the next press loads the second one.
 - Very high pitches lose the vowel character, because the formants then fall between few harmonics.

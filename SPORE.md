@@ -21,7 +21,7 @@ SPORE (SpOre on the panel) is a granular pitch shifter and time smearer. It cuts
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| PITCH | -12..+12 semitones | Playback pitch of the grains. |
+| PITCH | -12..+12 semitones | Playback pitch of the grains. Pitched up, grains are read from band-limited copies of the input, so they do not alias. |
 | SIZE (grain size) | 1-100 ms | Length of each grain. |
 | ANALYSIS (analysis hop) | 1-200 ms | A new grain is taken from the input every this many ms. |
 | SYNTHESIS (synthesis hop) | 1-200 ms | A grain is played every this many ms, in the order they were taken. |
@@ -46,5 +46,7 @@ SPORE (SpOre on the panel) is a granular pitch shifter and time smearer. It cuts
 - Mono: polyphonic cables are read on their first channel only.
 - When the synthesis hop is longer than a grain, the grain repeats to fill the gap.
 - SPORE keeps the last 4 seconds of input. When SYNTHESIS is much slower than ANALYSIS, grains pile up and the oldest ones are dropped when they fall out of those 4 s, so the output lags the input by up to 4 s.
-- The level is corrected for the overlap of the grains. The output is soft-limited above 8 V.
+- A grain becomes ready to play about 2 ms (at 48 kHz) after it is fully recorded (the time the band-limited copies need).
+- The level is corrected for the grain windows actually playing, smoothed over about 20 ms; sparse grains are never boosted. The output is soft-limited above 8 V.
+- With OUT unpatched, SPORE keeps recording but plays no grains, so it uses little CPU.
 - Nothing beyond the knobs is saved with the patch.

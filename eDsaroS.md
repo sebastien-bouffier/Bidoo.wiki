@@ -14,7 +14,7 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 5. **R MODE** is on "play to the end" by default: turn **REL** up for a longer release tail.
 
 ## How to use it
-- **Sustaining instrument from one note**: load a long note, set L MODE to forward loop and put L STRT and L END on a steady part of the sound. Turn Z+ on to avoid clicks at the loop points. The loop plays as long as you hold the key.
+- **Sustaining instrument from one note**: load a long note, set L MODE to forward loop and put L STRT and L END on a steady part of the sound. Loop points are crossfaded over 2 ms; turn Z+ on for even smoother joins. The loop plays as long as you hold the key.
 - **Pads with a ping-pong loop**: set L MODE to ping-pong, use a long ATT (a few seconds) and a high SUS. Ping-pong loops hide loop seams on textures.
 - **Release tail from a different part of the sample**: set R MODE to forward loop or ping-pong and move R STRT. When you release the key, playback jumps between R STRT and S END while the REL envelope fades it out.
 - **Drum hits from triggers**: enable **Trigger mode** in the context menu, set ATT to 0, DEC to the hit length and SUS to 0. Short triggers from a sequencer now play the full attack and decay, then the release, whatever the gate length.
@@ -28,9 +28,9 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 | L STRT (loop start) | 0-100 % | Start of the sustain loop. Kept between S STRT and S END. |
 | L END (loop end) | 0-100 % | End of the sustain loop. Kept between L STRT and S END. Default 100 %. |
 | R STRT (release start) | 0-100 % | Start of the release loop (R MODE forward loop or ping-pong). Default 100 %. |
-| ATT (attack) | 0-20 s | Attack time, from INIT to PEAK. Default 0. |
+| ATT (attack) | 0-20 s | Attack time, from INIT to PEAK. A retrigger of a voice that still sounds (in its release, or in trigger mode) starts the attack from the current level instead of INIT. Default 0. |
 | DEC (decay) | 0-60 s | Decay time, from PEAK to SUS. Default 0.2 s. |
-| REL (release) | 0-60 s | Release time, from the current level to 0 when the gate falls. Default 0.5 s. Has no effect when R MODE is Cut. |
+| REL (release) | 0-60 s | Release time, from the current level to 0 when the gate falls. At 0 the sound stops at once. Default 0.5 s. Has no effect when R MODE is Cut. |
 | SLOPE (under ATT, DEC, REL) | 0-100 % | Curve of that segment. 50 % is close to a straight line; lower and higher values bend it one way or the other. |
 | INIT | 0-100 % | Level at the start of the attack. Default 0 %. |
 | PEAK | 0-100 % | Level at the end of the attack. Default 100 %. |
@@ -71,5 +71,6 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 - With L MODE on None, the note stops at S END even if the gate is still held. It stays silent until the gate falls and a new gate or trigger arrives.
 - The loop points only matter while their loop is in use: L STRT and L END with L MODE on Forward or Ping-pong, R STRT with R MODE on Forward loop or Ping-pong loop.
 - In trigger mode with R MODE on Cut, the note stops right after the decay.
-- Stereo files are summed to mono. The file is resampled to the engine rate, and loaded again if you change the engine sample rate.
+- No clicks: every jump of the play head (loop points, ping-pong turns, release loops, retriggers) crossfades over 2 ms, and every sudden stop (Cut, REL at 0, S END with no loop) fades over 2 ms.
+- Stereo files are summed to mono. The file is resampled to the engine rate, with its timing and length kept exactly, and loaded again if you change the engine sample rate. A sample loads even while the module is bypassed.
 - Saved with the patch: the sample path (not the audio), the Z+ state and the trigger mode option. Keep the file where it is.

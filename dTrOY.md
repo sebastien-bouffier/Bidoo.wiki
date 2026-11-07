@@ -76,7 +76,7 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 
 ## Display and mouse
 
-- The display shows the play mode (►, ◄, ►◄, ►* random, ►? brownian), "steps:N" or "pulses:N", the root note and scale of the edited pattern, the edited pattern "Pn" and, blinking, the played pattern.
+- The display shows the play mode (►, ◄, ►◄, ►* random, ►? brownian), "steps:N" or "pulses:N", the root note and scale of the edited pattern, the edited pattern "Pn" and the played pattern, blinking (0.5 s on, 0.25 s off).
 - The SL and SK lights show the slide and skip state of each stage; they flash (inverted) when the stage plays.
 
 ## Context menu

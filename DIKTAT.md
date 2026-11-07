@@ -51,4 +51,5 @@ Each chord note is found by counting scale degrees from the quantized note: the 
 - Polyphony: the pitch input sets the channel count. In Individual mode, the ROOT NOTE and SCALE inputs are read per channel, and a mono CV there applies to every channel. In Global mode the first channel of those inputs drives all channels.
 - Every channel starts at root C and scale Ionian, the knob defaults. Initialize (right-click > Initialize) sets them all back.
 - Quantized notes cover -4 V to +6 V. Input outside this range gives the lowest or highest note of the scale. Chord notes above the range are built an octave lower and raised back up, so they stay correct.
+- When a scale is set, the chord is held until the input moves a quarter semitone (1/48 V) away from the voltage it was found for, or the root or scale changes. Noise on a note sitting between two scale notes does not make the outputs flip between them.
 - Saved with the patch: the root and scale of all 16 channels, the selected channel and the mode.

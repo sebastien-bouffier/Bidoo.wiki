@@ -51,8 +51,9 @@ dFUZE is a stereo reverb built on GVerb: one reverb per side, with room size, re
 | OUT R | Reverb of the right input. |
 
 ## Notes
-- Each side has its own reverb: OUT L only hears IN L and OUT R only hears IN R. With a mono source and IN R unpatched, both outputs are the same.
+- Each side has its own reverb: OUT L only hears IN L and OUT R only hears IN R. The two sides end in different diffusers, so even a mono source (IN R unpatched) gives a wide, smooth stereo tail.
 - CV inputs are mono. Negative CV subtracts from the knob; the result is clamped to the knob range.
 - The output is soft-limited above 8 V.
 - While frozen, TIME, DAMP and their CVs have no effect. SIZE, BANDWIDTH, EARLY and TAIL still act.
+- The early reflections follow TIME too: a short TIME in a large room makes them quieter.
 - The freeze state is saved with the patch. Initialize turns it off.

@@ -104,7 +104,7 @@ The tooltips show note names for ROOT, LOW, HIGH and CUTOFF. In SLICES mode the 
 | END | 0-100 % | End point of the playback. Same as the right white marker. START and END can be crossed: the lower one is the start. In SLICES mode: end inside each slice. |
 | LOOP IN (loop start) | 0-100 % | Start of the loop region (orange marker). Not used in SLICES mode. |
 | LOOP OUT (loop end) | 0-100 % | End of the loop region (orange marker). Not used in SLICES mode. |
-| X-FADE (loop crossfade) | 0-500 ms | Crossfade at the loop seam, default 10 ms. At least 1 ms, at most half the loop. In Forward mode the end of the loop fades into the sample before LOOP IN; when there is too little sample there (a loop from 0 %), the sample after LOOP OUT fades into the start of the loop instead. Reverse works the other way round. The crossfade is also limited by the sample available on that side. No crossfade in Ping-pong mode. In SLICES mode it applies to the Loop and Reverse loop slices, the same way. |
+| X-FADE (loop crossfade) | 0-500 ms | Crossfade at the loop seam, default 10 ms. At least 1 ms, at most half the loop. In Forward mode the end of the loop fades into the sample before LOOP IN; when there is too little sample there (a loop from 0 %), the sample after LOOP OUT fades into the start of the loop instead. Reverse works the other way round. The crossfade is also limited by the sample available on that side. The fade law is set in the context menu (constant level by default, or linear). No crossfade in Ping-pong mode. In SLICES mode it applies to the Loop and Reverse loop slices, the same way. |
 | LOOP | Off / Forward / Ping-pong / Reverse | Loop mode. The voice plays from START; once the playhead enters the loop region it stays there until the note ends. Reverse plays the loop backward. A loop shorter than 16 sample frames is ignored. Not used in SLICES mode. |
 | REVERSE | Off / On | Plays the whole sample backward: playback starts from END and goes towards START. Loop modes still apply, mirrored. The button is lit blue when on, faded in SLICES mode, where it does nothing. |
 | LEGATO (one voice) | Off / On | One voice only. A new note while another is held changes the pitch without restarting the sample. The button is lit blue when on, faded in SLICES mode, where it is off. |
@@ -118,7 +118,7 @@ The tooltips show note names for ROOT, LOW, HIGH and CUTOFF. In SLICES mode the 
 | LEVEL | 0-100 % | Output level, default 80 %. |
 | FILTER | Off / Low-pass / High-pass / Band-pass / Notch | Filter mode, one filter per voice. Default Off. |
 | SLOPE (filter slope) | 12 / 24 / 36 / 48 dB/oct | Filter steepness (1 to 4 state-variable stages). Default 24 dB/oct. |
-| CUTOFF | C-1..D#10 (about 8 Hz-20 kHz) | Cutoff frequency, shown as a note. Kept under 0.45 x the engine sample rate. |
+| CUTOFF | C-1..D#10 (about 8 Hz-20 kHz) | Cutoff frequency, shown as a note. Kept under 0.45 x the engine sample rate. Cutoff and resonance glide from one value to the next, so audio-rate CV on CUTOFF does not crackle. |
 | RES (resonance) | 0-100 % | Resonance, applied on the last filter stage. |
 | ATTACK | 0-2 s | Envelope attack, exponential knob. Never faster than 1 ms, to avoid clicks. A slice can have its own attack. |
 | RELEASE | 2 ms-5 s | Envelope release after the gate goes low, exponential knob. Default about 46 ms. A slice can have its own release. |
@@ -196,6 +196,7 @@ Mouse:
 - **Normalize the sample**: on by default. Plays the sample so that its peak sits at about -1 dBFS, whatever its recorded level. The display follows this setting.
 - **Find the root note when loading**: on by default. Detects the pitch of the sample when it loads (YIN algorithm, median pitch of the voiced parts between 40 Hz and 2 kHz) and sets ROOT to the nearest note, keeping the remaining offset in cents for tuning. If nothing pitched is found, ROOT is not changed and the cents offset is cleared.
 - **Polyphonic outputs (one channel per voice)**: on by default. When off, all voices are mixed into one channel on L and R. Legato always gives one channel.
+- **Equal-power loop crossfade (off: linear)**: on by default. The loop crossfade keeps a constant level whatever the material: no dip on noisy or uncorrelated material, no bump on a steady tone. Off, it is a plain linear fade.
 - **Pitch bend range**: 1, 2, 7, 12 or 24 semitones for -5..+5 V on BEND. Default 2.
 
 **Clock (CLOCK input)**
@@ -224,6 +225,8 @@ Five reminder lines about the gestures close the menu (marker drag with Shift, w
 - **Polyphony**: up to 16 voices, one per input channel, plus a voice for TRIG and one for the clicked key or pad. All the playing CV inputs are polyphonic (V/OCT, GATE, VEL, BEND, START, SPEED, CUTOFF, RES, PITCH, PLAY); a mono cable on VEL, SPEED, CUTOFF, RES or PITCH applies to every voice.
 - **Saved with the patch**: the sample itself, written as `sample.flac` in the patch storage as soon as it loads or a recording ends (16 or 24 bit, as the source, 24 bit for a recording; mono or stereo, only the first two channels of a multichannel file are kept). Markers and ROOT are kept when the patch reloads. The cuts and, for each slice, its play type, choke group, level, tune, pan, attack and release are saved too, as are the selected slice, the detector and sensitivity, the clock settings, the options of the context menu, the cents offset of the detected root and the sample name.
 - **Stretch voices**: at most 6 voices are stretched at once; extra voices fall back to Repitch. The stretchers are prepared in the background the first time you pick a Stretch mode (or change sample rate), so the very first notes may play in Repitch. Switching between "default" and "cheaper" stops the stretched voices that are playing.
+- **Sample rate**: a loaded file (or recording) is resampled to Rack's sample rate once, in the background, so it plays at its true pitch and speed at any engine rate. When you change Rack's sample rate, the notes playing fade out and the sample is prepared again.
+- **Pitching up is anti-aliased**: notes above the sample's own pitch are read from band-limited copies of the sample, so high notes do not get harsh metallic aliasing.
 - **Ends and retriggers are declicked**: a 2 ms fade before the end of a sample or slice that does not loop, a 3 ms fade on a retriggered or choked note, at least 1 ms of attack.
 - **Legato**: only one voice plays and the output is mono. When you release the latest note while others are held, the pitch goes to another held note without restarting.
 - **LOW and HIGH**: a note is checked against the range only when it starts.

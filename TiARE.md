@@ -4,7 +4,7 @@
 
 **Oscillator · LFO** · 12 HP
 
-TiARE is a phase distortion oscillator. It has the four classic waves (sine, triangle, saw, square), but the speed at which each cycle is read can be bent: the phase goes faster in one part of the cycle and slower in the other. You set the bend point (X, Y) with the mouse, the two sliders or two CV inputs. It runs at twice the sample rate with band-limited jumps, and switches to LFO mode from the context menu.
+TiARE is a phase distortion oscillator. It has the four classic waves (sine, triangle, saw, square), but the speed at which each cycle is read can be bent: the phase goes faster in one part of the cycle and slower in the other. You set the bend point (X, Y) with the mouse, the two sliders or two CV inputs. In OSC mode it runs at twice the sample rate with band-limited jumps and a steep halfband filter, so it stays clean up to 20 kHz. It switches to LFO mode from the context menu.
 
 ## Quick start
 1. Patch **SIN** (or any wave output) to a mixer or VCV Audio.
@@ -56,7 +56,7 @@ TiARE is a phase distortion oscillator. It has the four classic waves (sine, tri
 - The thin sliders along the left and bottom edges are the Y and X parameters. Like any knob they can be typed in (right-click), MIDI-mapped and automated.
 
 ## Context menu
-- **Mode: OSC / LFO**: switches between audio range and LFO range (100 times slower).
+- **Mode: OSC / LFO**: switches between audio range and LFO range (100 times slower). In LFO mode the waves are read at the sample rate without band-limiting, which costs less CPU.
 
 ## Notes
 - Polyphony: up to 16 voices, set by V/O. A mono FM, SYNC, X, Y or PW cable applies to all voices.

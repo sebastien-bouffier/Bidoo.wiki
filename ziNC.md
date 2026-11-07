@@ -23,13 +23,13 @@ ziNC is a 16-band vocoder. It measures the level of the modulator (usually a voi
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| 16 band knobs | -inf..+6 dB | Output level of each band, default 0 dB. The number above each knob is its centre frequency: 125, 185, 270, 350, 430, 530, 630, 780, 950, 1150, 1380, 1680, 2070, 2780, 3800, 6400 Hz, from top left to bottom right. |
-| ATTACK | about 20-530 ms | How fast a band's envelope rises when the modulator gets louder in that band. |
-| DECAY (decay time) | about 20-530 ms | How fast a band's envelope falls when the modulator gets quieter. |
-| Q1 (modulator filter 1 Q) | 1-10 | Q of the first band-pass filter on the modulator, default 5. |
-| Q2 (modulator filter 2 Q) | 1-10 | Q of the second band-pass filter on the modulator (the two are in series), default 5. |
-| Q3 (carrier filter 1 Q) | 1-10 | Q of the first band-pass filter on the carrier, default 5. |
-| Q4 (carrier filter 2 Q) | 1-10 | Q of the second band-pass filter on the carrier, default 5. |
+| 16 band knobs | -inf..+6 dB | Output level of each band, default 0 dB. The number above each knob is its centre frequency, from top left to bottom right: 100, 139, 193, 268, 373, 518, 720 Hz, 1.0k, 1.4k, 1.9k, 2.7k, 3.7k, 5.2k, 7.2k, 10.0k, 13.9k. The first 15 are spaced evenly on a log scale (about half an octave apart); the 16th adds the air above. |
+| ATTACK | 1.5-600 ms | How fast a band's envelope rises when the modulator gets louder in that band. |
+| DECAY (decay time) | 1.5-600 ms | How fast a band's envelope falls when the modulator gets quieter. |
+| Q1 (modulator filter 1 Q) | Q 0.6-6.1 | Q of the first band-pass filter on the modulator. Default (knob in the middle) Q 3: the bands just meet. Lower is wider, higher narrower. |
+| Q2 (modulator filter 2 Q) | Q 0.6-6.1 | Q of the second band-pass filter on the modulator (the two are in series), default Q 3. |
+| Q3 (carrier filter 1 Q) | Q 0.6-6.1 | Q of the first band-pass filter on the carrier, default Q 3. |
+| Q4 (carrier filter 2 Q) | Q 0.6-6.1 | Q of the second band-pass filter on the carrier, default Q 3. |
 | MOD (modulator gain) | 0..+20 dB | Gain on the modulator before analysis. |
 | CAR (carrier gain) | 0..+20 dB | Gain on the carrier. |
 | GAIN (output gain) | 0..+20 dB | Output level. |
@@ -51,5 +51,5 @@ ziNC is a 16-band vocoder. It measures the level of the modulator (usually a voi
 ## Notes
 - **Polyphony**: none. A polyphonic cable on MOD or CAR only uses its first channel; mix a polyphonic carrier down first (for example with VCV Sum).
 - The carrier must have energy in the bands you want to hear: a saw, a square or noise works well; a sine gives almost nothing.
-- Each band uses two band-pass filters in series on each side, so high Q values make the bands very narrow and the output can get quiet. Raise CAR or GAIN to compensate.
+- Each band uses two band-pass filters in series on each side. The level is corrected for the Q, so narrow or wide bands sound about as loud.
 - Bands above 0.45 x the sample rate are moved down to that limit.

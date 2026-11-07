@@ -23,10 +23,10 @@ EMILE turns a PNG image into sound. It reads one row of pixels at a time as a sp
 | Control | Range | Description |
 |---|---|---|
 | Red / green / blue / white buttons | On / Off | Toggle which colour channels of the image are heard: red, green, blue and alpha (white light). The level of each pixel is the average of the channels that are on. All on by default; Initialize turns them all on again. EMILE is silent with all four off. |
-| TUNE | -4..+6 octaves | Shifts all frequencies, in octaves. Frequencies pushed above the top of the spectrum are dropped. |
+| TUNE | -4..+6 octaves | Shifts all frequencies, in octaves. Frequencies pushed above the top of the spectrum are dropped. The pitch is the same at every sample rate. |
 | POS (position) | 0-100 % | The row being played: 0 % = top row, 100 % = bottom row. |
 | CURVE (frequency curve) | 0.01-0.1 | How the width of the image maps to frequency. Low values squeeze the picture toward the bass, high values spread it toward the treble. Default 0.05. |
-| GAIN | x0.1 - x10 | Output level before a soft (tanh) saturation. High values add distortion. |
+| GAIN | x0.1 - x10 | Output level before a soft (tanh-like) saturation. High values add distortion. |
 
 ## Inputs
 | Input | Description |

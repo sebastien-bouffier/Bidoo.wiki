@@ -15,7 +15,7 @@ oAï is a 16-channel polyphonic sample player with one sample per channel. Each 
 
 ## How to use it
 - **Drum kit from one cable**: load kick, snare, closed hat and open hat on channels 1-4. Merge four gate rows of a sequencer with VCV Merge into TRIG. Split OUT with VCV Split if you want separate levels.
-- **Hi-hat choke**: closed hat on channel 3, open hat on channel 4. Select channel 3 and set KILL to 4: the closed hat cuts the open one.
+- **Hi-hat choke**: closed hat on channel 3, open hat on channel 4. Select channel 3 and set KILL to 4: the closed hat cuts the open one. Set channel 4's KILL to 3 as well and each hat cuts the other: the one played last wins.
 - **Tuned one-shots**: patch the polyphonic V/OCT and GATE of VCV MIDI-CV into SPD and TRIG. Each held note plays its own channel's sample, transposed in 1V/oct.
 - **Per-drum filter**: give the snare channel a band-pass with FLT.TYP. and FREQ, or patch an envelope into FREQ for filter-swept hits.
 - **Loops in gate mode**: set a channel to gate mode with LOOP on, load a loop, and hold a gate to keep it running. It restarts from START when it reaches the end of the slice.
@@ -60,6 +60,9 @@ oAï is a 16-channel polyphonic sample player with one sample per channel. Each 
 - The light at the top shows the selected channel: red = no sample, green = sample loaded.
 - Polyphony: the number of voices is the channel count of TRIG. A mono TRIG cable only plays channel 1. CV inputs are polyphonic: channel *n* modulates voice *n*, a mono CV modulates every voice.
 - A choked voice is stopped, not muted: it only plays again on its next trigger.
-- Stereo files are summed to mono. Files are resampled to the engine rate, and loaded again if you change the engine sample rate.
+- When two channels choke each other, the one triggered last plays and cuts the other.
+- Stereo files are summed to mono. Files are resampled to the engine rate, with their timing and length kept exactly, and loaded again if you change the engine sample rate.
+- Samples load even while the module is bypassed.
+- No clicks: starts, retriggers, gate releases, chokes and loop jumps crossfade over 2 ms, and a slice played to its end fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (files longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long files.
 - Saved with the patch: the 16 sample paths (not the audio) and the settings of all 16 channels. Keep the files where they are.
 - Randomize changes the settings of all 16 channels. Reset sets all 16 channels back to default and selects channel 1; the samples stay loaded.

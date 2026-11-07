@@ -52,7 +52,9 @@ póUPrè plays one sample as up to 16 polyphonic voices. Each voice (channel) ha
 ## Notes
 - Polyphony: the number of voices is the channel count of TRIG. Channel *n* of TRIG plays with the settings of channel *n*. A mono TRIG cable only plays channel 1. The CV inputs are polyphonic too: channel *n* of a CV modulates voice *n*, a mono CV modulates every voice.
 - Presets: **8** sets channels 1-8 to the 8 slices of the whole sample. **16** sets channels 1-16 to 16 slices. **32** and **64** give channels 1-16 the first 16 slices only, so they cover the first half or the first quarter of the sample. A preset also sets speed to x1, loop off and trigger mode on the channels it touches.
-- Stereo files are summed to mono. The file is resampled to the engine rate, and loaded again if you change the engine sample rate.
+- Stereo files are summed to mono. The file is resampled to the engine rate, with its timing and length kept exactly, and loaded again if you change the engine sample rate.
+- A sample loads even while the module is bypassed.
+- No clicks: starts, retriggers, gate releases, chokes and loop jumps crossfade over 2 ms, and a slice played to its end fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (files longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long files.
 - Saved with the patch: the path of the sample (not the audio itself) and the settings of all 16 channels. Keep the file where it is, or the module comes back empty.
 - Randomize changes the settings of all 16 channels (start, length, speed, loop, mode), not only the one shown.
 - Reset sets all 16 channels back to default (start 0 %, length 100 %, x1, trigger mode, loop off) and selects channel 1.

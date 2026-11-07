@@ -18,7 +18,7 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 - **Build a kit by recording**: put the slice switch up (slice mode). Each recording is now added at the end of the sample as a new slice. Record a kick, a snare and a hat one after the other, then choose the slice with **IND** or a stepped CV from a sequencer into the IND input.
 - **Chop a loop by its hits**: load or record a drum loop, set the slice switch up, set the small threshold trimpot under EOC and Shift-click it (or use **Detect transients** in the menu). Markers appear on each hit; sweep IND to pick one.
 - **Scrub a recording**: patch a gate into the upper G/T jack (gate input) and a slow LFO into the IND input. While the gate is high, the LFO sets the play position inside the STRT/LEN region.
-- **Smooth loops**: with READ on loop or ping-pong, turn **ENV** up to fade in and out at the region edges and remove clicks at the loop point.
+- **Smooth loops**: with READ on loop or ping-pong, turn **ENV** up to fade in and out at the region edges. The loop point is already crossfaded over 2 ms; ENV gives longer, audible fades.
 
 ## Controls
 | Control | Range | Description |
@@ -65,7 +65,7 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 - **Delete slice**: removes the selected slice and its audio from the sample.
 - **Delete slice marker**: removes the selected (red) marker; the two slices around it become one. The first marker, at the start of the sample, cannot be removed.
 - **Add slice marker**: adds a marker where you last clicked on the waveform.
-- **Detect transients**: replaces all the markers with one per detected hit, using the threshold trimpot (same as Shift-clicking it). Detection listens to the left channel.
+- **Detect transients**: replaces all the markers with one per detected hit, using the threshold trimpot (same as Shift-clicking it). Detection listens to both channels, and each marker sits on a zero crossing just before the hit, so the attack stays whole.
 - **Load sample**: opens a file dialog (WAV or AIFF).
 - **Save sample**: saves the current sample as a stereo 32-bit float WAV at the engine sample rate. Float means levels above full scale are kept, not clipped. The patch then points to the saved file.
 - **Reverse**: plays the region backward, from its end to its start.
@@ -74,5 +74,7 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 - Without a cable in either G/T jack, cANARd is silent.
 - Saved with the patch: the sample path, the slice markers (with their sample rate) and the Reverse option. When the sample matches no file (a recording, a file with a recording appended, or a file with a slice deleted), the audio itself is stored inside the patch and comes back when you open it. Use **Save sample** if you also want it as a file of its own.
 - Recording can last up to about 90 minutes at 48 kHz. Playback of the current sample continues while you record.
+- No clicks: starts, retriggers, stops, clears and loop jumps crossfade over 2 ms, and with READ on Once the region fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (samples longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long samples.
+- Saving the patch writes the stored audio at once, without waiting for the module, even while it loads, edits or is bypassed. A sample also loads while the module is bypassed.
 - Not polyphonic.
-- When you change the engine sample rate, a loaded file is loaded again at the new rate, and a sample stored in the patch is resampled in memory. The markers move with it.
+- When you change the engine sample rate, a loaded file is loaded again at the new rate, and a sample stored in the patch is resampled in memory. The markers move with it. Resampling keeps the timing and length of the audio exactly.

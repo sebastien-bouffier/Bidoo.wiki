@@ -30,8 +30,8 @@ The knobs have no printed labels; the display shows each value under a short nam
 | Top row, knob 3 (Attack, A) | 1-100 ms | How fast the gain goes down. |
 | Top row, knob 4 (Release, R) | 1-300 ms | How fast the gain comes back. |
 | Bottom row, knob 1 (Knee, K) | 0-24 dB | Width of the soft knee around the threshold. |
-| Bottom row, knob 2 (Make-up gain, GdB) | 0-60 dB | Gain added after compression. |
-| Bottom row, knob 3 (Mix, M) | 0-100 % | Dry/wet balance (parallel compression). |
+| Bottom row, knob 2 (Make-up gain, GdB) | 0-60 dB | Gain added after compression. Glides over about 10 ms when it moves. |
+| Bottom row, knob 3 (Mix, M) | 0-100 % | Dry/wet balance (parallel compression). Glides over about 10 ms when it moves. |
 | Bottom row, knob 4 (Lookahead, L%) | 0-200 % of the attack | Delays the audio by this share of the attack time (up to 200 ms), so the compressor reacts before the sound arrives. |
 
 ## Inputs
@@ -58,7 +58,7 @@ The knobs have no printed labels; the display shows each value under a short nam
 
 ## Notes
 - Mono only: the ports read the first channel of a polyphonic cable.
-- The level detector holds the loudest peak over the last 25 to 50 ms, so low notes do not make the gain follow the waveform.
+- The level detector follows peaks at once and falls back with the release time (at most 25 ms), so even a 1 ms release works and low notes do not make the gain follow the waveform.
 - The output is soft-limited above 8 V (it never goes much above 10 V).
 - The bypass state of the LED button is saved with the patch. Rack's own bypass (Ctrl+E) passes IN straight to OUT.
-- When the LED bypass is on, the lookahead delay crossfades to 0 over 10 ms as well: the bypassed output is not delayed.
+- When the LED bypass is on, the lookahead delay stays: the output keeps the same delay, so no audio is skipped or repeated when you switch the bypass.

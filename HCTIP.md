@@ -25,16 +25,16 @@ HCTIP is an FFT pitch shifter. It moves the pitch of the input by -12 to +24 sem
 | Input | Description |
 |---|---|
 | CV (under the knob) | Pitch CV, 1V/oct, added to the knob. The total is limited to -12..+24 semitones. |
-| IN | Audio. |
+| IN | Audio. A polyphonic cable is summed. |
 
 ## Outputs
 | Output | Description |
 |---|---|
-| OUT | Shifted audio. |
+| OUT | Shifted audio, 37 ms late. |
 
 ## Notes
-- Mono: polyphonic cables are read on their first channel only.
+- Mono: a polyphonic cable on IN is summed to one channel; the CV input reads its first channel.
 - The output level is corrected for each shift, so the level stays about the same as you move the pitch.
 - The output is soft-limited above 8 V.
-- The FFT works on 2048-sample frames: expect a delay of about 1800 samples (around 37 ms at 48 kHz).
+- The FFT works on 2048-sample frames at 44.1 and 48 kHz, 4096 at 88.2 and 96 kHz, 8192 at 176.4 and 192 kHz: the sound and the delay (about 37 ms) are the same at every sample rate.
 - Rack's bypass passes IN to OUT.
