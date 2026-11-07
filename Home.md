@@ -1,6 +1,6 @@
 Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 50 modules: sequencers, samplers, oscillators, effects and controllers.
 
-Install it from the [VCV Library](https://library.vcvrack.com/Bidoo), or build it from [the source](https://github.com/sebastien-bouffier/Bidoo). Report bugs and ideas in the [issues](https://github.com/sebastien-bouffier/Bidoo/issues).
+Install it from the [VCV Library](https://library.vcvrack.com/Bidoo), download the newest version from the [latest release](https://github.com/sebastien-bouffier/Bidoo/releases/latest) (put the .vcvplugin for your system in the plugins folder of your Rack user folder, then restart Rack), or build it from [the source](https://github.com/sebastien-bouffier/Bidoo). Report bugs and ideas in the [issues](https://github.com/sebastien-bouffier/Bidoo/issues).
 
 Each module has its own page, with a panel picture, a quick start, patch ideas and a description of every control, input, output and menu item. Use the sidebar or the tables below.
 
