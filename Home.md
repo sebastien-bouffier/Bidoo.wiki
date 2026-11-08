@@ -1,4 +1,4 @@
-Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 51 modules: sequencers, samplers, oscillators, effects and controllers.
+Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 52 modules: sequencers, samplers, oscillators, effects and controllers.
 
 Install it from the [VCV Library](https://library.vcvrack.com/Bidoo), download the newest version from the [latest release](https://github.com/sebastien-bouffier/Bidoo/releases/latest) (put the .vcvplugin for your system in the plugins folder of your Rack user folder, then restart Rack), or build it from [the source](https://github.com/sebastien-bouffier/Bidoo). Report bugs and ideas in the [issues](https://github.com/sebastien-bouffier/Bidoo/issues).
 
@@ -73,6 +73,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 |---|---|---|
 | [lIMbO](lIMbO) | 8 | A stereo 4-pole (24 dB/oct) low-pass ladder filter, polyphonic |
 | [pErCO](pErCO) | 8 | A simple 12 dB/oct state-variable filter with low-pass, band-pass and high-pass outputs available at the same time |
+| [FiLTRe](FILTRE) | 28 | All 71 filter types of the Potion synth, with a screen showing the spectrum of the signal and the curve of the filter |
 | [bAFIs](BAFIS) | 10 | A 4-band distortion |
 | [ziNC](ziNC) | 13 | A 16-band vocoder |
 
@@ -107,6 +108,6 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 
 ## Common to every module
 
-- **Theme**: right-click any bId°° module and pick a panel colour under **Theme** (Light, Dark or Black). Your choice also becomes the default for the next Bidoo modules you add. sOUNAiRe and cOPIA have a single look (their Riso panel), so they have no Theme menu.
+- **Theme**: right-click any bId°° module and pick a panel colour under **Theme** (Light, Dark or Black). Your choice also becomes the default for the next Bidoo modules you add. sOUNAiRe, cOPIA and FiLTRe have a single look (their Riso panel), so they have no Theme menu.
 - Panel pictures on these pages are taken with no module running, so displays and screens are blank.
 - Polyphony, what is saved with the patch and the expanders are described in the **Notes** section of each page.
