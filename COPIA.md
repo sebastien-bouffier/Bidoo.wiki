@@ -166,12 +166,12 @@ OUT, WET and LANES are 32 samples late (the module works on blocks of 32 samples
 mix together, so they stay in time with each other.
 
 ## Display and mouse
-The top strip shows the loop's waveform, its bar lines and the play head. While recording, an orange bar fills
+The top strip shows the loop's waveform in pink, its bar lines and the play head. While recording, an orange bar fills
 along its bottom. On the left: NO LOOP, ARMED (blinking), REC or the loop's length in bars, and the tempo (or
 STOPPED). On the right: the scene playing, the morph target and amount when MORPH is up, and IN or OUT.
 
 Below, one row per lane, for the scene playing. The darker columns are every other beat, the white line is the
-play head. Blocks are orange, as tall as their level, paler when their probability is under 100 %, with a mark
+play head. Blocks are yellow, as tall as their level, paler when their probability is under 100 %, with a mark
 for each ratchet.
 
 Each lane's label shows the slot number (orange while it sounds), its effect and its source (LP: the loop, LV:

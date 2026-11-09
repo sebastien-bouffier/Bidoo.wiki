@@ -9,7 +9,7 @@ FiLTRe plays all 71 filter types of the Potion synth, with the same code, so the
 ## Quick start
 1. Patch an oscillator or a mix into IN L (R copies L when unpatched).
 2. Patch OUT L and OUT R to your mixer or Audio module.
-3. Turn CUTOFF. The white curve moves, and the orange spectrum of the output follows it.
+3. Turn CUTOFF. The yellow curve moves, and the pink spectrum of the output follows it.
 4. Raise RES for a resonant peak.
 5. Turn TYPE to walk through the types, or right-click TYPE or the screen to pick one by family.
 6. If the screen shows a MORPH line for the type, turn MORPH to hear what it does.
@@ -93,7 +93,7 @@ Outputs are softly limited above 8 V so they stay under 10 V. Peak and shelf typ
 
 ## Display and mouse
 - The horizontal axis is frequency, log scale, from 20 Hz to about the top of the audio range.
-- **Orange, filled**: the spectrum of the output. **Dim line**: the spectrum of the input, behind it. Both are band powers, so pink noise reads about flat and a sine reads its level (a little low under 200 Hz).
+- **Pink, filled**: the spectrum of the output. **Dim line**: the spectrum of the input, behind it. Both are band powers, so pink noise reads about flat and a sine reads its level (a little low under 200 Hz).
 - **White line**: the curve of the selected filter, for voice 1 with its CV, and with MIX. Where one point of the screen holds more detail than it can draw (a comb's teeth), a pale band shows the lowest and highest values in it.
 - Both share one vertical scale, 12 dB per grid line, so the output is the input moved by the curve. The left labels are the curve's gain (0 dB is the brighter line). The orange labels on the right are the spectra's level (0 dB is 5 V, at the top).
 - A small mark on the bottom edge shows the cutoff.

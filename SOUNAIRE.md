@@ -16,7 +16,7 @@ sOUNAiRe is a 16-voice sampler with two modes. In KEYS mode it plays one sample 
 This is KEYS mode, the default. For SLICES mode, see below.
 
 ## How to use it
-- **Sustained instrument**: load a held note (pad, string, organ), set LOOP to Forward, then turn on a loop region in the steady part of the sound with LOOP IN and LOOP OUT (or drag the orange markers). Raise X-FADE until the loop seam is smooth, and set RELEASE to taste. The loop keeps running during the release.
+- **Sustained instrument**: load a held note (pad, string, organ), set LOOP to Forward, then turn on a loop region in the steady part of the sound with LOOP IN and LOOP OUT (or drag the yellow markers). Raise X-FADE until the loop seam is smooth, and set RELEASE to taste. The loop keeps running during the release.
 - **Drum or one-shot over the keyboard**: load a hit, leave LOOP Off and set LOW and HIGH to a single key or a small range, so other notes from your sequencer are ignored. Use several sOUNAiRe modules fed by the same V/oct and gate to split one keyboard into zones.
 - **Slice by voltage**: patch a VCV SEQ-3 CV row (or VCV Random) into START (0-10 V goes through the start-end region). Each new note starts from a different point of the sample, which turns a drum loop or a phrase into a playable slice set.
 - **Change tempo, keep pitch**: set TIME to one of the Stretch modes and turn SPEED: the sample plays slower or faster but stays at the same pitch; V/OCT still transposes. Use "Stretch, keep formants" on voices to avoid the chipmunk effect when you transpose far.
@@ -24,7 +24,7 @@ This is KEYS mode, the default. For SLICES mode, see below.
 - **Transpose a whole part**: patch a sequencer or a quantizer into PITCH. Every note moves by that interval, on top of V/OCT, so you can shift a played part without changing the keys.
 
 ## SLICES mode
-Press the SLICES button (lit blue when on). The sample is cut into slices: slice 1 plays on the BASE key (the ROOT knob), slice 2 on the next key up, and so on, one key per slice. The key only picks the slice: every slice plays at the sample's own pitch, moved by PITCH, TUNE, FINE, BEND and the slice's own tuning. REVERSE and LEGATO do nothing in this mode; their buttons are faded. Each slice has a play type:
+Press the SLICES button (lit orange when on). The sample is cut into slices: slice 1 plays on the BASE key (the ROOT knob), slice 2 on the next key up, and so on, one key per slice. The key only picks the slice: every slice plays at the sample's own pitch, moved by PITCH, TUNE, FINE, BEND and the slice's own tuning. REVERSE and LEGATO do nothing in this mode; their buttons are faded. Each slice has a play type:
 
 | Play type | What it does |
 |---|---|
@@ -102,12 +102,12 @@ The tooltips show note names for ROOT, LOW, HIGH and CUTOFF. In SLICES mode the 
 |---|---|---|
 | START | 0-100 % | Start point of the playback, as a share of the sample length. Same as the left white marker. In SLICES mode: start inside each slice, as a share of the slice. |
 | END | 0-100 % | End point of the playback. Same as the right white marker. START and END can be crossed: the lower one is the start. In SLICES mode: end inside each slice. |
-| LOOP IN (loop start) | 0-100 % | Start of the loop region (orange marker). Not used in SLICES mode. |
-| LOOP OUT (loop end) | 0-100 % | End of the loop region (orange marker). Not used in SLICES mode. |
+| LOOP IN (loop start) | 0-100 % | Start of the loop region (yellow marker). Not used in SLICES mode. |
+| LOOP OUT (loop end) | 0-100 % | End of the loop region (yellow marker). Not used in SLICES mode. |
 | X-FADE (loop crossfade) | 0-500 ms | Crossfade at the loop seam, default 10 ms. At least 1 ms, at most half the loop. In Forward mode the end of the loop fades into the sample before LOOP IN; when there is too little sample there (a loop from 0 %), the sample after LOOP OUT fades into the start of the loop instead. Reverse works the other way round. The crossfade is also limited by the sample available on that side. The fade law is set in the context menu (constant level by default, or linear). No crossfade in Ping-pong mode. In SLICES mode it applies to the Loop and Reverse loop slices, the same way. |
 | LOOP | Off / Forward / Ping-pong / Reverse | Loop mode. The voice plays from START; once the playhead enters the loop region it stays there until the note ends. Reverse plays the loop backward. A loop shorter than 16 sample frames is ignored. Not used in SLICES mode. |
-| REVERSE | Off / On | Plays the whole sample backward: playback starts from END and goes towards START. Loop modes still apply, mirrored. The button is lit blue when on, faded in SLICES mode, where it does nothing. |
-| LEGATO (one voice) | Off / On | One voice only. A new note while another is held changes the pitch without restarting the sample. The button is lit blue when on, faded in SLICES mode, where it is off. |
+| REVERSE | Off / On | Plays the whole sample backward: playback starts from END and goes towards START. Loop modes still apply, mirrored. The button is lit orange when on, faded in SLICES mode, where it does nothing. |
+| LEGATO (one voice) | Off / On | One voice only. A new note while another is held changes the pitch without restarting the sample. The button is lit orange when on, faded in SLICES mode, where it is off. |
 | ROOT (root note) | C-1..G9 | The note at which the sample plays at its own pitch. Set automatically when a sample loads (see Context menu). In SLICES mode: BASE key, the key of slice 1. |
 | LOW (lowest note) | C-1..G9 | Notes below this are ignored. If LOW is above HIGH, the two are swapped. Not used in SLICES mode. |
 | HIGH (highest note) | C-1..G9 | Notes above this are ignored. Not used in SLICES mode. |
@@ -123,7 +123,7 @@ The tooltips show note names for ROOT, LOW, HIGH and CUTOFF. In SLICES mode the 
 | ATTACK | 0-2 s | Envelope attack, exponential knob. Never faster than 1 ms, to avoid clicks. A slice can have its own attack. |
 | RELEASE | 2 ms-5 s | Envelope release after the gate goes low, exponential knob. Default about 46 ms. A slice can have its own release. |
 | PLAY (slice play type) | As set per slice / One shot / Gate / Loop / Ping-pong / Reverse / Reverse loop | SLICES mode only. The first position lets each slice play with its own type; the others force one type on every note. Read when a note starts. |
-| SLICES (mode) | Keys / Slices | Lit blue when on. Off: KEYS mode, one sample over a key range. On: SLICES mode, one slice per key. |
+| SLICES (mode) | Keys / Slices | Lit orange when on. Off: KEYS mode, one sample over a key range. On: SLICES mode, one slice per key. |
 | REC (record) | Off / Recording | Records IN L / IN R while on; the recording replaces the sample when you turn it off (see Recording). Turns itself off when the recording ends. |
 
 ## Inputs
@@ -160,7 +160,7 @@ The number of V/oct voices is the larger of the channel counts on V/OCT and GATE
 By default the outputs are polyphonic, one channel per voice (see Context menu); the TRIG voice and clicked keys come out on channel 1. A normalized sample at LEVEL 100 % peaks around 4.5 V per voice; above 8 V the outputs are softly limited to stay under 10 V.
 
 ## Display and mouse
-The display shows the waveform of the sample, normalized as it plays. In KEYS mode the part between START and END is bright blue, the rest is dimmed, and the loop region is shaded blue with orange markers when LOOP is not Off. In SLICES mode the whole waveform is bright, the cuts are drawn as lines with the slice numbers, and the selected slice is shaded orange. A thin light line shows where each playing voice is, brighter while its envelope is high.
+The display shows the waveform of the sample, normalized as it plays. In KEYS mode the part between START and END is bright pink, the rest is dimmed, and the loop region is shaded pink with yellow markers when LOOP is not Off. In SLICES mode the whole waveform is bright, the cuts are drawn as lines with the slice numbers, and the selected slice is shaded orange. A thin light line shows where each playing voice is, brighter while its envelope is high.
 
 The top line shows the file name, sample rate and length, or "LOADING...", "RECORDING" with the time, a load error, or "DROP A WAV, AIFF OR FLAC HERE" when empty. Under the waveform:
 - on the right, KEYS mode: the root note, with the detected offset in cents when there is one (for example "ROOT A3 +12c");
@@ -170,8 +170,8 @@ The top line shows the file name, sample rate and length, or "LOADING...", "RECO
 **Zoom**: turn the mouse wheel over the display to zoom in or out around the mouse, down to about 64 frames across. Shift + wheel (or a horizontal scroll) moves the view. When zoomed, an orange bar at the bottom shows which part of the sample you see. Every gesture below works in the zoomed view.
 
 **The strip under the display** changes with the mode:
-- KEYS mode: a piano of three octaves, with the C keys named. It shows the LOW-HIGH range when it fits in three octaves, else the octaves around ROOT. The range is blue, the root orange, the keys being played light with a dark mark. Turn the wheel over it to shift it by an octave.
-- SLICES mode: one pad per slice, lined up under its part of the waveform and following the zoom, with its number and key when there is room. Pads are blue, the selected one orange; a pad lights up while its slice plays.
+- KEYS mode: a piano of three octaves, with the C keys named. It shows the LOW-HIGH range when it fits in three octaves, else the octaves around ROOT. The range is grey, the root yellow, the keys being played light with a dark mark. Turn the wheel over it to shift it by an octave.
+- SLICES mode: one pad per slice, lined up under its part of the waveform and following the zoom, with its number and key when there is room. Pads are grey, the selected one yellow; a pad lights up while its slice plays.
 
 Mouse:
 - **Click a key** (KEYS mode): plays that note while you hold the mouse button. Only the keys inside LOW-HIGH play. Drag across the piano to play the keys you pass over.
@@ -194,7 +194,7 @@ Mouse:
 - **Export the sample as WAV...**: saves the whole sample as a 32-bit float WAV file.
 - **Find the root note again (whole sample)**: runs the root detection on the whole sample and sets ROOT.
 - **Normalize the sample**: on by default. Plays the sample so that its peak sits at about -1 dBFS, whatever its recorded level. The display follows this setting.
-- **Waveform colour**: Orange (default) or Blue. The selected slice and a drag selection take the other colour.
+- **Waveform colour**: Pink (default) or Blue. The selected slice and a drag selection take the other colour.
 - **Find the root note when loading**: on by default. Detects the pitch of the sample when it loads (YIN algorithm, median pitch of the voiced parts between 40 Hz and 2 kHz) and sets ROOT to the nearest note, keeping the remaining offset in cents for tuning. If nothing pitched is found, ROOT is not changed and the cents offset is cleared.
 - **Polyphonic outputs (one channel per voice)**: on by default. When off, all voices are mixed into one channel on L and R. Legato always gives one channel.
 - **Equal-power loop crossfade (off: linear)**: on by default. The loop crossfade keeps a constant level whatever the material: no dip on noisy or uncorrelated material, no bump on a steady tone. Off, it is a plain linear fade.
