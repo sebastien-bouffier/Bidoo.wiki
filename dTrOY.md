@@ -61,7 +61,7 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 | SCALE CV | Adds one scale per volt to SCALE. |
 | GATE CV | Adds to the gate length, 10 V = +100 %. |
 | SLIDE CV | Adds to the slide curve, 10 V = +100 %. |
-| PATTERN | Played pattern: 0-10 V selects patterns 1-16. The panel still edits the PATTERN knob's pattern. |
+| PATTERN | Played pattern, 0.625 V per pattern: 0-10 V selects patterns 1-16. The panel still edits the PATTERN knob's pattern. |
 | TRSP | Transposition, 1 V/oct, added after sensitivity and before the quantizer. |
 | S CV (left of S) | Adds to the pitch sensitivity, 10 V = +100 %. |
 | G1, G2 | External gates used by stages in G1 / G2 gate mode. Any signal passes, audio included. |
@@ -93,5 +93,6 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 - **Patterns**: 16 patterns. Everything on the panel except CLOCK, RUN and RESET is stored per pattern: steps, play and count modes, key, scale, gate, slide, sensitivity and the 8 stages. When the PATTERN input changes the played pattern, the play position carries over.
 - **Copy/paste**: press CPY/PST on the source pattern (the light turns on), turn PATTERN to the target and press CPY/PST again. Pressing it twice on the same pattern cancels.
 - **Saved with the patch**: all 16 patterns, the run state, the edited and played patterns and the stage-output option.
+- **Undo**: Edit > Undo (Ctrl+Z) reverses paste, the SLIDE, SKIP, play mode and count mode buttons, transpose and rotate, and the Randomize lines of the menu, named in the menu. A knob on a pattern goes back on that pattern, even with another one selected. The pattern is put back within a few samples: the change goes through the audio thread, with no lock.
 - **Initialize** resets all 16 patterns. Rack's **Randomize** randomizes the knobs (not the pattern selector) and also the slides and skips of the edited pattern.
 - Not polyphonic: one voice, monophonic outputs.

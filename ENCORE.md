@@ -4,7 +4,7 @@
 
 **Sequencer** · 31 HP
 
-enCORE is [[ZOUMAI]] with a finer timing grid: each step is divided into 32 ticks and the clock input advances the tracks tick by tick. It is an 8-track trig sequencer in the style of the Elektron machines. Each track has up to 64 steps (4 pages of 16) and its own length, speed, play direction and scale. Each step ("trig") has a note, a gate length, ratchet pulses, a micro-timing trim, a slide, two CV values and a trig condition (probability, counter, fill, previous, neighbour). It stores 8 patterns and can record notes live. The [[ENCORE-Expander]] adds per-track fill, force, kill, probability offset, transposition and rotation inputs. Use enCORE when you want a fast clock to drive the timing (for example to follow a swung or modulated clock tick by tick); use zOù MAï when you have one clock per step.
+enCORE is [[ZOUMAI]] with a finer timing grid: each step is divided into 32 ticks and the clock input advances the tracks tick by tick. It is an 8-track trig sequencer in the style of the Elektron machines. Each track has up to 64 steps (4 pages of 16) and its own length, speed, play direction and scale. Each step ("trig") has a note, a gate length, ratchet pulses, a micro-timing trim, a slide, two CV values and a trig condition (probability, counter, fill, previous, neighbour). It stores 16 patterns and can record notes live. The [[ENCORE-Expander]] adds per-track fill, force, kill, probability offset, transposition and rotation inputs. Use enCORE when you want a fast clock to drive the timing (for example to follow a swung or modulated clock tick by tick); use zOù MAï when you have one clock per step.
 
 ## Quick start
 
@@ -17,7 +17,7 @@ enCORE is [[ZOUMAI]] with a finer timing grid: each step is divided into 32 tick
 ## How to use it
 
 - **Drum machine with variations**: use tracks 1-4 for kick, snare, hats and percussion (patch their GATE outputs to drum modules). Set some hat trigs to Prob. DICE with Val. 60, and a snare roll to FILL. Press FILL (or patch a gate into the FILL input) to bring the roll in.
-- **Polymeters and tempo ratios**: give tracks different Steps (for example 16, 12, 7) and Speed values (x1-x8). A track at x8 runs twice as fast as one at x4, so Speed gives tempo ratios as well as polymeters. A new pattern only starts when the longest track has looped.
+- **Polymeters and tempo ratios**: give tracks different Steps (for example 16, 12, 7) and Speed values (x1/8 to x8). A track at x8 runs twice as fast as one at x4, so Speed gives tempo ratios as well as polymeters. A new pattern only starts when the longest track has looped.
 - **Ratchets and swing**: set Puls. to 3, Len. to 0.16 and Dist. to 0.31 for a fast ratchet inside one step. Use Trim (up to ±31/32 step) to push single trigs late or early for a hand-played feel.
 - **Follow a modulated clock**: drive CLK from a clock whose rate you modulate (for example VCV LFO square into a clock multiplier, or a swung fast clock). Every tick follows the clock, so the whole sequence speeds up, slows down or swings with it.
 - **Bassline with CV accents**: on a melodic track, set Root and Scale, use CV1 for filter cutoff (VCV VCF) and CV2 for VCA level. CV1 and CV2 only output while the gate is high, so they work as per-note accents.
@@ -30,7 +30,7 @@ Track section (applies to the selected track of the current pattern):
 | Control | Range | Description |
 |---|---|---|
 | Steps | 1-64 | Track length. |
-| Speed | x1-x8 | Ticks played per clock (a step is 32 ticks). At x3, x5, x6 and x7 a step does not end on a clock; the ticks played past the end of the track carry into the next loop, so tracks keep exact time against each other. |
+| Speed | x1/8, x1/4, x1/2, x3/4, x1, x3/2, x2, x3 ... x8 | Ticks played per clock (a step is 32 ticks); at the fractions the part of a tick waits for the next clock, so the position stays exact over any run. Lengths, trims and pulse distances are in steps, so they stretch with the speed. At x3, x5, x6 and x7 a step does not end on a clock; what is played past the end of the track or past a pendulum turn carries over, so tracks keep exact time against each other. |
 | Read | ►, ◄, ►◄, ►*, ►? | Play direction: forward, backward, pendulum, random, brownian (50 % forward, 25 % back, 25 % repeat). |
 | Root | C..B | Root note of the track's scale. |
 | Scale | No, Ionian ... Chromatic | Quantizer scale for V/O. "No" = not quantized. |
@@ -47,10 +47,18 @@ Trig section (applies to the selected trig):
 | Trim | ±31/32 step (±31 ticks) | Moves the trig earlier or later than its step. |
 | Slide | 0-1 | Glide from the previous note. 0 = no glide. Small values jump almost at once, 1 is a linear glide. |
 | CV1, CV2 | -10..+10 V | Values sent to the CV1 / CV2 outputs while this trig's gate is high. |
-| Prob. | DICE, COUNT, FILL, !FILL, PRE, !PRE, NEI, !NEI | Trig condition, see Notes. |
+| Prob. | DICE, COUNT, FILL, !FILL, PRE, !PRE, NEI, !NEI, FIRST, LAST | Trig condition, see Notes. |
 | Val. | 1-100 | DICE: chance in %. COUNT: number of passes that play. Shown only for DICE and COUNT. |
 | Base | 1-100 | COUNT: length of the counting cycle. Shown only for COUNT. |
 | Type (slide type switch) | 1 / FULL | Slide over one step, or over the whole trig (all its pulses). |
+
+**P2** (top left corner of each screen, filled while its page is on): the one on the lower screen shows page 2 of the trig section, the one on the upper screen page 2 of the track section (a **Swing** knob, 50-75 %, see Notes; the other track knobs and the switch hide). The knobs and the screen change, back on page 1 everything returns. The buttons write nothing and the pages are not saved. A track label too long for the title is shortened on the screen.
+
+| Control | Range | Description |
+|---|---|---|
+| CV1 End, CV2 End | -10..+10 V (default: the trig's CV1 / CV2) | Value of the last pulse; the output moves in equal steps from CV to CV End across the pulses. While CV End equals CV there is no ramp and the knob follows CV; once it differs it stays where you put it when CV moves. Double-click: back to no ramp. |
+| Pitch | -12..+12 (default 0) | Semitones per pulse added to V/O. |
+| Dist. | 25-400 % (default 100 %, the middle of the knob) | Each gap between pulses is this percentage of the previous one: below 100 % the ratchet accelerates, above it slows down. The first gap is Dist. on page 1. |
 
 Note entry and navigation:
 
@@ -60,7 +68,7 @@ Note entry and navigation:
 | OCT 1-7 | -3..+3 V | Octave of the selected trig (OCT 4 = 0 V, C4). |
 | Step buttons (16) | | Click: select the trig for editing. Shift+click: turn the trig on/off and select it. |
 | PAGE 1:4-4:4 | | Show steps 1-16, 17-32, 33-48 or 49-64 on the step buttons. The selected trig moves to the same position in the new page. |
-| PTRN knob | 1-8 | Pattern. |
+| PTRN knob | 1-16 | Pattern. |
 | ON/OFF 1-8 | | Click: mute / unmute the track. Shift+click: solo / unsolo the track and select it. |
 | SEL 1-8 | | Select the track to edit. |
 | FILL | button | Toggles fill mode (blue light). |
@@ -75,7 +83,7 @@ Note entry and navigation:
 | CLK | Tick clock: each rising edge (high above 1 V, low below 0.1 V) moves the tracks by Speed ticks; 32 ticks make one step. Nothing moves between clocks. |
 | RST | Reset (high above 1 V, low below 0.1 V): all tracks restart from the top, except tracks whose own RST input is patched. |
 | GTE1, GTE2 | Signals passed to the gate outputs by trigs of Type GATE1 / GATE2. |
-| PTRN | Pattern CV: 0-10 V adds 0-8 to the PTRN knob, result patterns 1-8. |
+| PTRN | Pattern CV, 0.625 V per pattern: 0-10 V adds 0-16 to the PTRN knob, result patterns 1-16. [[SAISON]] sets the right voltages by default; [[HUITre]] by default reaches patterns 1, 3, 5 ... 15. |
 | RST 1-8 (track) | Restart that track from the top. |
 | ON/OFF 1-8 (track) | A trigger toggles the track's mute. |
 | FILL | When patched, sets fill mode: high (above 1 V) = fill on. The FILL button is then ignored. |
@@ -91,6 +99,7 @@ Note entry and navigation:
 | V/O 1-8 | Track pitch, 1 V/oct, -3..+3.92 V, plus the expander's transposition. Quantized when a scale is set. Held between notes. |
 | CV1 1-8 | The playing trig's CV1 value while the gate is high, else 0 V. |
 | CV2 1-8 | The playing trig's CV2 value while the gate is high, else 0 V. |
+| POLY (row under track 8: GATE, V/O, CV1, CV2) | The same four signals on one polyphonic cable each: 8 channels, channel n = track n. |
 
 ## Display and mouse
 
@@ -108,16 +117,16 @@ Hover the mouse over a control and press a key.
 | Hover over | Keys |
 |---|---|
 | A step button | C copy trig, V paste trig, E erase trig, R random note, T random note+, Y random condition, U full random, F random CV1, G random CV2, W one semitone up, S one semitone down |
-| SEL or ON/OFF of a track | C copy track, V paste track, E erase track, R random track settings, T random notes, Y random notes+, U random conditions, F random CV1, G random CV2, W all trigs up a semitone, S all trigs down, A rotate left one step, D rotate right one step |
+| SEL or ON/OFF of a track | C copy track, V paste track, E erase track, R random track settings, T random notes, Y random notes+, U random conditions, F random CV1, G random CV2, W all trigs up a semitone, S all trigs down, A rotate left one step, D rotate right one step, B euclidean fill |
 | A PAGE button | C copy page, V paste page (same track), E erase page, T random notes, Y random notes+, U random conditions, F random CV1, G random CV2 |
 | The PTRN knob | C copy pattern, V paste pattern into the current one, E erase pattern, R random pattern, T full random pattern |
 
 What the random actions change:
-- **Random note**: on/off, octave (OCT 3-4), semitone (C to A#) and pulse count (1-9).
-- **Random note+**: the same, plus slide, slide type, length (0-30 ticks) and pulse distance (0-30 ticks).
-- **Random condition**: condition (DICE to !NEI), Val. and Base (0-99).
+- **Random note**: on/off, octave (OCT 3-4), semitone (any of the 12, or only the notes of the track's root and scale when it has a scale) and pulse count (1-9).
+- **Random note+**: the same, plus slide, slide type, length (1-32 ticks) and pulse distance (0-32 ticks).
+- **Random condition**: condition (DICE to !NEI, not FIRST or LAST), Val. and Base (1-100).
 - **Full random** (trig): note+, condition, CV1 and CV2. **Random CV1/CV2**: 0-10 V.
-- **Random track**: length (1-63) and read mode (any of the five); trigs are not changed.
+- **Random track**: length (1-64) and read mode (any of the five); trigs are not changed.
 - **Random pattern**: random track settings on all 8 tracks. **Full random pattern**: also speed, and full random on every trig.
 
 Copy and paste work across patterns and tracks: copy, change the pattern or track, then paste. Paste does nothing until something has been copied.
@@ -126,7 +135,7 @@ Copy and paste work across patterns and tracks: copy, change the pattern or trac
 
 - **Add expander**: places an [[ENCORE-Expander]] to the right.
 - **Trig**: erase, copy, paste, the random actions and up/down on the selected trig.
-- **Track**: slide mode, erase, copy, paste, random actions, up/down/left/right on the selected track, and **Label** (a text field naming the track, shown in the display).
+- **Track**: slide mode, erase, copy, paste, random actions, up/down/left/right on the selected track, **Swing** (see Notes), **Euclidean** (Hits and Rotation sliders, Fill), and **Label** (a text field naming the track, shown in the display).
   - **Slide time / rate const.**: per track. "Time const.": a glide lasts the same time whatever the interval. "Rate const." (default): the glide time is multiplied by the number of whole octaves in the interval.
 - **Pattern**: erase, copy, paste, random, full random on the current pattern.
 - **Page**: erase, copy, paste and the random actions on the page shown.
@@ -136,11 +145,17 @@ The menu prints the same key next to each item.
 ## Notes
 
 - **Trig conditions**: DICE plays with a Val. % chance (plus the expander's DICE offset); at 100 it always plays. COUNT keeps a counter for the trig that cycles from 1 to Base and plays while the counter is at or below Val., for example Val. 1, Base 4 plays one pass out of four. FILL plays only in fill mode, !FILL only outside it. PRE plays when the last trig with a condition on the same track played (PRE and !PRE trigs are not counted), !PRE when it did not. NEI and !NEI do the same with the track above (track 1 has no neighbour, so NEI never plays there).
-- **Patterns**: 8 patterns of 8 tracks. Stopped, the PTRN knob and CV switch patterns at once. Running, the new pattern starts when the current one ends (when its longest track, in ticks, has looped) or on a reset, and all tracks start from the top.
+- **FIRST and LAST**: FIRST plays only on the first pass of the track since the pattern started or since a reset (the RESET input, the track's RST input or RUN). For read modes without an end, a pass is as many steps as the track has; for the pendulum, one way there and back. LAST plays only when a change to another pattern is asked for, in the last turn of each step before that change: from the moment the time left in the pattern is at most one pass of the track. So on a track of 4 steps in a pattern of 16, the last 4 steps; on a track of 5, the last 5, whatever its passes are; on the longest track, its last pass. Without a request it never plays; a request made late only brings the steps still to come. Random condition does not draw them. Force and kill apply as on the other conditions; PRE and NEI count them like FILL.
+- **Euclidean fill**: spreads Hits trigs as evenly as possible over the track's Steps, turned by Rotation. It only turns trigs on and off: notes and settings stay. Set Hits and Rotation in Track > Euclidean, then choose the Fill line or press B over SEL or ON/OFF.
+- **Undo**: Edit > Undo (Ctrl+Z) reverses the edits made with the buttons, keys and menus (erase, paste, random, up/down/left/right, notes, octaves, step and track on/off, solo, slide mode, euclidean fill, labels), named in the menu, at trig, page, track and pattern level. A knob on a trig or a track goes back on that trig or track, even with another one selected. Not undone: recording, and what the inputs do (expander rotations, track on/off inputs).
+- **Swing**: per track and per pattern, with the Swing knob on the upper screen's page 2 or in the Track menu (50 % is straight, 75 % the most), shown in the display's title. Even-numbered steps start later by (swing - 50) x 2 % of a step: 75 % = half a step, 62.5 % = a quarter. It adds to the trig's trim, gate lengths do not change, pulses move with their trig, and it follows the track's speed. It always belongs to the same step numbers: on an odd length steps n and 1 are both on time. Backward (and on the way back in pendulum) it mirrors like a trim: a trig plays from its end, so the even steps move the same distance along the track, which sounds as coming early instead of late. A swung trig stays inside its own step: trim and swing together stop as many 1/32 as the track speed rounded up before its end.
+- **Ratchet ramps**: with 1 pulse they do nothing. Pitch: on a track with a scale each pulse is quantized on its own, so a ramp of 1 can hold a note between two scale degrees; a slide keeps going underneath, towards the trig's note, with the ramp added. Pulses are placed from the first one with exact integers, each gap rounded to the nearest 1/32 of a step from the previous one, never under 2/32 of a step or over 1 step. With a Distance other than 100 % a pulse lasts Len. but at most half the gap after it, so its gate always falls before the next one rises (the last pulse keeps Len.). At 100 % everything is as without a ramp, including a Len. longer than Dist., where the gate stays high. As with any ratchet, pulses running past the next trig that plays are cut by it, and those past the end of the track by the loop. Backward, a ratchet plays from its last pulse to its first. V/O stops at +-10 V. Random actions leave ramps and swing as they are (default on a new trig), erase resets them, copy and paste and undo cover them, and undo of a page 2 knob goes back to the trig it was moved on.
+- **Timing**: positions, trims, lengths and distances are exact (a millionth of a step on zOù MAï, 1/32 on enCORE): a trig starts on the first sample where the head has reached it, the same at any speed and clock. A clock that comes early makes the head jump to its position; one that comes late holds it just before.
+- **Patterns**: 16 patterns of 8 tracks. Stopped, the PTRN knob and CV switch patterns at once. Running, the new pattern starts when the current one ends (when its longest track, in ticks, has looped) or on a reset, and all tracks start from the top.
 - **Solo**: when any track is soloed, only soloed tracks play; ON/OFF clicks do nothing until solo is cleared.
 - **Recording**: only while running, on the selected track. A gate starts a note at the playhead (with QNT off, the tick position is kept as trim); its length is measured until the gate falls. A pitch change of more than a quarter tone under a held gate starts a new note (legato).
 - **Slides**: the glide starts from the V/O value of the previous trig that played.
-- **Saved with the patch**: all 8 patterns (tracks and trigs), the current pattern, track, trig and page, and the track labels. The run and fill states are not saved: the sequencer loads stopped.
+- **Saved with the patch**: all 16 patterns (tracks and trigs; a pattern at its default takes no room), the current pattern, track, trig and page, and the track labels. The run and fill states are not saved: the sequencer loads stopped.
 - **Initialize** erases all patterns. Rack's **Randomize** applies "random track" to all tracks of the current pattern.
 - **Expander**: place an [[ENCORE-Expander]] directly to the right. The [[ZOUMAI-Expander]] does not work with enCORE. Without it, all its effects are off.
 - Not polyphonic: 8 monophonic tracks on separate outputs.

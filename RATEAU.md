@@ -53,7 +53,7 @@ What the knobs set on each page:
 |---|---|
 | CLK | External clock: one pulse per sixteenth note, or 24 PPQ (see the context menu). When unpatched, the internal clock runs. |
 | RUN (small jack in the CLK box) | Each trigger starts or stops the internal clock, like the RUN button. |
-| RST | Back to the cycle start. With an external clock, the next clock edge plays the start count. |
+| RST | Back to the cycle start. With an external clock, the counter waits and the next clock edge plays the start count; a reset up to 1 ms after a clock belongs to that clock and plays the start count at once. |
 | Small jack under MATRIX (mode) | Each trigger toggles between matrix mode and the last independent mode. |
 | PTRN | Pattern CV, added to the knob: 0.625 V per pattern (10 V = 16 patterns). |
 
@@ -84,6 +84,7 @@ All outputs are 0/10 V gates; when several knobs of a row or column fire togethe
 ## Notes
 
 - Counting: the counter counts clocks from the cycle start (1 by default). Internally it runs at 96 ticks per quarter, and between external clock edges it moves at the measured rate but never past the next edge, so it stops when the clock stops.
+- Timing is exact: a trigger lands on the first sample where the counter has reached its event, and falls on the first sample where it has reached the event plus the pulse width. Tempo counts to 1/1000 BPM, time shift to 1/10000 of a degree, pulse width to a millionth.
 - A knob that only has STP set fires once per cycle; with an endless cycle it fires once after each reset.
 - With **Pattern changes wait for the cycle start** on and an endless cycle, a new pattern only arrives on the next reset.
 - Each of the 16 patterns stores three full sets of settings (matrix, A, B), its internal tempo and its cycle start and end. All patterns, the current pattern, mode, page, mutes and the menu options are saved with the patch.

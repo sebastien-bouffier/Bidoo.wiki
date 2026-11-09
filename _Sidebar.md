@@ -27,6 +27,7 @@
 - [[TiARE]]
 - [[liMonADe]]
 - [[ForK]]
+- [aCiDe](ACIDE)
 - [BanCoù](BanCau)
 
 **Samplers**
@@ -76,5 +77,6 @@
 - [[MOiRE]]
 - [πlOT](PILOT)
 - [[HUITre]]
+- [[SAISON]]
 - [[dUKe]]
 - [[fLAME]]

@@ -52,7 +52,7 @@ None. The expander sends everything to zOù MAï through the expander connection
 ## Notes
 
 - **Rotation edits the pattern**: the trigs really move in zOù MAï's current pattern, and the result is saved with zOù MAï. Rotation works while stopped too.
-- **Per pattern**: SHIFT and LEN are stored for each of zOù MAï's 8 patterns; the knobs follow when the pattern changes.
+- **Per pattern**: SHIFT and LEN are stored for each of zOù MAï's 16 patterns; the knobs follow when the pattern changes.
 - **Saved with the patch**: the transpose modes and the SHIFT / LEN values of every pattern. The FILL, FORCE and KILL states are not saved.
 - **Initialize** sets SHIFT to 1 and LEN to 16 on every pattern, turns FILL, FORCE and KILL off and sets the transpose modes to octaves.
 - When the expander is removed, zOù MAï turns off every effect it applied.

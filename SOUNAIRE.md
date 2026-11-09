@@ -194,6 +194,7 @@ Mouse:
 - **Export the sample as WAV...**: saves the whole sample as a 32-bit float WAV file.
 - **Find the root note again (whole sample)**: runs the root detection on the whole sample and sets ROOT.
 - **Normalize the sample**: on by default. Plays the sample so that its peak sits at about -1 dBFS, whatever its recorded level. The display follows this setting.
+- **Waveform colour**: Orange (default) or Blue. The selected slice and a drag selection take the other colour.
 - **Find the root note when loading**: on by default. Detects the pitch of the sample when it loads (YIN algorithm, median pitch of the voiced parts between 40 Hz and 2 kHz) and sets ROOT to the nearest note, keeping the remaining offset in cents for tuning. If nothing pitched is found, ROOT is not changed and the cents offset is cleared.
 - **Polyphonic outputs (one channel per voice)**: on by default. When off, all voices are mixed into one channel on L and R. Legato always gives one channel.
 - **Equal-power loop crossfade (off: linear)**: on by default. The loop crossfade keeps a constant level whatever the material: no dip on noisy or uncorrelated material, no bump on a steady tone. Off, it is a plain linear fade.

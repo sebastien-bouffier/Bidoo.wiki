@@ -227,7 +227,6 @@ Three reminder lines about the lane gestures close the menu.
   filters, weights); the mutes, the scene playing, morph B and the menu options. A cleared loop is removed from
   the storage on the next save.
 - **Memory**: about 50 MB per cOPIA for the two loop buffers, plus 12 s of live history.
-- **One look**: like sOUNAiRe, cOPIA has a single Riso panel and no Theme menu.
 - **Bypass**: IN L and IN R go straight to OUT L and OUT R.
 - **Where it comes from**: the effects, the lanes, the Chance lane, ratchets and probabilities are those of
   Mangle, Bidoo's glitch plug-in, through the shared bidoo-dsp library.

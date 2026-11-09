@@ -52,7 +52,7 @@ None. The expander sends everything to enCORE through the expander connection.
 ## Notes
 
 - **Rotation edits the pattern**: the trigs really move in enCORE's current pattern, and the result is saved with enCORE. Rotation works while stopped too.
-- **Per pattern**: SHIFT and LEN are stored for each of enCORE's 8 patterns; the knobs follow when the pattern changes.
+- **Per pattern**: SHIFT and LEN are stored for each of enCORE's 16 patterns; the knobs follow when the pattern changes.
 - **Saved with the patch**: the transpose modes and the SHIFT / LEN values of every pattern. The FILL, FORCE and KILL states are not saved.
 - **Initialize** sets SHIFT to 1 and LEN to 16 on every pattern, turns FILL, FORCE and KILL off and sets the transpose modes to octaves.
 - When the expander is removed, enCORE turns off every effect it applied.

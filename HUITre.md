@@ -13,7 +13,7 @@ HUITre (8re on the panel) is a pattern launcher with 8 slots. Each slot holds th
 4. Press a slot button: it lights red (queued), then green on the next STEP pulse, and PTN, CV1, CV2 switch to that slot's values.
 
 ## How to use it
-- **Bar-synced pattern changes for dTrOY**: PTN to the pattern input of [[dTrOY]], a bar clock into STEP. dTrOY's pattern input moves one pattern per 0.66 V, so set the PTN knobs to 0, 0.7, 1.4, 2.0, 2.7 V... for patterns 1, 2, 3, 4, 5.
+- **Bar-synced pattern changes for dTrOY**: PTN to the pattern input of [[dTrOY]], a bar clock into STEP. dTrOY's pattern input moves one pattern per 0.625 V, so set the PTN knobs to 0.3, 0.9, 1.6, 2.2, 2.8 V... for patterns 1, 2, 3, 4, 5.
 - **Song parts with extra settings**: use CV1 and CV2 for things that change with each part: a filter cutoff offset, a transpose amount into a sequencer's transpose input, or the MORPH input of [[MOiRE]].
 - **Start things on a pattern change**: leave GATE/TRIG blue (trigger) and patch a slot's small output to a reset input or an envelope. It fires a 1 ms trigger when that slot becomes active.
 - **Mute groups**: switch GATE/TRIG to green (gate). Each slot output is now 10 V while its slot is active; patch them to VCA CV inputs (for example [VCV VCA](https://library.vcvrack.com/Fundamental/VCA)) to turn a different part on per slot.
