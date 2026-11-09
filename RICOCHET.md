@@ -1,0 +1,69 @@
+# rICOcHEt
+
+![rICOcHEt](https://raw.githubusercontent.com/wiki/sebastien-bouffier/Bidoo/images/RICOCHET.png)
+
+**Delay · Effect · Stereo** · 14 HP
+
+rICOcHEt is a stereo delay with six characters: Digital, Tape, BBD, Lo-fi, Diffuse and Reverse. All six share the same controls, and you can switch between them while it plays. It models no particular machine: each type is written from general descriptions of how those machines work, and none has been compared with a real unit, so judge them by ear.
+
+## Quick start
+1. Patch your sound to **IN L** (and **IN R** if it is stereo), and **OUT L** and **OUT R** to your mixer or Audio module.
+2. Turn **TYPE** to choose a character. The screen shows its name.
+3. Turn **TIME** and **FEEDBACK** for the rhythm and the number of repeats, and **MIX** for how much you hear.
+4. Turn **CHARACTER** to go from a clean version of the type to a worn one.
+5. To follow a tempo, patch a clock to **CLOCK**: TIME then picks a ratio of the clock.
+
+## The types
+| Type | What you hear | CHARACTER | Turning TIME |
+|---|---|---|---|
+| Digital | Clean, exact repeats | From clean to a crunchy old rack unit | Crossfades, no pitch change |
+| Tape | Warm and wobbly, each repeat duller and more saturated | From new tape to worn tape: more wow and flutter, less top, more hiss, dropouts | The pitch swoops |
+| BBD | Dark and soft, with a little noise. Long times are darker | Fewer stages: darker and dirtier, more drive, noise and clock whine | The pitch swoops, faster and rougher than Tape |
+| Lo-fi | An old sampler: repeats fall apart into grit | Lower sample rate (32 to 4 kHz) and fewer bits (12 to 4) | Quick crossfade |
+| Diffuse | Echoes melt into a cloud, close to a reverb | How blurred each repeat gets | Crossfades |
+| Reverse | Every repeat plays backwards | The chance that a slice plays forwards. At 100 % it is a plain delay | The new length starts at the next slice |
+
+## How to use it
+- **Self-oscillation**: FEEDBACK reaches unity at about 87 %. Above that the repeats grow until the saturation or limiter of the type holds them. It stays under control, so you can ride it.
+- **Freeze**: the button or the gate holds what is in the delay and stops listening to the input. The dry signal still passes. TIME still moves the read point: on Tape and BBD this bends the frozen loop.
+- **Short delays as a resonator**: at a few milliseconds with high feedback, the delay rings like a comb filter. TIME CV is 1 V/oct, but Digital crossfades its time changes: use Tape or BBD to play it as a pitch.
+- **Ping-pong**: the two inputs are summed and go to the left first, then the repeats alternate sides. In Stereo, each side keeps its own input.
+
+## Controls
+| Control | Range | Description |
+|---|---|---|
+| TYPE | 6 positions | Digital, Tape, BBD, Lo-fi, Diffuse, Reverse. Changing type is a 40 ms crossfade. |
+| TIME | 2 ms-8 s | Delay time, or a ratio of the clock from x1/8 to x16 when CLOCK has a clock on it. |
+| FEEDBACK | 0-100 % | Amount of each repeat fed back. Loop gain 1 at about 87 %, 1.15 at 100 %. |
+| MIX | 0-100 % | Dry to wet, keeping the power about constant. |
+| TONE | -100..+100 % | Below the centre the repeats get darker (22 kHz down to 400 Hz), above it thinner (5 Hz up to 2 kHz). At the centre it does nothing. It acts on every repeat, so it adds up. |
+| CHARACTER | 0-100 % | See the table of types. |
+| SPREAD | -100..+100 % | One side up to 1.5 times longer than the other: the right to the right of the centre, the left to the left. |
+| PING / STEREO | 2 positions | Ping-pong or stereo repeats. |
+| FREEZE | on/off | Holds the loop. Lit when on. The screen shows FREEZE for the button or the gate. |
+
+## Inputs
+| Input | Description |
+|---|---|
+| TIME | Free: 1 V/oct, +1 V is half the time. With a clock: 10 V goes through the whole list of ratios. |
+| FDBK, MIX, CHAR | Added to the knob: 10 V = the full range. |
+| TONE | Added to the knob: 5 V = the full range each way. |
+| TYPE | Added to the knob: 10 V = all six types. |
+| CLOCK | The delay time follows the period between pulses. It needs two pulses to start, and if the clock stops it keeps the last period. Unplug it for the free time. |
+| FREEZE | High holds the loop, as the button does. |
+| IN L, IN R | Audio. IN R takes IN L when not connected. Polyphonic cables are summed. |
+
+## Outputs
+| Output | Description |
+|---|---|
+| OUT L, OUT R | Audio, softly limited above 8 V so they stay under 10 V. |
+
+## Notes
+- **The screen** shows the output of the delay rolling by, the left side above the line and the right side below it, over about four repeats.
+- **Timing**: with Digital and a free time, repeats fall on the same sample every time. Measured at 44.1, 48 and 96 kHz through the module, every gap was within a third of a sample of the clock's period. Tape moves by its wow and flutter, about ±0.6 ms at the lowest CHARACTER.
+- **Repeat colour**, one repeat at 200 ms and CHARACTER 40 %, at 10 kHz: Digital -3 dB, Tape -6 dB, BBD -9 dB, Diffuse -4 dB. At CHARACTER 0, Digital is flat within 0.05 dB. Tape and BBD thin the bass a little, about -2 and -3 dB at 50 Hz per repeat.
+- **Tails**: below self-oscillation all six end in silence. Tape's hiss and BBD's noise follow the signal and fade away with it.
+- **Reverse** plays each slice after it has been recorded, so the first echo comes one slice after the slice began, and slices line up with the clock when one is patched.
+- **CPU**: about 0.15 to 0.4 % of a core at 48 kHz. Tape costs the most.
+- **Memory**: about 12 MB per module at 48 kHz, 24 MB at 96 kHz, reserved when the module is added.
+- Only the knob positions and the freeze button are saved, not what is in the delay.

@@ -91,6 +91,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 |---|---|---|
 | [dFUZE](dFUZE) | 7 | A stereo reverb built on GVerb |
 | [REI](REI) | 7 | A stereo reverb with a shimmer (pitched feedback) and a freeze |
+| [rICOcHEt](RICOCHET) | 14 | A stereo delay with six characters: digital, tape, BBD, lo-fi, diffuse, reverse |
 | [HCTIP](HCTIP) | 3 | An FFT pitch shifter |
 | [SPORE](SPORE) | 3 | A granular pitch shifter and time smearer |
 | [fREIN](FREIN) | 3 | A tape stop |
