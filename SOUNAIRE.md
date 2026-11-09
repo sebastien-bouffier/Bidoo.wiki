@@ -21,6 +21,7 @@ This is KEYS mode, the default. For SLICES mode, see below.
 - **Slice by voltage**: patch a VCV SEQ-3 CV row (or VCV Random) into START (0-10 V goes through the start-end region). Each new note starts from a different point of the sample, which turns a drum loop or a phrase into a playable slice set.
 - **Change tempo, keep pitch**: set TIME to one of the Stretch modes and turn SPEED: the sample plays slower or faster but stays at the same pitch; V/OCT still transposes. Use "Stretch, keep formants" on voices to avoid the chipmunk effect when you transpose far.
 - **Velocity and filter**: patch the VEL output of MIDI-CV into VEL, set FILTER to Low-pass with CUTOFF around the middle, and patch a VCV ADSR (polyphonic) into the CUTOFF input for a plucked, per-voice filter sweep.
+- **Sweep a loop**: set LOOP to Forward, hold a note and patch a slow LFO into LP IN and LP OUT (or just one of them): the loop travels through the sample without clicks and without changing the pitch. A fast LFO on LP OUT turns it into a stutter. The two points may cross; the loop never gets shorter than 2 ms, where it buzzes around 500 Hz at the sample's own pitch.
 - **Transpose a whole part**: patch a sequencer or a quantizer into PITCH. Every note moves by that interval, on top of V/OCT, so you can shift a played part without changing the keys.
 
 ## SLICES mode
@@ -105,7 +106,7 @@ The tooltips show note names for ROOT, LOW, HIGH and CUTOFF. In SLICES mode the 
 | LOOP IN (loop start) | 0-100 % | Start of the loop region (yellow marker). Not used in SLICES mode. |
 | LOOP OUT (loop end) | 0-100 % | End of the loop region (yellow marker). Not used in SLICES mode. |
 | X-FADE (loop crossfade) | 0-500 ms | Crossfade at the loop seam, default 10 ms. At least 1 ms, at most half the loop. In Forward mode the end of the loop fades into the sample before LOOP IN; when there is too little sample there (a loop from 0 %), the sample after LOOP OUT fades into the start of the loop instead. Reverse works the other way round. The crossfade is also limited by the sample available on that side. The fade law is set in the context menu (constant level by default, or linear). No crossfade in Ping-pong mode. In SLICES mode it applies to the Loop and Reverse loop slices, the same way. |
-| LOOP | Off / Forward / Ping-pong / Reverse | Loop mode. The voice plays from START; once the playhead enters the loop region it stays there until the note ends. Reverse plays the loop backward. A loop shorter than 16 sample frames is ignored. Not used in SLICES mode. |
+| LOOP | Off / Forward / Ping-pong / Reverse | Loop mode. The voice plays from START; once the playhead enters the loop region it stays there until the note ends. Reverse plays the loop backward. A loop shorter than 16 sample frames is ignored (with a cable on END, LP IN or LP OUT it is held at 2 ms instead). Not used in SLICES mode. |
 | REVERSE | Off / On | Plays the whole sample backward: playback starts from END and goes towards START. Loop modes still apply, mirrored. The button is lit orange when on, faded in SLICES mode, where it does nothing. |
 | LEGATO (one voice) | Off / On | One voice only. A new note while another is held changes the pitch without restarting the sample. The button is lit orange when on, faded in SLICES mode, where it is off. |
 | ROOT (root note) | C-1..G9 | The note at which the sample plays at its own pitch. Set automatically when a sample loads (see Context menu). In SLICES mode: BASE key, the key of slice 1. |
@@ -127,7 +128,7 @@ The tooltips show note names for ROOT, LOW, HIGH and CUTOFF. In SLICES mode the 
 | REC (record) | Off / Recording | Records IN L / IN R while on; the recording replaces the sample when you turn it off (see Recording). Turns itself off when the recording ends. |
 
 ## Inputs
-The top row of jacks is for playing; the bottom row is for slices, clock and recording.
+The top row of jacks is for playing; the bottom row is for slices, clock, recording and the moving END and loop points.
 
 | Input | Description |
 |---|---|
@@ -148,6 +149,9 @@ The top row of jacks is for playing; the bottom row is for slices, clock and rec
 | IN L | Left input to record. 5 V = full scale. Must be patched to record. |
 | IN R | Right input to record. Unpatched: the recording is mono, from IN L. |
 | REC | Record gate: records while high (1 V or more). Works alongside the REC button. |
+| END | End CV, added to the END knob: 10 V = the whole sample, so -10..+10 V reaches every position from any knob setting (a bipolar LFO swings around the knob), and the result stops at 0 and 100 %. Polyphonic: channel *n* drives voice *n*, a mono cable drives every voice. Followed while the note plays (5 ms smoothing). If END passes the playhead the note ends with a 2 ms fade. Once a loop has caught the playhead, END no longer matters, as with the knob. In SLICES mode it is added to the End inside each slice, for every play type (the loop of a looped slice ends there too). |
+| LP IN | Loop in CV, added to the LOOP IN knob, same scale and polyphony as END. Followed while the note plays. Not used in SLICES mode. |
+| LP OUT | Loop out CV, added to the LOOP OUT knob, same scale and polyphony as END. Followed while the note plays. Not used in SLICES mode. |
 
 The number of V/oct voices is the larger of the channel counts on V/OCT and GATE.
 
@@ -160,7 +164,7 @@ The number of V/oct voices is the larger of the channel counts on V/OCT and GATE
 By default the outputs are polyphonic, one channel per voice (see Context menu); the TRIG voice and clicked keys come out on channel 1. A normalized sample at LEVEL 100 % peaks around 4.5 V per voice; above 8 V the outputs are softly limited to stay under 10 V.
 
 ## Display and mouse
-The display shows the waveform of the sample, normalized as it plays. In KEYS mode the part between START and END is bright pink, the rest is dimmed, and the loop region is shaded pink with yellow markers when LOOP is not Off. In SLICES mode the whole waveform is bright, the cuts are drawn as lines with the slice numbers, and the selected slice is shaded orange. A thin light line shows where each playing voice is, brighter while its envelope is high.
+The display shows the waveform of the sample, normalized as it plays. In KEYS mode the part between START and END is bright pink, the rest is dimmed, and the loop region is shaded pink with yellow markers when LOOP is not Off. In SLICES mode the whole waveform is bright, the cuts are drawn as lines with the slice numbers, and the selected slice is shaded orange. A thin light line shows where each playing voice is, brighter while its envelope is high. With a cable on END, LP IN or LP OUT the markers and the shaded parts follow the voltage of channel 1 (the knobs do not move); dragging a marker still sets the knob, so its marker lands where the knob plus the voltage puts it.
 
 The top line shows the file name, sample rate and length, or "LOADING...", "RECORDING" with the time, a load error, or "DROP A WAV, AIFF OR FLAC HERE" when empty. Under the waveform:
 - on the right, KEYS mode: the root note, with the detected offset in cents when there is one (for example "ROOT A3 +12c");
@@ -183,7 +187,7 @@ Mouse:
 - **Drag a cut** (SLICES mode, within 5 pixels): moves it between its neighbours. The first cut, at the start of the sample, does not move.
 - **Double-click** (SLICES mode): on a cut, removes it (the slice joins the one before); elsewhere, adds a cut there. The new slice plays like the one it was cut from. A cut must be at least 64 frames from its neighbours.
 - **Shift + click/drag**: snaps the marker, or the dragged or added cut, to the nearest zero crossing, which avoids clicks.
-- **Ctrl+Shift + drag**: selects a region (shaded orange). When you release, the root note is detected again from that region only. Use it on a clean, steady part of the sound.
+- **Ctrl+Shift + drag**: selects a region (shaded yellow). When you release, the root note is detected again from that region only. Use it on a clean, steady part of the sound.
 - **Alt + click**: previews the sample from the clicked point while you hold the mouse button. The preview plays at the sample's own pitch, without loop, reverse or filter, and uses the ATTACK/RELEASE envelope and LEVEL.
 - **Ctrl+Z** (Rack's undo): undoes slice edits: adding, removing or moving a cut, finding or dividing the slices, clearing the cuts, play types and choke groups.
 - **Drop a file** on the module: loads it (WAV, AIFF or FLAC).
@@ -194,7 +198,7 @@ Mouse:
 - **Export the sample as WAV...**: saves the whole sample as a 32-bit float WAV file.
 - **Find the root note again (whole sample)**: runs the root detection on the whole sample and sets ROOT.
 - **Normalize the sample**: on by default. Plays the sample so that its peak sits at about -1 dBFS, whatever its recorded level. The display follows this setting.
-- **Waveform colour**: Pink (default) or Blue. The selected slice and a drag selection take the other colour.
+- **Waveform colour**: Pink (default) or Blue. The selected slice and a drag selection are yellow on a pink waveform, orange on a blue one.
 - **Find the root note when loading**: on by default. Detects the pitch of the sample when it loads (YIN algorithm, median pitch of the voiced parts between 40 Hz and 2 kHz) and sets ROOT to the nearest note, keeping the remaining offset in cents for tuning. If nothing pitched is found, ROOT is not changed and the cents offset is cleared.
 - **Polyphonic outputs (one channel per voice)**: on by default. When off, all voices are mixed into one channel on L and R. Legato always gives one channel.
 - **Equal-power loop crossfade (off: linear)**: on by default. The loop crossfade keeps a constant level whatever the material: no dip on noisy or uncorrelated material, no bump on a steady tone. Off, it is a plain linear fade.
@@ -223,7 +227,7 @@ Mouse:
 Five reminder lines about the gestures close the menu (marker drag with Shift, wheel zoom and scroll, Ctrl+Shift+drag, Alt+click, slice click and double-click with Ctrl+Z).
 
 ## Notes
-- **Polyphony**: up to 16 voices, one per input channel, plus a voice for TRIG and one for the clicked key or pad. All the playing CV inputs are polyphonic (V/OCT, GATE, VEL, BEND, START, SPEED, CUTOFF, RES, PITCH, PLAY); a mono cable on VEL, SPEED, CUTOFF, RES or PITCH applies to every voice.
+- **Polyphony**: up to 16 voices, one per input channel, plus a voice for TRIG and one for the clicked key or pad. All the playing CV inputs are polyphonic (V/OCT, GATE, VEL, BEND, START, SPEED, CUTOFF, RES, PITCH, PLAY, END, LP IN, LP OUT); a mono cable on VEL, SPEED, CUTOFF, RES, PITCH, END, LP IN or LP OUT applies to every voice.
 - **Saved with the patch**: the sample itself, written as `sample.flac` in the patch storage as soon as it loads or a recording ends (16 or 24 bit, as the source, 24 bit for a recording; mono or stereo, only the first two channels of a multichannel file are kept). Markers and ROOT are kept when the patch reloads. The cuts and, for each slice, its play type, choke group, level, tune, pan, attack and release are saved too, as are the selected slice, the detector and sensitivity, the clock settings, the options of the context menu, the cents offset of the detected root and the sample name.
 - **Stretch voices**: at most 6 voices are stretched at once; extra voices fall back to Repitch. The stretchers are prepared in the background the first time you pick a Stretch mode (or change sample rate), so the very first notes may play in Repitch. Switching between "default" and "cheaper" stops the stretched voices that are playing.
 - **Sample rate**: a loaded file (or recording) is resampled to Rack's sample rate once, in the background, so it plays at its true pitch and speed at any engine rate. When you change Rack's sample rate, the notes playing fade out and the sample is prepared again.
