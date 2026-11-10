@@ -19,6 +19,7 @@
 - [zOù MAï Expander](ZOUMAI-Expander)
 - [enCORE](ENCORE)
 - [enCORE Expander](ENCORE-Expander)
+- [rEgIStRE](REGISTRE)
 - [dIKT@T](DIKTAT)
 
 **Oscillators**

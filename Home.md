@@ -1,4 +1,4 @@
-Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 55 modules: sequencers, samplers, oscillators, effects and controllers.
+Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 56 modules: sequencers, samplers, oscillators, effects and controllers.
 
 Install it from the [VCV Library](https://library.vcvrack.com/Bidoo), download the newest version from the [latest release](https://github.com/sebastien-bouffier/Bidoo/releases/latest) (put the .vcvplugin for your system in the plugins folder of your Rack user folder, then restart Rack), or build it from [the source](https://github.com/sebastien-bouffier/Bidoo). Report bugs and ideas in the [issues](https://github.com/sebastien-bouffier/Bidoo/issues).
 
@@ -27,6 +27,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 | [zOù MAï Expander](ZOUMAI-Expander) | 17 | Adds performance controls to each of the 8 tracks of [zOù MAï](ZOUMAI) |
 | [enCORE](ENCORE) | 31 | [zOù MAï](ZOUMAI) with a finer timing grid |
 | [enCORE Expander](ENCORE-Expander) | 17 | Adds performance controls to each of the 8 tracks of [enCORE](ENCORE) |
+| [rEgIStRE](REGISTRE) | 40 | An indexed four-track sequencer: steps point into voltage tables, with patterns, parts and MATH, edited with the mouse and the keyboard |
 
 ## Pitch
 
