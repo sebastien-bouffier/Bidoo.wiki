@@ -27,7 +27,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 | [zOù MAï Expander](ZOUMAI-Expander) | 17 | Adds performance controls to each of the 8 tracks of [zOù MAï](ZOUMAI) |
 | [enCORE](ENCORE) | 31 | [zOù MAï](ZOUMAI) with a finer timing grid |
 | [enCORE Expander](ENCORE-Expander) | 17 | Adds performance controls to each of the 8 tracks of [enCORE](ENCORE) |
-| [rEgIStRE](REGISTRE) | 40 | An indexed four-track sequencer: steps point into voltage tables, with patterns, parts and MATH, edited with the mouse and the keyboard |
+| [rEgIStRE](REGISTRE) | 52 | An indexed four-track sequencer: steps point into voltage tables, with patterns, parts, groups, MATH and recording, edited with the mouse and the keyboard |
 
 ## Pitch
 
