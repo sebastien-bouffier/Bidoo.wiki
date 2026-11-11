@@ -8,7 +8,7 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 
 ## Quick start
 1. Right-click the panel and choose **Load sample**, or drop a WAV or AIFF file on the panel. The waveform appears in the display.
-2. Patch the polyphonic V/OCT and GATE outputs of VCV MIDI-CV into **VO** and **GATE**.
+2. Patch the polyphonic V/OCT and GATE outputs of VCV MIDI-CV into **V/O** and **GATE**.
 3. Patch **OUT** to a mixer and play: each note plays the sample transposed, 0 V = original pitch.
 4. Set **L MODE** to forward loop and move **L STRT** and **L END** so the held part of the note loops smoothly. Press **Z+** to snap the points to zero crossings.
 5. **R MODE** is on "play to the end" by default: turn **REL** up for a longer release tail.
@@ -49,7 +49,7 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 | SLOPE CVs | Added to the slope: 10 V = 100 %. |
 | INIT / PEAK / SUS CVs | Added to the level: 10 V = 100 %. |
 | GATE | Gate (threshold about 1 V). Polyphonic. A mono gate opens every voice at once. |
-| VO | Pitch in 1V/oct, 0 V = original pitch, clamped to ±10 V. Polyphonic. |
+| V/O | Pitch, exactly 1 V per octave, 0 V = original pitch, clamped to ±10 V. Polyphonic. |
 
 ## Outputs
 | Output | Description |
