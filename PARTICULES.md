@@ -44,7 +44,7 @@ pARtiCuLeS takes **grains** from a stereo buffer and plays them. The buffer is t
 ## Reverb
 A 16-line reverb (the same core as Bidoo's Grotte), after the grains.
 - **DECAY**: 0.3 to 30 s. **ROOM**: the size of the space. **TONE**: dark to bright (how long the highs last).
-- **SHIMMER**: feeds the reverb back into itself through a pitch shifter, at **INTERVAL** (+12, +7 or −12 semitones): each pass climbs (or falls) by the interval. The feedback lowers itself as DECAY grows and ducks when the reverb gets loud, so it cannot run away.
+- **SHIMMER**: feeds the reverb back into itself through a pitch shifter, at **INTERVAL**: +4TH, +5TH, +OCT, +OCT+5, +2OCT, or two intervals stacked, one on each side (+OCT/+5TH, +OCT/+2OCT), as in [REI](REI). Each pass climbs by the interval. The feedback lowers itself as DECAY grows and ducks when the reverb gets loud, so it cannot run away.
 - **MIX**: grains alone to reverb alone. **LEVEL**: the output, up to +6 dB (a soft limit keeps it under 10 V).
 
 ## Inputs and outputs
