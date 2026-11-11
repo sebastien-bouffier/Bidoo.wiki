@@ -52,6 +52,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 |---|---|---|
 | [sOUNAiRe](SOUNAIRE) | 32 | A 16-voice sampler with two modes |
 | [cOPIA](COPIA) | 34 | A live resampler: captures bars of the mix on the clock and remixes them with eight glitch slots |
+| [pARtiCuLeS](PARTICULES) | 32 | A granular player: grains from a live or loaded buffer, free running, on a clock or on triggers, shaped, pitched by V/O, through a shimmer reverb |
 | [OUAIve](OUAIve) | 9 | A stereo sample player with three trigger modes |
 | [eDsaroS](eDsaroS) | 9 | A polyphonic, pitched sample player in the style of a classic hardware sampler |
 | [póUPrè](POUPRE) | 5 | Plays one sample as up to 16 polyphonic voices |
