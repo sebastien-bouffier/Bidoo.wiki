@@ -4,7 +4,7 @@
 
 **Sampler** · 9 HP
 
-OUAIve is a stereo sample player with three trigger modes: one-shot trigger, gate (with CV scrubbing), and slice, which cuts the sample in up to 128 equal slices. Each slice mode can play forward, backward or in a loop, at a speed from x1/16 to x16 (vinyl style, no time stretching). Use it for one-shots, chopped breaks, or to scrub through a sample with a CV.
+OUAIve is a stereo sample player with three trigger modes: one-shot trigger, gate (with CV scrubbing), and slice, which cuts the sample in up to 128 equal slices. Each slice mode can play forward, backward or in a loop, at a pitch up to 4 octaves down or up (vinyl style, no time stretching), with a V/O input. Use it for one-shots, chopped breaks, or to scrub through a sample with a CV.
 
 ## Quick start
 1. Right-click the panel and choose **Load sample**, or drop a WAV or AIFF file on the panel. The waveform appears in the display.
@@ -27,8 +27,8 @@ OUAIve is a stereo sample player with three trigger modes: one-shot trigger, gat
 | PLAY MODE (read mode) | Forward / Backward / Repeat | Each press moves to the next read mode. Ignored while the PLAY MODE input is patched. |
 | Slices knob (chainsaw icon) | 1-128 | Number of equal slices in SLICE mode. |
 | Slices CV amount (small knob next to it) | -100..+100 % | Attenuverter for the slices CV: at 100 %, 1 V adds one slice. |
-| Speed knob (speedometer icon) | x1/16 - x16 (-4..+4 octaves) | Playback speed, vinyl style (pitch changes too). Default x1. |
-| Speed CV amount (small knob next to it) | -100..+100 % | Attenuverter for the speed CV: 100 % = 1V/oct. |
+| Tune (the knob in the keyboard icon's row) | -48..+48 semitones (-4..+4 octaves) | Transposes the playback, vinyl style (the speed changes with the pitch). Default 0: the sample at its own pitch. |
+| Fine tune (small knob next to it) | -100..+100 cents | Fine tuning, up to a semitone either way. |
 
 ## Inputs
 | Input | Description |
@@ -36,7 +36,7 @@ OUAIve is a stereo sample player with three trigger modes: one-shot trigger, gat
 | Reset (top left, tiny) | A trigger stops playback and rewinds the slices: the next trigger plays slice 1, even when it arrives at the same time as the reset. |
 | PLAY MODE input | Read mode, replaces the button: about 0 V forward, 5 V backward, 10 V repeat. |
 | Slices CV (end of the chainsaw row) | Added to the number of slices, scaled by its amount knob. |
-| Speed CV (end of the speedometer row) | Added to the speed in octaves, scaled by its amount knob. Total speed is clamped to x1/16 - x16. |
+| V/O (end of the keyboard icon's row) | Pitch, exactly 1 V per octave: 0 V plays the sample at its own pitch, +1 V an octave up (twice as fast). Added to the two tunings, 4 octaves up or down at most in total. |
 | TRIG | Trigger or gate (threshold about 1 V), depending on the mode. |
 | POS | Position, 0-10 V. TRIG mode: where a trigger starts playing (0 V = start, 10 V = end). GATE mode: the play head position (scrubbing). SLICE mode: which slice a trigger plays (0-10 V spread over the slices). |
 
