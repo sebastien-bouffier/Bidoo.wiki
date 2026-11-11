@@ -11,7 +11,7 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 2. Press **REC** to start recording (the red light turns on), press it again to stop. The waveform appears in the display.
 3. Patch a clock or trigger into the lower **G/T** jack (trigger input).
 4. Patch **OUT L** and **OUT R** to a mixer. Each trigger plays the sample from STRT.
-5. Set **READ** to loop, and shape the playback with **STRT**, **LEN**, **SPD** and **ENV**.
+5. Set **READ** to loop, and shape the playback with **STRT**, **LEN**, the pitch knob over **V/O** and **ENV**.
 
 ## How to use it
 - **Live looper**: send two triggers to the REC input, one bar apart (for example from a VCV SEQ-3 gate row), to record exactly one bar. Patch the bar clock into the trigger jack with READ on loop: the new recording replaces the old one and plays in time.
@@ -27,7 +27,7 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 | STRT (start) | 0-100 % | Start of the played region, as a fraction of the sample, or of the current slice in slice mode. |
 | LEN (length) | 0-100 % | Length of the played region, as a fraction of the sample or slice. Never goes past the end of the slice. Default 100 %. |
 | READ (read mode) | Once / Loop / Ping-pong | Once: plays the region once and sends an EOC pulse. Loop: starts again at the start. Ping-pong: plays back and forth. |
-| SPD (speed) | x1/16 - x16 (-4..+4 octaves) | Playback speed, vinyl style. Default x1. Use **Reverse** in the menu to play backward. |
+| Tune (the knob over V/O) | -48..+48 semitones (-4..+4 octaves) | Transposes the playback, vinyl style (the speed changes with the pitch). Default 0: the sample at its own pitch. Use **Reverse** in the menu to play backward. |
 | ENV (fade) | 0-50 % | Fade in at the start and fade out at the end of the region, as a fraction of the region length. Default 0. |
 | IND (slice index) | 0-10 | In slice mode, chooses the slice: the range is spread over all the slices (0 = first, 10 = last). |
 | CLR (clear) | button | Removes the sample. |
@@ -43,7 +43,7 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 | STRT | Added to STRT: 1 V = 10 %. |
 | LEN | Added to LEN: 1 V = 10 %. |
 | READ | Added to the read mode: 1 V moves one step (Once, Loop, Ping-pong). |
-| SPD | Speed in 1V/oct, added to the knob (total clamped to ±4 octaves). |
+| V/O | Pitch, exactly 1 V per octave: 0 V plays the sample at its own pitch, +1 V an octave up (twice as fast). Added to the knob, 4 octaves up or down at most in total. |
 | ENV | Added to the fade: 1 V = 5 %. |
 | IND | Added to IND (slice choice in slice mode). Also: in gate mode, while the gate is high, it sets the play position inside the region (0-10 V); in trigger mode, when the sample has no slice markers, it sets where a trigger starts inside the region. |
 | CLR | A trigger removes the sample, like the button. |
