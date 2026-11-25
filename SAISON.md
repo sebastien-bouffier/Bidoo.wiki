@@ -42,5 +42,5 @@ sAiSOn (16on on the panel) is [[HUITre]] with 16 slots, in two columns of 8. Eac
 
 ## Notes
 - A trigger is sent only when the active slot changes; pressing the slot that is already active does nothing.
-- Only the GATE/TRIG mode is saved with the patch besides the knobs. The active slot is not saved: after loading, slot 1 is active.
+- Saved with the patch besides the knobs: the GATE/TRIG mode and the active slot. Initialize goes back to slot 1 in TRIG mode.
 - Monophonic.

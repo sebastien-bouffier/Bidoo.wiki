@@ -43,6 +43,7 @@ lATe adds swing to a clock or a gate stream. Every second clock is delayed by a 
 
 ## Notes
 
+- **Bypass**: Rack's bypass passes the clock through unswung.
 - Odd clocks pass immediately; even clocks are delayed. The delay is measured on the real interval between the two last clocks, so it follows tempo changes.
 - If the next clock arrives before a delayed one has left, the delayed one is sent at once and the new one follows two samples later, so both are heard as separate edges.
 - A delayed gate that is still high at the input stays high at the output until its length is known.

@@ -21,6 +21,7 @@ FiLTRe plays all 71 filter types of the Potion synth, with the same code, so the
 - **Sequenced types**: send a stepped CV into TYPE. Each step selects another type, with an 8 ms crossfade between them.
 - **Parallel blend**: lower MIX to bring the dry signal back. The curve shows the result, so a comb at 50 % has shallower teeth.
 - **Audio-rate modulation**: right-click the panel and set **Controls and CV are read** to every sample, then patch an oscillator into V/OCT.
+- **Factory presets**: right-click > Preset > Factory presets: Warm ladder, Acid squelch, Vowels, Tuned comb (patch V/OCT) or Phaser blend.
 
 ## Controls
 Each column has a knob, an attenuverter under it and a CV jack under that.

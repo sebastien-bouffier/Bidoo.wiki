@@ -43,6 +43,7 @@ pErCO is a simple 12 dB/oct state-variable filter with low-pass, band-pass and h
 Outputs are softly limited above 8 V so they stay under 10 V.
 
 ## Notes
+- **Bypass**: Rack's bypass passes IN to the LP, BP and HP outputs.
 - **Polyphony**: up to 16 channels, as many as on the busiest of IN, FREQ and RES. The CV inputs are read per channel; a mono IN feeds every channel, so a polyphonic FREQ CV makes several filtered copies.
 - The cutoff, with CV, stays between 1 Hz and 0.45 x the sample rate (21.6 kHz at 48 kHz).
 - At high resonance the band-pass peak gets louder: lower the level after the filter if needed.

@@ -101,5 +101,5 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 - **Copy/paste**: press CPY/PST on the source pattern (the light turns on), turn PATTERN to the target and press CPY/PST again. Pressing it twice on the same pattern cancels.
 - **Saved with the patch**: all 16 patterns, the run state, the edited and played patterns and the stage-output option.
 - **Undo**: Edit > Undo (Ctrl+Z) reverses paste, the SLIDE, SKIP, play mode and count mode buttons, transpose and rotate, and the Randomize lines of the menu, named in the menu. A knob on a pattern goes back on that pattern, even with another one selected. The pattern is put back within a few samples: the change goes through the audio thread, with no lock.
-- **Initialize** resets all 16 patterns. Rack's **Randomize** randomizes the knobs (not the pattern selector, the buttons, slides or skips).
+- **Initialize** resets all 16 patterns. Rack's **Randomize** randomizes the knobs (not the pattern selector or the buttons) and also the slides and skips of the edited pattern.
 - Not polyphonic: one voice, monophonic outputs.

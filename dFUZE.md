@@ -19,6 +19,7 @@ dFUZE is a stereo reverb built on GVerb: one reverb per side, with room size, re
 - **Bending tails**: patch a slow LFO (VCV LFO, unipolar) into the SIZE CV. The size glides, so the tail pitches up and down instead of clicking.
 - **Dark ambience**: lower BANDWIDTH to cut the highs going into the reverb, and raise DAMP to dull the tail.
 - **Frozen pad**: play a chord, press FREEZE (or send a trigger from a sequencer gate) and the tail holds while the input is shut out. Play a new chord, then trigger FREEZE twice to capture it.
+- **Factory presets**: right-click > Preset > Factory presets: Medium room, Small space, Huge pad or Dark ambience.
 
 ## Controls
 | Control | Range | Description |
@@ -51,6 +52,7 @@ dFUZE is a stereo reverb built on GVerb: one reverb per side, with room size, re
 | OUT R | Reverb of the right input. |
 
 ## Notes
+- **Bypass**: Rack's bypass passes IN L to OUT L and IN R to OUT R.
 - Each side has its own reverb: OUT L only hears IN L and OUT R only hears IN R. The two sides end in different diffusers, so even a mono source (IN R unpatched) gives a wide, smooth stereo tail.
 - CV inputs are mono. Negative CV subtracts from the knob; the result is clamped to the knob range.
 - The output is soft-limited above 8 V.

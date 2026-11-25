@@ -46,10 +46,10 @@ EMILE turns a PNG image into sound. It reads one row of pixels at a time as a sp
 - The display has no mouse interaction. Drop a PNG anywhere on the panel to load it.
 
 ## Context menu
-- **Load image (png)**: opens a file dialog in the folder of the last image. Only PNG files are read; any other file leaves the module empty.
+- **Load image (png)**: opens a file dialog in the folder of the last image. Only PNG files up to 25 megapixels are read; any other file leaves the module empty.
 
 ## Notes
 - Not polyphonic: all inputs and the output are mono.
 - EMILE builds a new spectrum every 1024 samples (about 21 ms at 48 kHz) with an inverse FFT of 4096 points and 4 overlapping frames, so fast POS modulation is smoothed into steps of that size. Each frequency keeps its phase from one frame to the next, so steady columns give steady tones rather than clicks.
 - A wide image gives finer frequency detail; very dark images are quiet, raise GAIN.
-- Saved with the patch: the path of the image (not the image itself) and the state of the four colour buttons. Keep the file where it is.
+- Saved with the patch: the path of the image (not the image itself) and the state of the four colour buttons. Keep the file where it is: if it has moved, the path is still kept, and the menu opens in its folder.

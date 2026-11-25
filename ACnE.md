@@ -33,7 +33,7 @@ ACnE is a matrix mixer: 16 inputs, 8 outputs, and one level knob for every input
 | S (clear all solos) | Button | Clears all solos. |
 | SNAPSHOTS 1-16 | Buttons | Selects a scene. The blue light shows the current scene. Ignored while the scene CV input is patched. |
 | COPY/PASTE | Button | First press copies the current scene (the small green light turns on). Select another scene, press again: the copied scene replaces it. Press it again on the copied scene itself to cancel the copy. |
-| AUTOSAVE | Off / On | On (default, light lit): every change is written into the current scene at once. Off: changes are heard but only stored when you press SAVE; switching scenes without SAVE discards them. |
+| AUTOSAVE | Off / On | On (default, light lit): every change is written into the current scene at once. Off: changes are heard but only stored when you press SAVE; switching scenes without SAVE discards them. The patch keeps what you hear: saving and reopening it, or duplicating the module, keeps the live levels and mutes even when they differ from the scene. |
 | SAVE | Button | Writes the current levels, mutes and solos into the current scene. The light flashes. |
 | RAMP (scene morph time) | 0-10 s | Time for all levels to glide to the new scene when you switch. 0 = instant. A new switch during a morph starts from the levels heard at that moment. |
 | VOLUME (out 1-2 gain) | 0-100 % | Gain of outputs 1 and 2 only, default 70 %. |

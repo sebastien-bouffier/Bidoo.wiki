@@ -1,4 +1,4 @@
-Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 56 modules: sequencers, samplers, oscillators, effects and controllers.
+Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 58 modules: sequencers, samplers, oscillators, effects and controllers.
 
 Install it from the [VCV Library](https://library.vcvrack.com/Bidoo), download the newest version from the [latest release](https://github.com/sebastien-bouffier/Bidoo/releases/latest) (put the .vcvplugin for your system in the plugins folder of your Rack user folder, then restart Rack), or build it from [the source](https://github.com/sebastien-bouffier/Bidoo). Report bugs and ideas in the [issues](https://github.com/sebastien-bouffier/Bidoo/issues).
 
@@ -114,6 +114,6 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 
 ## Common to every module
 
-- **Theme**: right-click any bId°° module and pick a panel colour under **Theme** (Light, Dark or Black). Your choice also becomes the default for the next Bidoo modules you add.
+- **Theme**: right-click any bId°° module and pick a panel colour under **Theme**: Follow Rack (Dark when Rack's View > Use dark panels if available is on, Light otherwise, switching live), Light, Dark or Black. Your choice also becomes the default for the next Bidoo modules you add; until you pick one, new modules follow Rack.
 - Panel pictures on these pages are taken with no module running, so displays and screens are blank.
 - Polyphony, what is saved with the patch and the expanders are described in the **Notes** section of each page.

@@ -54,6 +54,7 @@ MOiRE stores 16 scenes of 16 CV values and morphs between two of them with one b
 
 ## Notes
 - Typical editing workflow: grab knobs to set values (they become overridden), press SAVE to store them in the target scene, then click MORPH to release them.
+- The control knobs can be MIDI-mapped or automated: moving one that way overrides it, like grabbing it with the mouse.
 - Control modes are global: each control has one mode for all 16 scenes. Rack's Randomize also changes the modes; RND does not.
 - Saved with the patch: all 16 scenes and the 16 control modes.
 - Initialize clears every scene to 0 and sets all controls to morph mode. Randomize fills all 16 scenes with random values and random modes.

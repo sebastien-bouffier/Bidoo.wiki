@@ -43,6 +43,7 @@ SPORE (SpOre on the panel) is a granular pitch shifter and time smearer. It cuts
 | OUT | Audio. |
 
 ## Notes
+- **Bypass**: Rack's bypass passes IN to OUT.
 - Mono: polyphonic cables are read on their first channel only.
 - When the synthesis hop is longer than a grain, the grain repeats to fill the gap.
 - SPORE keeps the last 4 seconds of input. When SYNTHESIS is much slower than ANALYSIS, grains pile up and the oldest ones are dropped when they fall out of those 4 s, so the output lags the input by up to 4 s.

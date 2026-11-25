@@ -16,7 +16,7 @@ pARtiCuLeS takes **grains** from a stereo buffer and plays them. The buffer is t
 ## The buffer
 - **REC** (button, or the **REC** gate when it is patched, which then replaces the button) records the input into the buffer, newest at the right. It holds 20 seconds; older sound is written over. Starting and stopping fade over 5 ms, so a stop leaves no step in the buffer.
 - **FREEZE** (button or gate) stops the recording while it is on, and holds the reverb's tail.
-- **Load a sample**: right-click the module, or drop a file on it (WAV, AIFF or FLAC; two minutes at most). REC goes off so that the sample stays; press REC to record over it. **Clear the buffer** in the menu goes back to an empty live buffer.
+- **Load a sample**: right-click the module, or drop a file on it (WAV, AIFF or FLAC; two minutes at most). The file is read in the background: the screen shows LOADING... and the old buffer plays on until the new one is ready (loading another file meanwhile replaces the first). REC goes off so that the sample stays; press REC to record over it. **Clear the buffer** in the menu goes back to an empty live buffer.
 - Grains playing from the old buffer fade out over 3 ms when a new one comes.
 - The buffer is saved with the patch while it is not recording (in the patch's storage, as FLAC).
 
@@ -73,6 +73,7 @@ The buffer's waveform, oldest at the left: bright pink in the window the grains 
 - **Time stretch**: FREEZE a phrase, SPRAY low, SCAN at 10 to 30 %, SIZE 100 to 200 ms, RATE 30 a second.
 - **Chords**: a polyphonic V/O from a chord generator, COUNT 3: each start plays the chord's notes together.
 - **Grains on a sequencer**: RATE fully left (TRIG only), a sequencer's gate into TRIG and its pitch into V/O.
+- **Factory presets**: right-click > Preset > Factory presets: Cloud pad, Percussion cuts, Time stretch, Shimmer wash or Grains on triggers. They leave the buffer, the sample and the clock's pulses per beat as they are.
 
 ## CPU
 About 8 % of a core at the most (64 one-second grains, the reverb and the shimmer); the reverb and the shimmer alone about 2 % (an i9-12900K).

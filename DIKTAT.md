@@ -17,6 +17,7 @@ dIKT@T quantizes a 1V/oct pitch to a scale and builds a chord on top of it. It o
 - **Chords from one sequencer row**: a mono sequencer into the input; merge the tonic, third, fifth and seventh outputs with VCV Merge into a 4-voice VCO and VCF. Each step plays a diatonic seventh chord built on its note.
 - **Chord changes by CV**: a slow step CV (a sequencer or [[bordL]]) into the ROOT NOTE input transposes the key, so the same melody moves through keys. Patch a second CV into the SCALE input to change mode as well.
 - **Different scale per voice**: set the GLOBAL switch to OFF, pick channel 1 with CHANNEL and set its root and scale, then pick channel 2 and set different ones. A 2-channel pitch input is then quantized to two different scales.
+- **Factory presets**: right-click > Preset > Factory presets: C major, A minor, D Dorian, G Mixolydian (global) or Two voices C major and A minor (individual: channel 1 and channel 2).
 
 ## Controls
 | Control | Range | Description |

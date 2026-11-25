@@ -37,19 +37,20 @@ ziNC is a 16-band vocoder. It measures the level of the modulator (usually a voi
 ## Inputs
 | Input | Description |
 |---|---|
-| MOD | Modulator, the sound whose spectrum is followed. Mono. |
-| CAR | Carrier, the sound that is filtered. Mono. |
+| MOD | Modulator, the sound whose spectrum is followed. A polyphonic cable is summed to one signal first (the mix you would hear), so every carrier channel follows the same analysis. |
+| CAR | Carrier, the sound that is filtered. Polyphonic: each channel goes through its own filter bank, shaped by the same modulator. |
 
 ## Outputs
 | Output | Description |
 |---|---|
-| OUT | Vocoded signal. Softly limited above 8 V so it stays under 10 V. |
+| OUT | Vocoded signal, as many channels as CAR. Softly limited above 8 V so it stays under 10 V. |
 
 ## Display and mouse
 - The band knobs change colour with the modulator level in their band: blue when quiet, towards red when loud.
 
 ## Notes
-- **Polyphony**: none. A polyphonic cable on MOD or CAR only uses its first channel; mix a polyphonic carrier down first (for example with VCV Sum).
+- **Bypass**: Rack's bypass passes the carrier to OUT.
+- **Polyphony**: a polyphonic carrier (for example a chord from a poly VCO) gives a polyphonic output, one vocoded voice per channel, all following the one modulator. Each extra carrier channel costs about as much CPU as the carrier half of a mono ziNC.
 - The carrier must have energy in the bands you want to hear: a saw, a square or noise works well; a sine gives almost nothing.
 - Each band uses two band-pass filters in series on each side. The level is corrected for the Q, so narrow or wide bands sound about as loud.
 - Bands above 0.45 x the sample rate are moved down to that limit.

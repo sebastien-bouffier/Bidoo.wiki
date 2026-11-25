@@ -119,6 +119,7 @@ Recording works only with TYPE ► and WAIT blue.
 - When the last clicked control is red or orange, its current note name appears in the top-left corner of that display.
 - The TYPE display shows the move type symbol, the LENGTH display the number of scenes, the BANK display the bank.
 - Grabbing a control knob overrides it: its output follows the knob, not the morph. Overrides are released by clicking MORPH or pressing an S button. With **Const. override** off for that control, a scene change also releases it.
+- The control knobs can be MIDI-mapped or automated: moving one that way overrides it (and makes it the recorded control), like grabbing it with the mouse.
 - Hover a scene knob and press **C** to copy that scene, **V** to paste the copied scene into it (current bank).
 - Hover the BANK knob and press **C** to copy the bank, **V** to paste it into the bank now selected.
 
@@ -147,6 +148,6 @@ Right-click a scene knob:
 - Note quantization needs a scale: with Scale on **No** (the default) red and orange outputs are not quantized. With Root note on **No** and any scale, they snap to the nearest semitone.
 - Paste does nothing until a bank or a scene has been copied. A copied scene can be pasted into another bank.
 - Saved with the patch: all 16 banks of 16 scenes, control types, VOLTAGE settings, root notes, scales, Const. override flags, labels, tape visibility, move type, WAIT mode and CURVE.
-- Initialize clears every scene of every bank, sets all controls to blue with VOLTAGE blue (0 to 10 V), Root note and Scale to No, Const. override on and empty labels, and TYPE to Ф. Randomize fills all scenes of the current bank with random values and gives each control a random type (any of the five).
+- Initialize clears every scene of every bank, sets all controls to blue with VOLTAGE blue (0 to 10 V), Root note to C and Scale to No, Const. override on and empty labels, and TYPE to Ф. Randomize fills all scenes of the current bank with random values and gives each control a random type (any of the five).
 - After loading a patch or adding the module, the first trigger leaves the scene MORPH sits on: from the bottom scene (MORPH at 0%) it morphs to the top scene, from the top scene it goes back to the bottom one.
 - POLY always carries 16 channels.

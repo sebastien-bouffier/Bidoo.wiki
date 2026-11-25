@@ -20,6 +20,7 @@ REI is a stereo reverb with a shimmer (pitched feedback) and a freeze. It runs t
 - **Freeze a drone**: press FREEZE (or send a trigger, for example from a VCV SEQ-3 gate) to hold the tail; new input is shut out while frozen. Press again to release.
 - **Frozen spring loop**: choose Spring, play a short phrase, and press FREEZE. The last second of the spring tail repeats as a seamless loop. Play over it on the dry path, then release to let the reverb take new input again.
 - **Gated drums**: choose Non-lin, keep DECAY low for a short gate, and run a drum bus through it with DRY at 100 %.
+- **Factory presets**: right-click > Preset > Factory presets: Small room, Hall send, Shimmer pad, Wobbly spring or Gated drums (they set the algorithm, pre-delay and modulation too).
 
 ## Controls
 | Control | Range | Description |
