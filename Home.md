@@ -43,7 +43,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 | [TiARE](TiARE) | 12 | A phase distortion oscillator |
 | [liMonADe](liMonADe) | 30 | A wavetable oscillator with a built-in wavetable editor |
 | [ForK](ForK) | 6 | A formant oscillator |
-| [aCiDe](ACIDE) | 10 | A mono acid bass voice: saw or square, diode ladder filter, envelopes, accent and slide |
+| [aCiDe](ACIDE) | 10 | An acid bass voice (polyphonic): saw or square, diode ladder filter, envelopes, accent and slide |
 | [BanCoù](BanCau) | 15 | A dual slope generator modelled on the Serge Dual Universal Slope Generator |
 
 ## Samplers

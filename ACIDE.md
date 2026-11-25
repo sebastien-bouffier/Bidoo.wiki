@@ -4,7 +4,7 @@
 
 **Synth voice · Oscillator · Filter** · 10 HP
 
-aCiDe is a mono acid bass voice in the style of the classic silver acid box: one oscillator, a diode ladder filter, a filter envelope, a volume envelope, accent, slide and a VCA. It has no sequencer: a sequencer plays it through V/OCT, GATE, ACCENT and SLIDE. The filter follows published analyses of the original circuit. It has not been compared with a real unit, so judge it by ear.
+aCiDe is an acid bass voice in the style of the classic silver acid box: one oscillator, a diode ladder filter, a filter envelope, a volume envelope, accent, slide and a VCA. It has no sequencer: a sequencer plays it through V/OCT, GATE, ACCENT and SLIDE. The filter follows published analyses of the original circuit. It has not been compared with a real unit, so judge it by ear.
 
 ## Quick start
 1. Patch zOù MAï's track 1 GATE to **GATE** and V/O to **V/OCT**.
@@ -18,7 +18,7 @@ aCiDe is a mono acid bass voice in the style of the classic silver acid box: one
 - **Repeated accents**: with RES high, several accented notes in a row each sweep the filter higher than the last, as a capacitor in the accent circuit charges up. Turn RES down and each accent is a short, equal jump.
 - **Slides**: raise SLIDE before the gate falls, or keep the gate high into the next note (a trig longer than its step on zOù MAï). The pitch glides, and neither envelope restarts.
 - **Accent sets the decay**: on an accented note the filter envelope is always short, whatever DECAY says.
-- **Polyphonic cables**: aCiDe has one voice and plays channel 1.
+- **Polyphonic cables** (since version 2.7.4): one voice per channel of V/OCT or GATE, up to 16, each with its own accent, slide and CVs (a mono cable acts on every voice); OUT has one channel per voice. With mono cables it is the mono voice it always was, slide included: slides glide within each voice.
 
 ## Controls
 | Control | Range | Description |
