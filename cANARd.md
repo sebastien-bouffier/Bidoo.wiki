@@ -38,12 +38,12 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 | Input | Description |
 |---|---|
 | REC | A trigger starts or stops recording, like the button. |
-| G/T, upper jack (gate) | Gate: playback starts when the gate opens and stops when it closes. Used only when the trigger jack is not patched. |
-| G/T, lower jack (trigger) | Trigger: each trigger restarts playback from the start of the region. Has priority over the gate jack. |
+| G/T, upper jack (gate) | Gate: playback starts when the gate opens and stops when it closes. Used only when the trigger jack is not patched. Polyphonic: one voice per channel. |
+| G/T, lower jack (trigger) | Trigger: each trigger restarts playback from the start of the region. Has priority over the gate jack. Polyphonic: one voice per channel. |
 | STRT | Added to STRT: 1 V = 10 %. |
 | LEN | Added to LEN: 1 V = 10 %. |
 | READ | Added to the read mode: 1 V moves one step (Once, Loop, Ping-pong). |
-| V/O | Pitch, exactly 1 V per octave: 0 V plays the sample at its own pitch, +1 V an octave up (twice as fast). Added to the knob, 4 octaves up or down at most in total. |
+| V/O | Pitch, exactly 1 V per octave: 0 V plays the sample at its own pitch, +1 V an octave up (twice as fast). Added to the knob, 4 octaves up or down at most in total. Polyphonic: one voice per channel. |
 | ENV | Added to the fade: 1 V = 5 %. |
 | IND | Added to IND (slice choice in slice mode). Also: in gate mode, while the gate is high, it sets the play position inside the region (0-10 V); in trigger mode, when the sample has no slice markers, it sets where a trigger starts inside the region. |
 | CLR | A trigger removes the sample, like the button. |
@@ -52,8 +52,8 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 ## Outputs
 | Output | Description |
 |---|---|
-| EOC | 10 V pulse, 1 ms long, when the region has been played once (READ on Once). |
-| OUT L / R | Stereo audio, ±5 V for a full-scale sample (or a 5 V input recorded). Peaks above 8 V are softly limited under 10 V. A mono file plays on both. |
+| EOC | 10 V pulse, 1 ms long, when the region has been played once (READ on Once). One channel per voice. |
+| OUT L / R | Stereo audio, ±5 V for a full-scale sample (or a 5 V input recorded). Peaks above 8 V are softly limited under 10 V. A mono file plays on both. One channel per voice. |
 
 ## Display and mouse
 - The left channel is drawn on top, the right channel below. A blue line shows the play head. The light area shows the played region; its slanted sides show the fades.
@@ -76,5 +76,5 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 - Recording can last up to about 90 minutes at 48 kHz. Playback of the current sample continues while you record.
 - No clicks: starts, retriggers, stops, clears and loop jumps crossfade over 2 ms, and with READ on Once the region fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (samples longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long samples.
 - Saving the patch writes the stored audio at once, without waiting for the module, even while it loads, edits or is bypassed. A sample also loads while the module is bypassed.
-- Not polyphonic.
+- Polyphonic: one voice per channel of the trigger (or gate) or V/O cable, up to 16. Each voice has its own head, and STRT, LEN, ENV and IND read their own channel (a mono CV acts on every voice), so a polyphonic MIDI-CV plays the sample in chords, or one gate cable plays several slices at once. The display shows the first voice's region and a head per playing voice. Recording, READ, slice mode and REVERSE are shared.
 - When you change the engine sample rate, a loaded file is loaded again at the new rate, and a sample stored in the patch is resampled in memory. The markers move with it. Resampling keeps the timing and length of the audio exactly.
