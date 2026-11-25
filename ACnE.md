@@ -23,7 +23,7 @@ ACnE is a matrix mixer: 16 inputs, 8 outputs, and one level knob for every input
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| Grid knobs (16 columns x 8 rows) | 0-100 % | Level of input N (column) into output M (row). Linear gain, default 0 %. The knob colour goes from blue to red as you turn it up. |
+| Grid knobs (16 columns x 8 rows) | 0-100 % | Level of input N (column) into output M (row). Linear gain, default 0 %. The knob colour goes from blue to pink as you turn it up. |
 | Red buttons left of the rows (mute output 1-8) | Off / On | Mutes an output. The red light is on while muted. |
 | Red buttons above the inputs (mute input 1-16) | Off / On | Mutes an input in every output. |
 | Green buttons above the inputs (solo input 1-16) | Off / On | Solo. As soon as one input is soloed, only soloed inputs are heard. |
@@ -41,7 +41,7 @@ ACnE is a matrix mixer: 16 inputs, 8 outputs, and one level knob for every input
 ## Inputs
 | Input | Description |
 |---|---|
-| IN 1-16 | The 16 sources. A polyphonic cable is summed to mono. |
+| IN 1-16 | The 16 sources. A polyphonic cable spreads its channels over the next inputs that have no cable: channel 1 on its own input, channel 2 on the next one, and so on (one cable from [[OAI]], [[POUPRE]] or [[MAGMA]] gives one track per sample). Channels that find no free input stay summed on their own input. With the spread turned off in the context menu, every channel is summed into its input. |
 | Small jack left of SNAPSHOTS (scene) | Scene select: 0.625 V per scene, 0 V = scene 1, 9.375 V and above = scene 16. A scene is left only once the CV is 50 mV past the edges of its band, so a CV sitting on a boundary does not flip between two scenes. When patched, it replaces the scene buttons. |
 
 ## Outputs
@@ -53,12 +53,14 @@ ACnE is a matrix mixer: 16 inputs, 8 outputs, and one level knob for every input
 Outputs are mono and not limited: the sum of several loud inputs can go well above 10 V.
 
 ## Display and mouse
+- **Level meters**: a thin bar between each input jack and the next shows what reaches that track (after the polyphonic spread), and a bar left of each output jack shows that output (after VOLUME for OUT 1-2). Green below -6 dB (5 V = 0 dB), amber up to 10 V, red at 10 V and over; a thin line holds the peak for a second.
 - **Shift + drag a grid knob**: the knob in the paired output row (rows 1-2, 3-4, 5-6, 7-8) for the same input follows it. If the input is linked to its neighbour, it is the neighbour's knob in the paired row that follows instead (input 1 row 1 drives input 2 row 2, and so on). Hold Shift when you click.
 
 ## Notes
-- **Polyphony**: none. Each input is summed to mono; outputs are mono.
+- **Polyphony**: a polyphonic input spreads over the next empty inputs (see Inputs); outputs are mono.
+- **Context menu**: *Spread a polyphonic input over the next empty inputs*, on for a new ACnE. Patches made before Bidoo 2.7.0 open with it off, so they keep summing; turn it on to spread.
 - **Smoothing**: all levels, mutes and VOLUME glide over 5 ms, so changes do not click.
-- **Saved with the patch**: all 16 scenes (levels, input mutes, solos, output mutes), the current scene, AUTOSAVE and the link buttons. The patch reopens at the stored levels without fading in.
+- **Saved with the patch**: all 16 scenes (levels, input mutes, solos, output mutes), the current scene, AUTOSAVE, the link buttons and the polyphonic spread option. The patch reopens at the stored levels without fading in.
 - **Initialize** clears every scene, mute, solo and link, and turns AUTOSAVE back on.
 - Mutes and solos are part of each scene; the link buttons are global.
 - Once you pressed COPY/PASTE, the copy stays armed until you paste it into a different scene, or press COPY/PASTE again on the same scene to cancel it.

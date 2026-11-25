@@ -64,6 +64,7 @@ REI is a stereo reverb with a shimmer (pitched feedback) and a freeze. It runs t
 - On Hall, Room, Chamber, Plate and Cloud, freeze (button, trigger or DECAY at the top) holds the reverb itself: the shimmer is off and new input does not enter the tail.
 - On Spring, Non-lin and Reverse, FREEZE loops the last second of the wet output, with a 50 ms crossfade at the loop point, and shuts the input out. The loop fades in and out over 50 ms. DECAY at the top does not freeze these three.
 - The decay glides over about 100 ms when DECAY moves, so modulating it bends the tail instead of clicking.
+- Patches made with the old REI (Bidoo 2.1.1 and older, before the Prism reverb) open converted: the old ROOM SIZE becomes a DECAY of 90 % at most, below the freeze at the top, and the old PITCH SHIFT becomes the nearest shimmer interval.
 - The reverb is processed in blocks of 32 samples: the wet signal is 32 samples late (0.7 ms at 48 kHz). The dry signal is not delayed.
 - CV inputs are mono.
 - The shimmer sounds the same at 44.1, 48, 96 and 192 kHz.
