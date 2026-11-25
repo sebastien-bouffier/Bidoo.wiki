@@ -58,5 +58,5 @@ dFUZE is a stereo reverb with room size, reverb time, damping, input bandwidth, 
 - The output is soft-limited above 8 V.
 - While frozen, TIME, DAMP and their CVs have no effect. SIZE, BANDWIDTH, EARLY and TAIL still act.
 - The network rests when nothing comes in and the tail has died away, so an idle dFUZE costs almost nothing.
-- Since version 2.7.0 dFUZE no longer uses GVerb: patches made before sound different (smoother and denser), with about the same levels.
+- Since version 2.7.1 dFUZE no longer uses GVerb: patches made before sound different (smoother and denser), with about the same levels.
 - The freeze state is saved with the patch. Initialize turns it off.
