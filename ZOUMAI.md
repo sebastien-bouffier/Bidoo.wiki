@@ -18,7 +18,7 @@ zOù MAï is an 8-track trig sequencer in the style of the Elektron machines. Ea
 
 - **Drum machine with variations**: use tracks 1-4 for kick, snare, hats and percussion (patch their GATE outputs to drum modules). Set some hat trigs to Prob. DICE with Val. 60, and a snare roll to FILL. Press FILL (or patch a gate into the FILL input) to bring the roll in.
 - **Polymeters**: give tracks different Steps (for example 16, 12, 7) and Speed values. Each track loops on its own length, so the parts drift against each other. A new pattern only starts when the longest track has looped.
-- **Ratchets and swing**: set Puls. to 3 and Dist. to 0.33 for a triplet ratchet inside one step. Use Trim (-1..+1 step) to push single trigs late or early for a hand-played feel.
+- **Ratchets and swing**: set Puls. to 3, Len. to 1 and Dist. to Fit for a triplet ratchet inside one step (or Dist. 1/3). Use Trim (-1..+1 step) to push single trigs late or early for a hand-played feel.
 - **Bassline with CV accents**: on a melodic track, set Root and Scale, use CV1 for filter cutoff (VCV VCF) and CV2 for VCA level. CV1 and CV2 only output while the gate is high, so they work as per-note accents.
 - **Record a riff**: patch a MIDI-CV gate and V/OCT (VCV MIDI-CV) into GATE and V/O at the bottom right, select a track, turn on REC and play while the sequencer runs. Turn QNT off to keep your timing off the grid (it is stored as trim).
 
@@ -39,9 +39,9 @@ Trig section (applies to the selected trig):
 
 | Control | Range | Description |
 |---|---|---|
-| Len. | 0-64 steps (default 0.9) | Gate length of the trig, and of each pulse. |
+| Len. | 0-64 steps (default 0.9) | Gate length of the trig. With several pulses, each pulse's gate, at most half the gap to the next one; with Dist. on Fit, the span the pulses share. Steps through musical values (see Notes). |
 | Puls. | 1-64 | Number of gates (ratchets) the trig plays. |
-| Dist. | 0-64 steps (default 0.5) | Distance between two pulses. |
+| Dist. | Fit, 1/32-64 steps (default 1/2) | Distance between two pulses. Fit (the bottom of the knob): the pulses share the trig's length evenly. Steps through musical values (see Notes). |
 | Type | INT. / GATE1 / GATE2 | INT.: 10 V gate. GATE1 / GATE2: the gate output copies the GTE1 or GTE2 input while the trig's gate is open. |
 | Trim | -1..+1 step | Moves the trig earlier or later than its step. |
 | Slide | 0-1 | Glide from the previous note. 0 = no glide. Small values jump almost at once, 1 is a linear glide. |
@@ -133,6 +133,7 @@ Copy and paste work across patterns and tracks: copy, change the pattern or trac
 
 ## Context menu
 
+- **Free trig lengths and distances**: off by default. Off, the Len. and Dist. knobs step through musical values (see Notes); on, they move freely along a curve that is fine at the short end. Saved with the patch.
 - **Add expander**: places a [[ZOUMAI-Expander]] to the right.
 - **Trig**: erase, copy, paste, the random actions and up/down on the selected trig.
 - **Track**: slide mode, erase, copy, paste, random actions, up/down/left/right on the selected track, **Swing** (see Notes), **Euclidean** (Hits and Rotation sliders, Fill), and **Label** (a text field naming the track, shown in the display).
@@ -144,6 +145,8 @@ Copy and paste work across patterns and tracks: copy, change the pattern or trac
 The menu prints the same key next to each item.
 
 ## Notes
+- **Musical lengths and distances** (since version 2.7.3): Len. and Dist. step through fractions of a step, straight, dotted and triplet: 1/32, 1/24, 1/16, 1/12, 3/32, 1/8, 1/6, 3/16, 1/4, 1/3, 3/8, 1/2, 2/3, 3/4, 7/8, 1, 4/3, 3/2, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64 (as far as each knob goes). The display and the knob's tooltip show these names. Type a value in the knob's field as a fraction (3/16), a number of steps (0.75) or, for Dist., "fit". A value from an older patch that is not in the list stays as it is until you move the knob. The context menu's **Free trig lengths and distances** gives the old free knobs back (on a curve).
+- **Ratchets**: with two pulses or more each pulse's gate lasts Len., but never more than half the gap to the next pulse, so every hit stays a separate gate. With Dist. on **Fit** (the bottom of the knob) the pulses share the trig's length evenly: Len. 1 and Puls. 3 is a triplet inside one step, Len. 1/2 and Puls. 4 a 32nd-note roll; each pulse lasts half its gap. A trig with one pulse keeps its whole length. (Before 2.7.3 a pulse lasted its full length, so pulses closer than Len. merged into one long gate, and Dist. 0 played a single pulse.)
 
 - **Trig conditions**: DICE plays with a Val. % chance (plus the expander's DICE offset); at 100 it always plays. COUNT keeps a counter for the trig that cycles from 1 to Base and plays while the counter is at or below Val., for example Val. 1, Base 4 plays one pass out of four. FILL plays only in fill mode, !FILL only outside it. PRE plays when the last trig with a condition on the same track played (PRE and !PRE trigs are not counted), !PRE when it did not. NEI and !NEI do the same with the track above (track 1 has no neighbour, so NEI never plays there).
 - **FIRST and LAST**: FIRST plays only on the first pass of the track since the pattern started or since a reset (the RESET input, the track's RST input or RUN). For read modes without an end, a pass is as many steps as the track has; for the pendulum, one way there and back. LAST plays only when a change to another pattern is asked for, in the last turn of each step before that change: from the moment the time left in the pattern is at most one pass of the track. So on a track of 4 steps in a pattern of 16, the last 4 steps; on a track of 5, the last 5, whatever its passes are; on the longest track, its last pass. Without a request it never plays; a request made late only brings the steps still to come. Random condition does not draw them. Force and kill apply as on the other conditions; PRE and NEI count them like FILL.
