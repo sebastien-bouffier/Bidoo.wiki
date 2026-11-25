@@ -4,7 +4,7 @@
 
 **Reverb · Effect** · 7 HP
 
-dFUZE is a stereo reverb built on GVerb: one reverb per side, with room size, reverb time, damping, input bandwidth, early reflections and tail level, each with a CV input, and a freeze. Large sizes and long times give huge, slowly building spaces. Moving the size while sound plays bends the tail.
+dFUZE is a stereo reverb with room size, reverb time, damping, input bandwidth, early reflections and tail level, each with a CV input, and a freeze. Its tail runs on the 16-line network of Bidoo's Grotte reverb: dense from the first milliseconds, with the set decay time at every frequency and a slowly turning mix of the lines, so long tails stay smooth instead of ringing metallic. A cluster of diffused early reflections spreads with the room size. Large sizes and long times give huge spaces. Moving the size while sound plays bends the tail.
 
 ## Quick start
 1. Patch a signal into IN L (and IN R for stereo).
@@ -24,13 +24,13 @@ dFUZE is a stereo reverb built on GVerb: one reverb per side, with room size, re
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| SIZE | 1-300 m | Room size. Glides over 50 ms when it moves. |
-| TIME (reverb time) | 0-50 s | Decay time. |
-| DAMP (damping) | 0-100 % | High-frequency damping in the tail. |
+| SIZE | 1-300 m | Room size: the length of the network's lines and the spread of the early reflections (about 1.6 ms per metre, 4 to 220 ms). Glides when it moves. |
+| TIME (reverb time) | 0-50 s | Decay time (RT60, 0.1 s at least). |
+| DAMP (damping) | 0-100 % | How much faster the highs die than the mids: 0 bright, about 50 % a normal room, 100 % dark. |
 | BANDWIDTH (input bandwidth) | 0-100 % | Low-pass on the signal going into the reverb. Lower is darker. |
-| EARLY (early reflections level) | 0-100 % | Level of the early reflections, which also carry the diffused input. |
+| EARLY (early reflections level) | 0-100 % | Level of the early reflections: a diffused cluster that starts right after the input and spreads over the room size. |
 | TAIL (tail level) | 0-100 % | Level of the reverb tail. |
-| FREEZE | Off / On | Toggles the freeze: the reverb time becomes endless, damping goes to 0 and the input fades out over 10 ms. The button lights while frozen. |
+| FREEZE | Off / On | Toggles the freeze: the tail holds without decaying and the input fades out over 10 ms. The button lights while frozen. |
 
 ## Inputs
 | Input | Description |
@@ -48,14 +48,15 @@ dFUZE is a stereo reverb built on GVerb: one reverb per side, with room size, re
 ## Outputs
 | Output | Description |
 |---|---|
-| OUT L | Reverb of the left input. |
-| OUT R | Reverb of the right input. |
+| OUT L | Left side of the reverb. |
+| OUT R | Right side of the reverb. |
 
 ## Notes
 - **Bypass**: Rack's bypass passes IN L to OUT L and IN R to OUT R.
-- Each side has its own reverb: OUT L only hears IN L and OUT R only hears IN R. The two sides end in different diffusers, so even a mono source (IN R unpatched) gives a wide, smooth stereo tail.
+- The reverb is true stereo: both inputs feed one network, and its two outputs are uncorrelated, so even a mono source (IN R unpatched) gives a wide tail. A source on the left still starts more on the left: the early reflections keep each side apart.
 - CV inputs are mono. Negative CV subtracts from the knob; the result is clamped to the knob range.
 - The output is soft-limited above 8 V.
 - While frozen, TIME, DAMP and their CVs have no effect. SIZE, BANDWIDTH, EARLY and TAIL still act.
-- The early reflections follow TIME too: a short TIME in a large room makes them quieter.
+- The network rests when nothing comes in and the tail has died away, so an idle dFUZE costs almost nothing.
+- Since version 2.7.0 dFUZE no longer uses GVerb: patches made before sound different (smoother and denser), with about the same levels.
 - The freeze state is saved with the patch. Initialize turns it off.

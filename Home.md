@@ -92,7 +92,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 
 | Module | HP | What it does |
 |---|---|---|
-| [dFUZE](dFUZE) | 7 | A stereo reverb built on GVerb |
+| [dFUZE](dFUZE) | 7 | A stereo reverb with room size, early reflections and freeze |
 | [REI](REI) | 7 | A stereo reverb with a shimmer (pitched feedback) and a freeze |
 | [rICOcHEt](RICOCHET) | 14 | A stereo delay with six characters: digital, tape, BBD, lo-fi, diffuse, reverse |
 | [HCTIP](HCTIP) | 3 | An FFT pitch shifter |
