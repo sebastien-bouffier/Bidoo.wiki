@@ -22,7 +22,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 |---|---|---|
 | [dTrOY](dTrOY) | 34 | A single-voice pitch and gate sequencer in the spirit of the Intellijel Metropolis and RYK M185 |
 | [bordL](bordL) | 36 | [dTrOY](dTrOY) with more per-stage controls |
-| [zOù MAï](ZOUMAI) | 31 | An 8-track trig sequencer in the style of the Elektron machines, on one clock a step or a fast clock |
+| [zOù MAï](ZOUMAI) | 31 | An 8-track trig sequencer in the style of the Elektron machines, on one clock a step (Step) or 32 (enCORE) |
 | [zOù MAï Expander](ZOUMAI-Expander) | 17 | Adds performance controls to each of the 8 tracks of [zOù MAï](ZOUMAI) |
 | [rEgIStRE](REGISTRE) | 52 | An indexed four-track sequencer: steps point into voltage tables, with patterns, parts, groups, MATH and recording, edited with the mouse and the keyboard |
 
@@ -113,5 +113,4 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 - **Theme**: right-click any bId°° module and pick a panel colour under **Theme**: Follow Rack (Dark when Rack's View > Use dark panels if available is on, Light otherwise, switching live), Light, Dark or Black. Your choice also becomes the default for the next Bidoo modules you add; until you pick one, new modules follow Rack.
 - Panel pictures on these pages are taken with no module running, so displays and screens are blank.
 - Polyphony, what is saved with the patch and the expanders are described in the **Notes** section of each page.
-- **Removed modules**: [µ](MU) and [dFUZE](dFUZE) were removed in version 2.7.5. Patches that use them open without them.
-- **Hidden modules**: [enCORE](ENCORE) and its [expander](ENCORE-Expander) are hidden from the module browser since version 2.7.8: zOù MAï's Fast clock does what enCORE did. Patches that use them still open and play as before.
+- **Removed modules**: [µ](MU) and [dFUZE](dFUZE) were removed in version 2.7.5, [enCORE](ENCORE) and its [expander](ENCORE-Expander) in version 2.7.8 (zOù MAï's enCORE clock mode does what enCORE did). Patches that use them open without them.

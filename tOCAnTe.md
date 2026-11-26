@@ -58,7 +58,7 @@ All clock outputs give 10 V pulses of 1 ms (shorter at very fast rates so they s
 | /16 | Sixteenth notes. |
 | /32 | Thirty-second notes. |
 | /64 | Sixty-fourth notes. |
-| enCORE | 128 pulses per quarter (32 per sixteenth): the clock for [zOù MAï](ZOUMAI)'s Fast clock (32 clocks a 16th-note step), and for the hidden enCORE in older patches. |
+| /128 | 128 pulses per quarter note (32 per 16th-note step): the clock of [zOù MAï](ZOUMAI)'s **enCORE** clock mode, which takes 32 clocks a step and moves its playhead on every clock, so the sequence follows tOCAnTe exactly, swing and tempo changes included. Labelled enCORE before version 2.7.8 (the same clock). |
 | RESET (right jack under RESET, red) | 1 ms, 10 V pulse when the clock is reset or started. |
 | RUN (right jack under RUN, red) | 10 V gate while running, 0 V when stopped. |
 
