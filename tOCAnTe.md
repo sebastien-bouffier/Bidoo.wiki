@@ -20,7 +20,7 @@ tOCAnTe is a master clock with a time signature. It sends the bar, the beat and 
 - **Triplet hats over a straight kick**: patch /4 into a kick trigger and /12 into a hi-hat trigger for eighth-note triplets against quarters.
 - **Start a whole patch**: patch RUN's gate output into the gate or run input of other modules, and RESET's output into their reset, so one click starts and rewinds everything.
 - **Remote start and rewind**: patch triggers from another module (a MIDI-CV start message, a button module, or the end-of-sequence output of a sequencer) into the RUN and RESET input jacks. A RUN trigger toggles the clock like the button; a RESET trigger rewinds it to the top of the bar.
-- **Tempo from another module**: patch a 1V/oct tempo CV (0 V = 120 BPM), such as the BPM output of [[MU]], into the BPM input.
+- **Tempo from another module**: patch a 1V/oct tempo CV (0 V = 120 BPM) into the BPM input.
 
 ## Controls
 

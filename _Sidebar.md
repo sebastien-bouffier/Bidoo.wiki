@@ -5,7 +5,6 @@
 - [[tOCAnTe]]
 - [[lATe]]
 - [[ChUTE]]
-- [µ](MU)
 - [ratEaU](RATEAU)
 - [[DilEMO]]
 - [[lambda]]
@@ -67,7 +66,6 @@
 
 **Reverbs and effects**
 
-- [[dFUZE]]
 - [[REI]]
 - [rICOcHEt](RICOCHET)
 - [[HCTIP]]

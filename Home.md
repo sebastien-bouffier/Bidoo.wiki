@@ -1,4 +1,4 @@
-Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 58 modules: sequencers, samplers, oscillators, effects and controllers.
+Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 56 modules: sequencers, samplers, oscillators, effects and controllers.
 
 Install it from the [VCV Library](https://library.vcvrack.com/Bidoo), download the newest version from the [latest release](https://github.com/sebastien-bouffier/Bidoo/releases/latest) (put the .vcvplugin for your system in the plugins folder of your Rack user folder, then restart Rack), or build it from [the source](https://github.com/sebastien-bouffier/Bidoo). Report bugs and ideas in the [issues](https://github.com/sebastien-bouffier/Bidoo/issues).
 
@@ -11,7 +11,6 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 | [tOCAnTe](tOCAnTe) | 7 | A master clock with a time signature |
 | [lATe](lATe) | 3 | Adds swing to a clock or a gate stream |
 | [ChUTE](ChUTE) | 9 | Simulates a ball dropped from a height and bouncing until it rests |
-| [µ](MU) | 5 | One step of a sequencer |
 | [ratEaU](RATEAU) | 15 | A trigger generator modelled on the Tiptop Audio Trigger Riot |
 | [DilEMO](DilEMO) | 5 | A set of logic gates |
 | [lambda](lambda) | 3 | A six-stage analog shift register |
@@ -92,8 +91,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 
 | Module | HP | What it does |
 |---|---|---|
-| [dFUZE](dFUZE) | 7 | A stereo reverb with room size, early reflections and freeze |
-| [REI](REI) | 7 | A stereo reverb with a shimmer (pitched feedback) and a freeze |
+| [REI](REI) | 22 | A stereo reverb with eight styles, a shimmer, ducking, an auto gate and a freeze, every control on CV |
 | [rICOcHEt](RICOCHET) | 14 | A stereo delay with six characters: digital, tape, BBD, lo-fi, diffuse, reverse |
 | [HCTIP](HCTIP) | 3 | An FFT pitch shifter |
 | [SPORE](SPORE) | 3 | A granular pitch shifter and time smearer |
@@ -117,3 +115,4 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 - **Theme**: right-click any bId°° module and pick a panel colour under **Theme**: Follow Rack (Dark when Rack's View > Use dark panels if available is on, Light otherwise, switching live), Light, Dark or Black. Your choice also becomes the default for the next Bidoo modules you add; until you pick one, new modules follow Rack.
 - Panel pictures on these pages are taken with no module running, so displays and screens are blank.
 - Polyphony, what is saved with the patch and the expanders are described in the **Notes** section of each page.
+- **Removed modules**: [µ](MU) and [dFUZE](dFUZE) were removed in version 2.7.5. Patches that use them open without them.

@@ -54,6 +54,6 @@ Hover over or turn a knob to see its value in place of its name.
 - **Self-oscillation**: at RES 100 % the filter starts to whistle by itself once its frequency, with the envelope and CV added, is above about 2 kHz. From 5 kHz up it does so from RES 97 %, and it does not at all below 1.5 kHz. The whistle is about 2-3 V at the default VOLUME, runs about 10-20 cents off the cutoff and is not tuned to the note, and it can lock to a harmonic on some notes. It goes on as long as the settings stay, but you only hear it while the VCA is open: between notes the output is silent. To stay clear of it, keep RES under 95 %.
 - **Bass**: there is less low bass than on most synth voices. At RES 0, 32 Hz is about 4 dB under the level at 100 Hz.
 - **Knobs and CV** are read every 16 samples, and the voice glides between readings, so they do not make zipper noise.
-- **CPU**: about 0.6 % of a core at 44.1, 48 or 96 kHz.
+- **CPU**: about 0.6 % of a core per playing voice at 44.1, 48 or 96 kHz. Since version 2.7.5 a silent voice (its VCA closed) skips its oscillator and filter, so only the voices playing cost CPU. A note after a silence starts at another point of the oscillator's cycle, at the same level and without a click.
 - **Sample rates**: the oscillator and filter run at twice the rate up to 50 kHz, and at the engine's rate above that.
 - Only the knob positions are saved.
