@@ -1,4 +1,4 @@
-Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 56 modules: sequencers, samplers, oscillators, effects and controllers.
+Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 54 modules: sequencers, samplers, oscillators, effects and controllers.
 
 Install it from the [VCV Library](https://library.vcvrack.com/Bidoo), download the newest version from the [latest release](https://github.com/sebastien-bouffier/Bidoo/releases/latest) (put the .vcvplugin for your system in the plugins folder of your Rack user folder, then restart Rack), or build it from [the source](https://github.com/sebastien-bouffier/Bidoo). Report bugs and ideas in the [issues](https://github.com/sebastien-bouffier/Bidoo/issues).
 
@@ -22,10 +22,8 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 |---|---|---|
 | [dTrOY](dTrOY) | 34 | A single-voice pitch and gate sequencer in the spirit of the Intellijel Metropolis and RYK M185 |
 | [bordL](bordL) | 36 | [dTrOY](dTrOY) with more per-stage controls |
-| [zOù MAï](ZOUMAI) | 31 | An 8-track trig sequencer in the style of the Elektron machines |
+| [zOù MAï](ZOUMAI) | 31 | An 8-track trig sequencer in the style of the Elektron machines, on one clock a step or a fast clock |
 | [zOù MAï Expander](ZOUMAI-Expander) | 17 | Adds performance controls to each of the 8 tracks of [zOù MAï](ZOUMAI) |
-| [enCORE](ENCORE) | 31 | [zOù MAï](ZOUMAI) with a finer timing grid |
-| [enCORE Expander](ENCORE-Expander) | 17 | Adds performance controls to each of the 8 tracks of [enCORE](ENCORE) |
 | [rEgIStRE](REGISTRE) | 52 | An indexed four-track sequencer: steps point into voltage tables, with patterns, parts, groups, MATH and recording, edited with the mouse and the keyboard |
 
 ## Pitch
@@ -116,3 +114,4 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 - Panel pictures on these pages are taken with no module running, so displays and screens are blank.
 - Polyphony, what is saved with the patch and the expanders are described in the **Notes** section of each page.
 - **Removed modules**: [µ](MU) and [dFUZE](dFUZE) were removed in version 2.7.5. Patches that use them open without them.
+- **Hidden modules**: [enCORE](ENCORE) and its [expander](ENCORE-Expander) are hidden from the module browser since version 2.7.8: zOù MAï's Fast clock does what enCORE did. Patches that use them still open and play as before.

@@ -56,4 +56,4 @@ None. The expander sends everything to zOù MAï through the expander connection
 - **Saved with the patch**: the transpose modes and the SHIFT / LEN values of every pattern. The FILL, FORCE and KILL states are not saved.
 - **Initialize** sets SHIFT to 1 and LEN to 16 on every pattern, turns FILL, FORCE and KILL off and sets the transpose modes to octaves.
 - When the expander is removed, zOù MAï turns off every effect it applied.
-- Works only with [[ZOUMAI]]. [[ENCORE]] has its own [[ENCORE-Expander]].
+- Works only with [[ZOUMAI]], with or without its Fast clock. The hidden enCORE keeps its own [[ENCORE-Expander]].

@@ -58,7 +58,7 @@ All clock outputs give 10 V pulses of 1 ms (shorter at very fast rates so they s
 | /16 | Sixteenth notes. |
 | /32 | Thirty-second notes. |
 | /64 | Sixty-fourth notes. |
-| enCORE | 128 pulses per quarter (32 per sixteenth), a fast clock for [[ENCORE]], which counts 32 ticks per step. |
+| enCORE | 128 pulses per quarter (32 per sixteenth): the clock for [zOù MAï](ZOUMAI)'s Fast clock (32 clocks a 16th-note step), and for the hidden enCORE in older patches. |
 | RESET (right jack under RESET, red) | 1 ms, 10 V pulse when the clock is reset or started. |
 | RUN (right jack under RUN, red) | 10 V gate while running, 0 V when stopped. |
 

@@ -1,5 +1,8 @@
 # enCORE
 
+> **Hidden since version 2.7.8.** enCORE is no longer in the module browser: turn on the **Fast clock** of [zOù MAï](ZOUMAI) (context menu) instead, which follows a fast clock the same way with zOù MAï's knobs and finer grid. Patches made with enCORE still open and play exactly as before; this page describes it for them.
+
+
 ![enCORE](https://raw.githubusercontent.com/wiki/sebastien-bouffier/Bidoo/images/ENCORE.png)
 
 **Sequencer** · 31 HP

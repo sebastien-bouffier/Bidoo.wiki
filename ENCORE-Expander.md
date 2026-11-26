@@ -1,5 +1,8 @@
 # enCORE Expander
 
+> **Hidden since version 2.7.8**, with [[ENCORE]]: use the [[ZOUMAI-Expander]] with zOù MAï's Fast clock. Patches made with it still open and work as before.
+
+
 ![enCORE Expander](https://raw.githubusercontent.com/wiki/sebastien-bouffier/Bidoo/images/ENCORE-Expander.png)
 
 **Sequencer** · 17 HP
