@@ -4,11 +4,11 @@
 
 **Sequencer** · 31 HP
 
-zOù MAï is an 8-track trig sequencer in the style of the Elektron machines. Each track has up to 64 steps (4 pages of 16) and its own length, speed, play direction and scale. Each step ("trig") has a note, a gate length, ratchet pulses, a micro-timing trim, a slide, two CV values and a trig condition (probability, counter, fill, previous, neighbour). It stores 16 patterns and can record notes live. The [[ZOUMAI-Expander]] adds per-track fill, force, kill, probability offset, transposition and rotation inputs. It has two [clock modes](#clock-modes): **Step**, one clock a step, and **enCORE**, 32 clocks a step to follow a fast, swung or modulated clock exactly.
+zOù MAï is an 8-track trig sequencer in the style of the Elektron machines. Each track has up to 64 steps (4 pages of 16) and its own length, speed, play direction and scale. Each step ("trig") has a note, a gate length, ratchet pulses, a micro-timing trim, a slide, two CV values and a trig condition (probability, counter, fill, previous, neighbour). It stores 16 patterns and can record notes live. The [[ZOUMAI-Expander]] adds per-track fill, force, kill, probability offset, transposition and rotation inputs. It has two [clock modes](#clock-modes): **Step**, one clock a step, and **Fast**, 32 clocks a step (the **/128** output of [[tOCAnTe]]) to follow a fast, swung or modulated clock exactly.
 
 ## Quick start
 
-1. Patch a clock (one pulse per step, for example a 16th-note output of VCV Clocked or the Fundamental CLOCK) into **CLK**. In the **enCORE** clock mode (right-click > Clock mode), patch a clock 32 times faster instead: the **/128** output of [[tOCAnTe]] for 16th-note steps.
+1. Patch a clock into **CLK**: one pulse per step in the **Step** clock mode (the default), for example a 16th-note output of VCV Clocked or the Fundamental CLOCK; or, in the **Fast** clock mode (right-click > Clock mode), 32 pulses per step: the **/128** output of [[tOCAnTe]] for 16th-note steps.
 2. Click **RUN** (or send a trigger to the RUN input). The sequencer starts from the top of every track.
 3. Track 1 is selected (**SEL** light). Shift+click some of the 16 step buttons at the bottom to turn trigs on (green).
 4. Click a step to select it, then click the keyboard and **OCT** buttons to set its note. The lower display shows its settings.
@@ -19,20 +19,29 @@ zOù MAï is an 8-track trig sequencer in the style of the Elektron machines. Ea
 - **Drum machine with variations**: use tracks 1-4 for kick, snare, hats and percussion (patch their GATE outputs to drum modules). Set some hat trigs to Prob. DICE with Val. 60, and a snare roll to FILL. Press FILL (or patch a gate into the FILL input) to bring the roll in.
 - **Polymeters**: give tracks different Steps (for example 16, 12, 7) and Speed values. Each track loops on its own length, so the parts drift against each other. A new pattern only starts when the longest track has looped.
 - **Ratchets and swing**: set Puls. to 3, Len. to 1 and Dist. to Fit for a triplet ratchet inside one step (or Dist. 1/3). Use Trim (-1..+1 step) to push single trigs late or early for a hand-played feel.
-- **Follow a swung or modulated clock**: right-click > Clock mode > **enCORE**, and drive CLK with a clock 32 times faster than the steps ([[tOCAnTe]]'s /128 output, or a clock multiplier after a modulated LFO). The head then moves on every clock, so the whole sequence speeds up, slows down or swings with it, inside the steps too. With a MIDI clock (24 PPQN) and 16th-note steps, set the tracks to Speed x16/3 (6 clocks a step).
+- **Follow a swung or modulated clock**: right-click > Clock mode > **Fast**, and drive CLK from [[tOCAnTe]]'s **/128** output (or any clock 32 times faster than the steps, for example a clock multiplier after a modulated LFO). The head then moves on every clock, so the whole sequence speeds up, slows down or swings with the clock, inside the steps too. With a MIDI clock (24 PPQN) and 16th-note steps, set the tracks to Speed x16/3 (6 clocks a step).
 - **Bassline with CV accents**: on a melodic track, set Root and Scale, use CV1 for filter cutoff (VCV VCF) and CV2 for VCA level. CV1 and CV2 only output while the gate is high, so they work as per-note accents.
 - **Record a riff**: patch a MIDI-CV gate and V/OCT (VCV MIDI-CV) into GATE and V/O at the bottom right, select a track, turn on REC and play while the sequencer runs. Turn QNT off to keep your timing off the grid (it is stored as trim).
 
 ## Clock modes
 
-Right-click > **Clock mode** chooses how zOù MAï reads its CLK input. The knobs, the trig lengths, trims and distances, the patterns and everything else are the same in both, and switching keeps every track where it is (change the clock's rate with it).
+Right-click > **Clock mode** chooses how zOù MAï reads its CLK input: one pulse per step, or 32. Everything else is the same in both modes: the knobs, the trig lengths, trims and distances, the patterns, the speeds. Switching keeps every track where it is; switch the clock's rate with it.
 
-| Mode | Clock | How the playhead moves | Use it for |
-|---|---|---|---|
-| **Step** (default) | One pulse per step at Speed x1 (a 16th-note clock for 16th-note steps). | Between two clocks it moves on its own, at the rate measured between the last two clocks, so trims, ratchets and short gates fall exactly where they are set, between the clocks. A clock that comes early makes it jump to its place; one that comes late holds it just before. | A steady clock: the simplest patch and the finest timing. |
-| **enCORE** | 32 pulses per step at Speed x1: [[tOCAnTe]]'s **/128** output (128 pulses per quarter note, 32 per 16th-note step). | Only on a clock, by 1/32 of a step times Speed; nothing moves between clocks, so a trig between two clocks plays on the next one (less than 1/32 step late at x1). | A clock that swings, speeds up or slows down inside the steps (a modulated or swung master clock): the sequence follows it exactly, clock by clock. With a MIDI clock (24 PPQN) and 16th-note steps, use Speed x16/3 (6 clocks a step). |
+### Step (the default)
 
-The display's track title shows **enCORE** while that mode is on. The mode is named after the enCORE module (removed in version 2.7.8), which was zOù MAï with this way of following the clock; patches made with enCORE open without it.
+- **The clock**: one pulse per step at Speed x1, for example a 16th-note clock for 16th-note steps (VCV Clocked, the Fundamental CLOCK, or one of [[tOCAnTe]]'s note outputs such as /16).
+- **The playhead**: it moves on its own between two clocks, at the rate measured between the last two clocks (it needs two clocks to start measuring). Trims, ratchets and gates shorter than a step fall exactly where they are set, between the clocks, to a millionth of a step.
+- **When the clock changes**: a clock that comes early makes the playhead jump to its place; one that comes late holds it just before. Each clock measures the rate again, so a tempo change is followed from the next clock; inside a step the playhead keeps the last rate measured, so a clock that swings or changes speed within the step is not followed there.
+- **Use it for**: a steady clock. It is the simplest patch and the finest timing.
+
+### Fast
+
+- **The clock**: 32 pulses per step at Speed x1. [[tOCAnTe]]'s **/128** output gives exactly that for 16th-note steps: 128 pulses per quarter note, 32 per 16th. Any other clock 32 times faster than the steps works too.
+- **The playhead**: it moves only on a clock, by 1/32 of a step times Speed, and stands still between clocks. A trig placed between two clocks plays on the next one: less than 1/32 of a step late at x1.
+- **When the clock changes**: the playhead follows every clock, so the sequence speeds up, slows down and swings with the clock, inside the steps too, with nothing to measure or guess.
+- **Use it for**: a clock that swings or changes speed inside the steps, such as tOCAnTe with its tempo modulated, or a master clock that drifts. With a MIDI clock (24 PPQN) and 16th-note steps, set the tracks to Speed x16/3: 6 clocks a step.
+
+The display's track title shows **fast clock** while the Fast mode is on, and the CLK input's tooltip says which clock it expects. The mode is saved with the patch.
 
 ## Controls
 
@@ -41,7 +50,7 @@ Track section (applies to the selected track of the current pattern):
 | Control | Range | Description |
 |---|---|---|
 | Steps | 1-64 | Track length. |
-| Speed | x1/8, x1/4, x1/2, x3/4, x1, x3/2, x2, x3, x4, x5, x16/3, x6, x7, x8 | Steps played per clock: at x1/8 a step lasts 8 clocks, at x3/2 three steps last 2 clocks. In the enCORE clock mode, a step lasts 32 / Speed clocks: 32 at x1, 6 at x16/3 (a 24 PPQN clock with 16th-note steps), 4 at x8. Exact over any run. x5 to x8 and x16/3 since version 2.7.8. Lengths, trims and pulse distances are in steps, so they stretch with the speed. |
+| Speed | x1/8, x1/4, x1/2, x3/4, x1, x3/2, x2, x3, x4, x5, x16/3, x6, x7, x8 | Steps played per clock: at x1/8 a step lasts 8 clocks, at x3/2 three steps last 2 clocks. In the Fast clock mode, a step lasts 32 / Speed clocks: 32 at x1, 6 at x16/3 (a 24 PPQN clock with 16th-note steps), 4 at x8. Exact over any run. x5 to x8 and x16/3 since version 2.7.8. Lengths, trims and pulse distances are in steps, so they stretch with the speed. |
 | Read | ►, ◄, ►◄, ►*, ►? | Play direction: forward, backward, pendulum, random, brownian (50 % forward, 25 % back, 25 % repeat). |
 | Root | C..B | Root note of the track's scale. |
 | Scale | No, Ionian ... Chromatic | Quantizer scale for V/O. "No" = not quantized. |
@@ -91,7 +100,7 @@ Note entry and navigation:
 
 | Input | Description |
 |---|---|
-| CLK | Clock, one pulse per step at Speed x1. Between clocks the playhead moves at the measured clock rate, so trims and lengths below one step work; it needs two clocks to measure. In the **enCORE** clock mode: 32 pulses per step at x1, and nothing moves between clocks, so a trig between two clocks plays on the next one (less than 1/32 step late at x1). |
+| CLK | Clock, one pulse per step at Speed x1. Between clocks the playhead moves at the measured clock rate, so trims and lengths below one step work; it needs two clocks to measure. In the **Fast** clock mode: 32 pulses per step at x1 ([[tOCAnTe]]'s /128 output), and nothing moves between clocks, so a trig between two clocks plays on the next one (less than 1/32 step late at x1). |
 | RST | Reset: all tracks restart from the top, except tracks whose own RST input is patched. A clock up to 1 ms after a reset belongs to the reset. |
 | GTE1, GTE2 | Signals passed to the gate outputs by trigs of Type GATE1 / GATE2. |
 | PTRN | Pattern CV, 0.625 V per pattern: 0-10 V adds 0-16 to the PTRN knob, result patterns 1-16. [[SAISON]] sets the right voltages by default; [[HUITre]] by default reaches patterns 1, 3, 5 ... 15. |
@@ -145,7 +154,7 @@ Copy and paste work across patterns and tracks: copy, change the pattern or trac
 
 ## Context menu
 
-- **Clock mode**: **Step** (the default) or **enCORE**, see [Clock modes](#clock-modes). Saved with the patch.
+- **Clock mode**: **Step** (the default, one clock a step) or **Fast** (32 clocks a step, tOCAnTe's /128 output), see [Clock modes](#clock-modes). Saved with the patch.
 - **Free trig lengths and distances**: off by default. Off, the Len. and Dist. knobs step through musical values (see Notes); on, they move freely along a curve that is fine at the short end. Saved with the patch.
 - **Add expander**: places a [[ZOUMAI-Expander]] to the right.
 - **Trig**: erase, copy, paste, the random actions and up/down on the selected trig.
@@ -167,7 +176,7 @@ The menu prints the same key next to each item.
 - **Undo**: Edit > Undo (Ctrl+Z) reverses the edits made with the buttons, keys and menus (erase, paste, random, up/down/left/right, notes, octaves, step and track on/off, solo, slide mode, CV hold, euclidean fill, labels), named in the menu, at trig, page, track and pattern level. A knob on a trig or a track goes back on that trig or track, even with another one selected. Not undone: recording, and what the inputs do (expander rotations, track on/off inputs).
 - **Swing**: per track and per pattern, with the Swing knob on the upper screen's page 2 or in the Track menu (50 % is straight, 75 % the most), shown in the display's title. Even-numbered steps start later by (swing - 50) x 2 % of a step: 75 % = half a step, 62.5 % = a quarter. It adds to the trig's trim, gate lengths do not change, pulses move with their trig, and it follows the track's speed. It always belongs to the same step numbers: on an odd length steps n and 1 are both on time. Backward (and on the way back in pendulum) it mirrors like a trim: a trig plays from its end, so the even steps move the same distance along the track, which sounds as coming early instead of late. A swung trig stays inside its own step: trim and swing together stop 1/64 of a step before its end.
 - **Ratchet ramps**: with 1 pulse they do nothing. Pitch: on a track with a scale each pulse is quantized on its own, so a ramp of 1 can hold a note between two scale degrees; a slide keeps going underneath, towards the trig's note, with the ramp added. Pulses are placed from the first one with exact integers, each gap rounded to the nearest millionth of a step from the previous one, never under 1/64 of a step or over 64 steps. With a Distance other than 100 % a pulse lasts Len. but at most half the gap after it, so its gate always falls before the next one rises (the last pulse keeps Len.). At 100 % everything is as without a ramp, including a Len. longer than Dist., where the gate stays high. As with any ratchet, pulses running past the next trig that plays are cut by it, and those past the end of the track by the loop. Backward, a ratchet plays from its last pulse to its first. V/O stops at +-10 V. Random actions leave ramps and swing as they are (default on a new trig), erase resets them, copy and paste and undo cover them, and undo of a page 2 knob goes back to the trig it was moved on.
-- **Timing**: positions, trims, lengths and distances are exact (to a millionth of a step): a trig starts on the first sample where the head has reached it, the same at any speed and clock. Between two clocks the head moves at the rate measured between the last two, so a clock that comes early makes the head jump to its position, and one that comes late holds it just before. To follow a clock that changes inside a step (swung or modulated), use the **enCORE** clock mode: the head then moves only on clocks.
+- **Timing**: positions, trims, lengths and distances are exact (to a millionth of a step): a trig starts on the first sample where the head has reached it, the same at any speed and clock. Between two clocks the head moves at the rate measured between the last two, so a clock that comes early makes the head jump to its position, and one that comes late holds it just before. To follow a clock that changes inside a step (swung or modulated), use the **Fast** clock mode: the head then moves only on clocks.
 - **RUN or a reset between two clocks**: step 0 starts at once, the next steps stay on the clock's subdivisions; a step whose time has already passed is skipped.
 - **Patterns**: 16 patterns of 8 tracks. Stopped, the PTRN knob and CV switch patterns at once. Running, the new pattern starts when the current one ends (when its longest track, in clocks, has looped) or on a reset, and all tracks start from the top.
 - **Solo**: when any track is soloed, only soloed tracks play; ON/OFF clicks do nothing until solo is cleared.
