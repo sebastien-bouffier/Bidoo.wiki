@@ -55,6 +55,7 @@ Outputs are mono and not limited: the sum of several loud inputs can go well abo
 ## Display and mouse
 - **Level meters**: a thin bar between each input jack and the next shows what reaches that track (after the polyphonic spread), and a bar left of each output jack shows that output (after VOLUME for OUT 1-2). Green below -6 dB (5 V = 0 dB), amber up to 10 V, red at 10 V and over; a thin line holds the peak for a second.
 - **Shift + drag a grid knob**: the knob in the paired output row (rows 1-2, 3-4, 5-6, 7-8) for the same input follows it. If the input is linked to its neighbour, it is the neighbour's knob in the paired row that follows instead (input 1 row 1 drives input 2 row 2, and so on). Hold Shift when you click.
+- **Shift + scroll over a grid knob** (with knob scrolling on in Rack's settings): the same pair follows, as with Shift + drag.
 
 ## Notes
 - **Polyphony**: a polyphonic input spreads over the next empty inputs (see Inputs); outputs are mono.
