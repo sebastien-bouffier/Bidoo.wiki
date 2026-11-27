@@ -43,6 +43,8 @@ Right-click > **Clock mode** chooses how zOù MAï reads its CLK input: one puls
 
 The display's track title shows **fast clock** while the Fast mode is on, and the CLK input's tooltip says which clock it expects. The mode is saved with the patch.
 
+[[ENCORE]] follows its clock the same way, on a grid of 96 ticks a step with its own knob ranges; it has its own [[ENCORE-Expander]].
+
 ## Controls
 
 Track section (applies to the selected track of the current pattern):

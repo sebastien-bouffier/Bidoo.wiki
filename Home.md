@@ -1,4 +1,4 @@
-Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 54 modules: sequencers, samplers, oscillators, effects and controllers.
+Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 56 modules: sequencers, samplers, oscillators, effects and controllers.
 
 Install it from the [VCV Library](https://library.vcvrack.com/Bidoo), download the newest version from the [latest release](https://github.com/sebastien-bouffier/Bidoo/releases/latest) (put the .vcvplugin for your system in the plugins folder of your Rack user folder, then restart Rack), or build it from [the source](https://github.com/sebastien-bouffier/Bidoo). Report bugs and ideas in the [issues](https://github.com/sebastien-bouffier/Bidoo/issues).
 
@@ -24,6 +24,8 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 | [bordL](bordL) | 36 | [dTrOY](dTrOY) with more per-stage controls |
 | [zOù MAï](ZOUMAI) | 31 | An 8-track trig sequencer in the style of the Elektron machines, on one clock a step (Step) or 32 (Fast) |
 | [zOù MAï Expander](ZOUMAI-Expander) | 17 | Adds performance controls to each of the 8 tracks of [zOù MAï](ZOUMAI) |
+| [enCORE](ENCORE) | 31 | [zOù MAï](ZOUMAI) on a fast clock, with a finer timing grid |
+| [enCORE Expander](ENCORE-Expander) | 17 | Adds performance controls to each of the 8 tracks of [enCORE](ENCORE) |
 | [rEgIStRE](REGISTRE) | 52 | An indexed four-track sequencer: steps point into voltage tables, with patterns, parts, groups, MATH and recording, edited with the mouse and the keyboard |
 
 ## Pitch
@@ -113,4 +115,4 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 - **Theme**: right-click any bId°° module and pick a panel colour under **Theme**: Follow Rack (Dark when Rack's View > Use dark panels if available is on, Light otherwise, switching live), Light, Dark or Black. Your choice also becomes the default for the next Bidoo modules you add; until you pick one, new modules follow Rack.
 - Panel pictures on these pages are taken with no module running, so displays and screens are blank.
 - Polyphony, what is saved with the patch and the expanders are described in the **Notes** section of each page.
-- **Removed modules**: [µ](MU) and [dFUZE](dFUZE) were removed in version 2.7.5, [enCORE](ENCORE) and its [expander](ENCORE-Expander) in version 2.7.8 (zOù MAï's Fast clock mode does what enCORE did). Patches that use them open without them.
+- **Removed modules**: [µ](MU) and [dFUZE](dFUZE) were removed in version 2.7.5. Patches that use them open without them. [enCORE](ENCORE) and its [expander](ENCORE-Expander), removed in version 2.7.8, are back since version 2.7.10.

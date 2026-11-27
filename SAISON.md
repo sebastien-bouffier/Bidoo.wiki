@@ -9,7 +9,7 @@ sAiSOn (16on on the panel) is [[HUITre]] with 16 slots, in two columns of 8. Eac
 ## Quick start
 1. Patch PTN to the pattern input of a sequencer (for example [[dTrOY]] or [[bordL]]).
 2. Patch a clock pulse that fires once per bar into STEP.
-3. The PTN knobs start on the right voltages: slot n selects pattern n on [[ZOUMAI]], [[dTrOY]], [[bordL]] and [[RATEAU]].
+3. The PTN knobs start on the right voltages: slot n selects pattern n on [[ZOUMAI]], [[ENCORE]], [[dTrOY]], [[bordL]] and [[RATEAU]].
 4. Press a slot button: it lights red (queued), then green on the next STEP pulse, and PTN, CV1, CV2 switch to that slot's values.
 
 ## How to use it
