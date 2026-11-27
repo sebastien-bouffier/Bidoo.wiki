@@ -11,7 +11,7 @@ rICOcHEt is a stereo delay with six characters: Digital, Tape, BBD, Lo-fi, Diffu
 2. Turn **TYPE** to choose a character. The screen shows its name.
 3. Turn **TIME** and **FEEDBACK** for the rhythm and the number of repeats, and **MIX** for how much you hear.
 4. Turn **CHARACTER** to go from a clean version of the type to a worn one.
-5. To follow a tempo, patch a clock to **CLOCK**: TIME then picks a ratio of the clock.
+5. To follow a tempo, patch a clock to **CLOCK** and set its **pulses per beat** in the right-click menu (4 for a 16th-note clock, 16 for tOCAnTe's 1/64, 24 for a MIDI clock): TIME then picks a note value, triplets (T) and dotted notes (.) included.
 
 ## The types
 | Type | What you hear | CHARACTER | Turning TIME |
@@ -33,7 +33,7 @@ rICOcHEt is a stereo delay with six characters: Digital, Tape, BBD, Lo-fi, Diffu
 | Control | Range | Description |
 |---|---|---|
 | TYPE | 6 positions | Digital, Tape, BBD, Lo-fi, Diffuse, Reverse. Changing type is a 40 ms crossfade. |
-| TIME | 2 ms-8 s | Delay time, or a ratio of the clock from x1/8 to x16 when CLOCK has a clock on it. |
+| TIME | 2 ms-8 s | Delay time, or a note value when CLOCK has a clock on it: 1/32, 1/16T, 1/16, 1/8T, 1/16., 1/8, 1/4T, 1/8., 1/4, 1/2T, 1/4., 1/2, 1/2., 1/1, 1/1., 2/1, 3/1, 4/1 (a beat is a quarter note). |
 | FEEDBACK | 0-100 % | Amount of each repeat fed back. Loop gain 1 at about 87 %, 1.15 at 100 %. |
 | MIX | 0-100 % | Dry to wet, keeping the power about constant. |
 | TONE | -100..+100 % | Below the centre the repeats get darker (22 kHz down to 400 Hz), above it thinner (5 Hz up to 2 kHz). At the centre it does nothing. It acts on every repeat, so it adds up. |
@@ -45,11 +45,11 @@ rICOcHEt is a stereo delay with six characters: Digital, Tape, BBD, Lo-fi, Diffu
 ## Inputs
 | Input | Description |
 |---|---|
-| TIME | Free: 1 V/oct, +1 V is half the time. With a clock: 10 V goes through the whole list of ratios. |
+| TIME | Free: 1 V/oct, +1 V is half the time. With a clock: 10 V goes through the whole list of note values. |
 | FDBK, MIX, CHAR | Added to the knob: 10 V = the full range. |
 | TONE | Added to the knob: 5 V = the full range each way. |
 | TYPE | Added to the knob: 10 V = all six types. |
-| CLOCK | The delay time follows the period between pulses. It needs two pulses to start, and if the clock stops it keeps the last period. Unplug it for the free time. |
+| CLOCK | The delay time follows the clock's tempo: the period between pulses times the pulses per beat (right-click menu, 4 on a new module; a patch made before 2.7.9 loads with 1, its pulse being the beat, so it keeps its times). The time stays on a whole sample and moves only with a real tempo change. It needs two pulses to start, and if the clock stops it keeps the last period. Unplug it for the free time. |
 | FREEZE | High holds the loop, as the button does. |
 | IN L, IN R | Audio. IN R takes IN L when not connected. Polyphonic cables are summed. |
 
