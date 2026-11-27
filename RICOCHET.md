@@ -59,7 +59,7 @@ rICOcHEt is a stereo delay with six characters: Digital, Tape, BBD, Lo-fi, Diffu
 | OUT L, OUT R | Audio, softly limited above 8 V so they stay under 10 V. |
 
 ## Notes
-- **The screen** shows the output of the delay rolling by, the left side above the line and the right side below it, over about four repeats.
+- **The screen** shows the output of the delay rolling by, newest on the right, the left side above the line and the right side below it, over about four repeats. It is in dB (48 dB from the centre line to the edge, faint lines at -12, -24 and -36 dB), so each repeat of a fading echo is as tall as the one before minus what FEEDBACK takes: the slope of the train shows the feedback. Each column shows its peak, with its RMS (its loudness) as a brighter core. The dotted yellow lines mark the delay time back from now, one per repeat: the echoes of a sound fall on them.
 - **Timing**: with Digital and a free time, repeats fall on the same sample every time. Measured at 44.1, 48 and 96 kHz through the module, every gap was within a third of a sample of the clock's period. Tape moves by its wow and flutter, about ±0.6 ms at the lowest CHARACTER.
 - **Repeat colour**, one repeat at 200 ms and CHARACTER 40 %, at 10 kHz: Digital -3 dB, Tape -6 dB, BBD -9 dB, Diffuse -4 dB. At CHARACTER 0, Digital is flat within 0.05 dB. Tape and BBD thin the bass a little, about -2 and -3 dB at 50 Hz per repeat.
 - **Tails**: below self-oscillation all six end in silence. Tape's hiss and BBD's noise follow the signal and fade away with it.
