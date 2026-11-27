@@ -16,9 +16,9 @@ rICOcHEt is a stereo delay with six characters: Digital, Tape, BBD, Lo-fi, Diffu
 ## The types
 | Type | What you hear | CHARACTER | Turning TIME |
 |---|---|---|---|
-| Digital | Clean, exact repeats | From clean to a crunchy old rack unit | Crossfades, no pitch change |
-| Tape | Warm and wobbly, each repeat duller and more saturated | From new tape to worn tape: more wow and flutter, less top, more hiss, dropouts | The pitch swoops |
-| BBD | Dark and soft, with a little noise. Long times are darker | Fewer stages: darker and dirtier, more drive, noise and clock whine | The pitch swoops, faster and rougher than Tape |
+| Digital (the default) | Clean, exact repeats | From clean (0, the default) to a crunchy old rack unit | Crossfades, no pitch change |
+| Tape | A gentle wobble; the colour comes with CHARACTER | From new tape (0: nearly clean, a 5 V kick keeps its click and its body) to worn tape: more drive and saturation, more wow and flutter, less top and low end, more hiss, dropouts | The pitch swoops |
+| BBD | A bucket brigade: at 0 a new unit, bright and soft; long times get darker | Fewer stages: darker and dirtier, more drive, noise and clock whine | The pitch swoops, faster and rougher than Tape |
 | Lo-fi | An old sampler: repeats fall apart into grit | Lower sample rate (32 to 4 kHz) and fewer bits (12 to 4) | Quick crossfade |
 | Diffuse | Echoes melt into a cloud, close to a reverb | How blurred each repeat gets | Crossfades |
 | Reverse | Every repeat plays backwards | The chance that a slice plays forwards. At 100 % it is a plain delay | The new length starts at the next slice |
