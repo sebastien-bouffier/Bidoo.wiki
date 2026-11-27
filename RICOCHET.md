@@ -16,7 +16,7 @@ rICOcHEt is a stereo delay with six characters: Digital, Tape, BBD, Lo-fi, Diffu
 ## The types
 | Type | What you hear | CHARACTER | Turning TIME |
 |---|---|---|---|
-| Digital (the default) | Clean, exact repeats | From clean (0, the default) to a crunchy old rack unit | Crossfades, no pitch change |
+| Digital (the default) | Clean, exact repeats | From clean (0, the default) to an early rack unit: each repeat darker (down to 3.5 kHz), a lower rate with aliasing (down to 10 kHz) and fewer bits (down to 8), heard on a kick too | Crossfades, no pitch change |
 | Tape | A gentle wobble; the colour comes with CHARACTER | From new tape (0: nearly clean, a 5 V kick keeps its click and its body) to worn tape: more drive and saturation, more wow and flutter, less top and low end, more hiss, dropouts | The pitch swoops |
 | BBD | A bucket brigade: at 0 a new unit, bright and soft; long times get darker | Fewer stages: darker and dirtier, more drive, noise and clock whine | The pitch swoops, faster and rougher than Tape |
 | Lo-fi | An old sampler: repeats fall apart into grit | Lower sample rate (32 to 4 kHz) and fewer bits (12 to 4) | Quick crossfade |
