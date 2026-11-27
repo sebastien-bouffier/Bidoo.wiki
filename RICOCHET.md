@@ -36,7 +36,7 @@ rICOcHEt is a stereo delay with six characters: Digital, Tape, BBD, Lo-fi, Diffu
 | TIME | 2 ms-8 s | Delay time, or a note value when CLOCK has a clock on it: 1/32, 1/16T, 1/16, 1/8T, 1/16., 1/8, 1/4T, 1/8., 1/4, 1/2T, 1/4., 1/2, 1/2., 1/1, 1/1., 2/1, 3/1, 4/1 (a beat is a quarter note). |
 | FEEDBACK | 0-100 % | Amount of each repeat fed back. Loop gain 1 at about 87 %, 1.15 at 100 %. |
 | MIX | 0-100 % | Dry to wet, keeping the power about constant. |
-| TONE | -100..+100 % | Below the centre the repeats get darker (22 kHz down to 400 Hz), above it thinner (5 Hz up to 2 kHz). At the centre it does nothing. It acts on every repeat, so it adds up. |
+| TONE | -100..+100 % | Below the centre the repeats get darker (22 kHz down to 400 Hz), above it thinner: a high pass from 5 Hz up to 800 Hz that keeps the top of each repeat, so a kick's click comes back without its body. At the centre it does nothing. It acts on every repeat, so it adds up. |
 | CHARACTER | 0-100 % | See the table of types. |
 | SPREAD | -100..+100 % | One side up to 1.5 times longer than the other: the right to the right of the centre, the left to the left. |
 | PING / STEREO | 2 positions | Ping-pong or stereo repeats. |
