@@ -1,4 +1,4 @@
-Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 56 modules: sequencers, samplers, oscillators, effects and controllers.
+Welcome to the wiki of **bId°°**, a free and open-source plugin for [VCV Rack 2](https://vcvrack.com/) (GPL-3.0). It has 57 modules: sequencers, samplers, oscillators, effects and controllers.
 
 Install it from the [VCV Library](https://library.vcvrack.com/Bidoo), download the newest version from the [latest release](https://github.com/sebastien-bouffier/Bidoo/releases/latest) (put the .vcvplugin for your system in the plugins folder of your Rack user folder, then restart Rack), or build it from [the source](https://github.com/sebastien-bouffier/Bidoo). Report bugs and ideas in the [issues](https://github.com/sebastien-bouffier/Bidoo/issues).
 
@@ -43,6 +43,7 @@ Each module has its own page, with a panel picture, a quick start, patch ideas a
 | [liMonADe](liMonADe) | 30 | A wavetable oscillator with a built-in wavetable editor |
 | [ForK](ForK) | 6 | A formant oscillator |
 | [aCiDe](ACIDE) | 10 | An acid bass voice (polyphonic): saw or square, diode ladder filter, envelopes, accent and slide |
+| [PRiSME](PRiSME) | 20 | An additive voice (polyphonic): 64 harmonics per note drawn as two spectra to morph, an envelope per harmonic, tilt, odd/even, stretch and a formant |
 | [BanCoù](BanCau) | 15 | A dual slope generator modelled on the Serge Dual Universal Slope Generator |
 
 ## Samplers

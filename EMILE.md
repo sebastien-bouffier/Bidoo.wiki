@@ -7,7 +7,7 @@
 EMILE turns an image into sound. It plays one row of pixels at a time, the row under the position. Load a PNG, or draw the image straight in EMILE's screen. The row can be read two ways:
 
 - **Harmonics** (a new EMILE): the row is one cycle of a waveform. Left to right, the row is cut into bands, and each band is the level of one harmonic of the note set by V/O and TUNE. V/O plays notes, the picture is the timbre, and moving the position morphs the timbre.
-- **Spectrum** (EMILE before 2.7.10, and patches made with it): the row is a spectrum. The left edge is the lowest frequency, the right edge the highest, and each pixel's brightness is the level of that frequency. It plays the picture like a spectrogram turned on its side: good for drones, pads and noisy textures. V/O shifts every frequency, so it changes the colour of the sound rather than playing a note.
+- **Spectrum** (EMILE before 2.7.11, and patches made with it): the row is a spectrum. The left edge is the lowest frequency, the right edge the highest, and each pixel's brightness is the level of that frequency. It plays the picture like a spectrogram turned on its side: good for drones, pads and noisy textures. V/O shifts every frequency, so it changes the colour of the sound rather than playing a note.
 
 Switch between them with right-click > **Image read as**.
 
@@ -78,4 +78,4 @@ The first stroke starts from the image shown: a loaded picture becomes a canvas 
 - Harmonics mode rebuilds the waveform every 256 samples (about 5 ms at 48 kHz) and crossfades from the previous one, so moving POS or drawing changes the timbre smoothly. Harmonics above half the sample rate are left out, so high notes don't alias.
 - Spectrum mode builds a new spectrum every 1024 samples (about 21 ms) with an inverse FFT of 4096 points and 4 overlapping frames; each frequency keeps its phase from frame to frame, so steady columns give steady tones.
 - An empty or erased part of the canvas is transparent as well as black, so it stays silent with the ALPHA button on.
-- Saved with the patch: the image's path, the four buttons, the mode and, for a drawing, the drawing itself (drawing.png in the patch's folder). Patches saved before 2.7.10 open in spectrum mode, as they sounded. The tool and its settings are not saved.
+- Saved with the patch: the image's path, the four buttons, the mode and, for a drawing, the drawing itself (drawing.png in the patch's folder). Patches saved before 2.7.11 open in spectrum mode, as they sounded. The tool and its settings are not saved.

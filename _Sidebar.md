@@ -28,6 +28,7 @@
 - [[liMonADe]]
 - [[ForK]]
 - [aCiDe](ACIDE)
+- [[PRiSME]]
 - [BanCoù](BanCau)
 
 **Samplers**
