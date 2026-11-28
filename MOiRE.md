@@ -15,7 +15,7 @@ MOiRE stores 16 scenes of 16 CV values and morphs between two of them with one b
 ## How to use it
 - **Slow evolving patch**: patch an [VCV LFO](https://library.vcvrack.com/Fundamental/LFO) with OFFSET on (0 to 10 V) and a slow rate into the MORPH input. Keep the MORPH knob at 0% so the LFO sweeps the full range between your two scenes.
 - **Scene sequencer**: patch a stepped CV (for example a [VCV SEQ 3](https://library.vcvrack.com/Fundamental/SEQ3) row) into the target scene input. Each 0.625 V moves one scene up, so 0, 0.7, 1.3, 1.9 V... pick scenes 01, 02, 03, 04. Morph with the knob or an LFO while the target changes.
-- **Switches among the morphs**: click the small LED of a control to put it in jump mode. That output stays on the current scene's value and snaps to the target value when MORPH passes 50%. Use it for a waveform selector or a switch input that should not slide.
+- **Switches among the morphs**: click the small round button at the lower right of a control's knob to put it in jump mode (it lights orange). That output stays on the current scene's value and snaps to the target value when MORPH passes 50%. Use it for a waveform selector or a switch input that should not slide.
 - **16 voices of modulation**: patch POLY into a polyphonic input (for example a poly VCF cutoff, or [VCV Split](https://library.vcvrack.com/Fundamental/Split) to fan out). Each channel carries one control.
 
 ## Controls
@@ -29,15 +29,15 @@ MOiRE stores 16 scenes of 16 CV values and morphs between two of them with one b
 | Lower round button | button | Go to the current scene: sets MORPH to 0% and releases every overridden knob. |
 | MORPH (red knob) | 0-100% | Position between the current scene (0%) and the target scene (100%). Clicking it releases every overridden knob. |
 | Control 1-16 (knobs) | 0-10 V | Show the morphed value; turn one to override it (see Notes). |
-| Mode LED 1-16 (small red button under each knob) | Morph / Jump | Light off: the value slides with MORPH. Light on: the value jumps from the current to the target value when MORPH reaches 50%. |
+| Mode button 1-16 (small round button at the lower right of each knob) | Morph / Jump | Off: the value slides with MORPH. Lit orange: the value jumps from the current to the target value when MORPH reaches 50%. |
 | -5V/+5V · 0V/+10V switch | 0 to 10 V / -5 to 5 V | Output range for all 16 outputs. The bipolar setting subtracts 5 V. |
 
 ## Inputs
 | Input | Description |
 |---|---|
-| Target scene (top jack) | Added to the target trimpot: 0.625 V per scene, so 0-10 V covers the 16 scenes. Clamped to 1-16. |
-| Current scene (bottom left jack) | Same for the current scene. |
-| Morph (red jack) | Added to the MORPH knob, 0-10 V = 0-100%, clamped. |
+| Target scene CV (top jack) | Added to the target trimpot: 0.625 V per scene, so 0-10 V covers the 16 scenes. Clamped to 1-16. |
+| Current scene CV (lower left jack) | Same for the current scene. |
+| Morph CV (jack right of it, under the lower screen) | Added to the MORPH knob, 0-10 V = 0-100%, clamped. |
 
 ## Outputs
 | Output | Description |

@@ -46,7 +46,15 @@ ziNC is a 16-band vocoder. It measures the level of the modulator (usually a voi
 | OUT | Vocoded signal, as many channels as CAR. Softly limited above 8 V so it stays under 10 V. |
 
 ## Display and mouse
-- The band knobs change colour with the modulator level in their band: blue when quiet, towards red when loud.
+- The band knobs change colour with their band's envelope (the level that moves the carrier, so it follows ATTACK and DECAY), in dB: the knob's blue at -48 dB or below, going straight to the red of the output box at -6 dB. A 5 V signal colours them without raising MOD.
+
+## Presets
+Right-click > Preset has five factory presets, with MOD, CAR and GAIN set so a 5 V voice and a 5 V saw give about 4 V out:
+- **Robot voice**: the classic robot, flat bands, quick attack and decay so the carrier chops with the syllables.
+- **Bright speech**: lows thinned, presence and air lifted, narrower analysis filters: the most intelligible.
+- **Telephone**: nothing under 300 Hz or above 4 kHz, a hump around 1-2 kHz.
+- **Whisper pad**: slow attack and decay smear the words into swells, top rolled off; good on noise or a chord pad.
+- **Talk box**: narrow, ringing filters and the formant region pushed, for a vowel-like sound on a lead synth.
 
 ## Notes
 - **Bypass**: Rack's bypass passes the carrier to OUT.

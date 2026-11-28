@@ -64,5 +64,5 @@ oAï is a 16-channel polyphonic sample player with one sample per channel. Each 
 - Stereo files are summed to mono. Files are resampled to the engine rate, with their timing and length kept exactly, and loaded again if you change the engine sample rate.
 - Samples load even while the module is bypassed.
 - No clicks: starts, retriggers, gate releases, chokes and loop jumps crossfade over 2 ms, and a slice played to its end fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (files longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long files.
-- Saved with the patch: the 16 sample paths (not the audio) and the settings of all 16 channels. Keep the files where they are.
+- Saved with the patch: the 16 sample paths (not the audio) and the settings of all 16 channels. Keep the files where they are. A channel saved with no sample loads empty: opening such a patch or preset clears the sample that channel had.
 - Randomize changes the settings of all 16 channels. Reset sets all 16 channels back to default and selects channel 1; the samples stay loaded.

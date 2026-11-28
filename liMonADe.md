@@ -95,7 +95,7 @@ A new recording cannot start while one is running.
 
 **Drag and drop.** Drop a file on the panel: a .png loads as an image wavetable, any other file as a wavetable (WAV or AIFF), like the first load buttons.
 
-The file dialogs open in the folder of the last loaded file.
+The file dialogs open in the folder of the last loaded file, which is saved with the patch.
 
 ## Context menu
 - **Wavetable display: ON / OFF**: same as the **d** button.
@@ -105,13 +105,13 @@ The file dialogs open in the folder of the last loaded file.
 - **Export > Edited frame (single cycle) to WAV...**: saves the edited frame alone (2048 samples).
 - **Export > Wavetable to PNG image...**: saves the table as an 8-bit grayscale PNG, 2048 pixels wide, one row per frame, frame 1 at the bottom. It loads back with the ☺ button.
 
-The export items are greyed out while the table is empty.
+The export items are greyed out while the table is empty. While a long edit (a morph, an FFT) is running, their right side reads "busy": the menu and the screens never wait for it.
 
 ## Notes
 - Polyphony: up to 16 notes from V/O, each with 1 to 3 unison voices. Mono FM, SYNC, SCAN and RNG cables apply to all notes.
 - Playback is band-limited: each frame is stored at several harmonic resolutions and the right one is chosen for each note's pitch, so high notes do not alias. Between two resolutions the next one fades in, so the top harmonics fade out smoothly as the pitch rises.
 - Any change to the table (an edit, a load, a morph) crossfades into the sound over 10 ms, without a click.
-- Saved with the patch: your original (non-morphed) frames, the morph type (morphing is redone on load), the frame size and the three display options.
+- Saved with the patch: your original (non-morphed) frames, the morph type (morphing is redone on load), the frame size, the three display options and the folder of the file dialogs.
 - Editing a morphed frame, with the spectrum editor or the frame tools (↕~, ∩~, ƒ~), turns it into an original frame: it is saved with the patch and takes part in the next morph.
 - On a morphed table, the whole-table tools ↕, ↨, ∩≈ and ƒ≈ work on your original frames, then the in-between frames are morphed again from them. A reloaded patch rebuilds the same table.
 - Initialize (right-click > Initialize) empties the table.

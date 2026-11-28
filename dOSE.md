@@ -36,7 +36,7 @@ dOSE is a polyphonic VCA. An envelope on ENV opens it, and CURVE bends how the e
 | Output | Description |
 |---|---|
 | OUT | Audio, with IN's channels. |
-| MIX | The sum of all OUT channels, mono. |
+| MIX | The sum of all OUT channels, mono. Linear up to 8 V, then softly limited so it stays under 10 V, however many channels add up. |
 | ENV OUT | The shaped envelope, 0 V to 10 V, before LEVEL. It has as many channels as ENV or IN, whichever has more. |
 
 ## Notes

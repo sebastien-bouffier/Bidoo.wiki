@@ -35,8 +35,8 @@ TiARE is a phase distortion oscillator. It has the four classic waves (sine, tri
 ## Inputs
 | Input | Description |
 |---|---|
-| V/O | 1V/oct pitch, added to FREQ. Polyphonic: sets the number of voices. |
-| FM (small port next to the FM knob) | Frequency modulation, scaled by the FM knob. Polyphonic. |
+| V/O | 1V/oct pitch, added to FREQ. Polyphonic. |
+| FM (jack next to the FM knob) | Frequency modulation, scaled by the FM knob. Polyphonic. |
 | SYNC | Syncs when the signal rises through 0 V. Polyphonic. |
 | X | 0-10 V sets X from 1 to 99 %. When patched it replaces the slider. Polyphonic. |
 | Y | 0-10 V sets Y from 1 to 99 %. When patched it replaces the slider. Polyphonic. |
@@ -50,6 +50,17 @@ TiARE is a phase distortion oscillator. It has the four classic waves (sine, tri
 | SAW | Sawtooth, ±5 V. |
 | SQR | Square, ±5 V. Its width is set by PW, PWM and the PW input. |
 
+## Presets
+Five factory presets (right-click > Preset). Each sets the OSC / LFO mode too.
+
+| Preset | What it is for |
+|---|---|
+| Analog VCO | The plain oscillator: Analog engine, no distortion, square at 50 %. |
+| Phase distortion saw | Casio-style: the first half of the cycle squeezed into 10 %, so SIN becomes a bright, saw-like tone. Move X back to 50 % for a pure sine. |
+| Hard sync lead | Patch a master VCO into SYNC: an octave above it, hard sync, FM ready for an envelope to sweep the sync scream. |
+| PWM strings | Analog, PWM at 50 %, so a ±5 V LFO on PW sweeps the width from 25 to 75 %; soft sync. |
+| Skewed LFO | LFO mode at 1.3 Hz, the phase bent so the triangle and sine rise slowly and fall fast. |
+
 ## Display and mouse
 - The display draws the phase curve: two straight lines from the bottom-left corner to the bend point, then to the top-right corner. A straight diagonal (point in the centre) means no distortion. The point shown is the one of channel 1, CV included.
 - Click or drag in the display to move the point: horizontal = X, vertical = Y. An axis whose CV input is patched is not changed by the mouse.
@@ -59,6 +70,6 @@ TiARE is a phase distortion oscillator. It has the four classic waves (sine, tri
 - **Mode: OSC / LFO**: switches between audio range and LFO range (100 times slower). In LFO mode the waves are read at the sample rate without band-limiting, which costs less CPU.
 
 ## Notes
-- Polyphony: up to 16 voices, set by V/O. A mono FM, SYNC, X, Y or PW cable applies to all voices.
+- Polyphony: up to 16 voices, as many as the widest of V/O, FM, SYNC, X, Y and PW (a polyphonic X with a mono pitch plays every voice). A mono cable applies to all voices.
 - Only the patched outputs are computed.
 - Saved with the patch: the OSC / LFO mode, plus the knobs and sliders.

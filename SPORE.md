@@ -25,8 +25,8 @@ SPORE (SpOre on the panel) is a granular pitch shifter and time smearer. It cuts
 | SIZE (grain size) | 1-100 ms | Length of each grain. |
 | ANALYSIS (analysis hop) | 1-200 ms | A new grain is taken from the input every this many ms. |
 | SYNTHESIS (synthesis hop) | 1-200 ms | A grain is played every this many ms, in the order they were taken. |
-| WINDOW | Welch, Tukey, Hann, Blackman, Blackman-Nuttall, Blackman-Harris | Envelope shape of each grain. |
-| SHAPE (window shape) | 0-100 % | Shape of the Tukey and Blackman windows. No effect on the others. |
+| WINDOW (left trimpot under WINDOW) | Welch, Tukey, Hann, Blackman, Blackman-Nuttall, Blackman-Harris | Envelope shape of each grain. |
+| SHAPE (right trimpot under WINDOW) | 0-100 % | Shape of the Tukey and Blackman windows. No effect on the others. |
 
 ## Inputs
 | Input | Description |
@@ -42,6 +42,17 @@ SPORE (SpOre on the panel) is a granular pitch shifter and time smearer. It cuts
 |---|---|
 | OUT | Audio. |
 
+## Presets
+Five factory presets (right-click > Preset):
+
+| Preset | What it is for |
+|---|---|
+| Octave down | Long, smooth Hann grains an octave down, for a sub voice. |
+| Octave up shimmer | Grains an octave up; mix with a reverb for a shimmer. |
+| Fifth up | A fifth up with clean Blackman edges: a harmoniser voice. |
+| Detune chorus | 15 cents up with long soft grains; mixed with the dry signal it thickens like a chorus. |
+| Glitch grains | 4 ms grains each repeated to fill a 30 ms hop: a buzzy, stuttering texture. |
+
 ## Notes
 - **Bypass**: Rack's bypass passes IN to OUT.
 - Mono: polyphonic cables are read on their first channel only.
@@ -50,4 +61,5 @@ SPORE (SpOre on the panel) is a granular pitch shifter and time smearer. It cuts
 - A grain becomes ready to play about 2 ms (at 48 kHz) after it is fully recorded (the time the band-limited copies need).
 - The level is corrected for the grain windows actually playing, smoothed over about 20 ms; sparse grains are never boosted. The output is soft-limited above 8 V.
 - With OUT unpatched, SPORE keeps recording but plays no grains, so it uses little CPU.
+- Initialize sets the knobs back to their defaults and empties the grains and the 4 s of input.
 - Nothing beyond the knobs is saved with the patch.

@@ -24,7 +24,7 @@ aCiDe is an acid bass voice in the style of the classic silver acid box: one osc
 | Control | Range | Description |
 |---|---|---|
 | TUNE | -12..+12 semitones | Pitch of the oscillator. It does not move the filter. |
-| SAW / SQUARE | 2 positions | The waveform. Lit is square. The square is made from the saw, so it is not a plain 50 % square: its two halves stay slightly unequal (about 48 % and 52 %) over the whole range. |
+| SAW / SQR | Switch | The waveform: up is square (SQR), down is saw. The square is made from the saw, so it is not a plain 50 % square: its two halves stay slightly unequal (about 48 % and 52 %) over the whole range. |
 | VOLUME | 0-100 % | Output level. |
 | CUTOFF | 200 Hz-2.5 kHz | Frequency of the filter's resonance with the envelope at rest. |
 | RES | 0-100 % | Resonance. It also thins the sound above about 100 Hz, and it shapes the accent sweep. Above about 96 % the filter can self-oscillate when the cutoff is high: see Notes. |
@@ -57,3 +57,11 @@ Hover over or turn a knob to see its value in place of its name.
 - **CPU**: about 0.6 % of a core per playing voice at 44.1, 48 or 96 kHz. Since version 2.7.5 a silent voice (its VCA closed) skips its oscillator and filter, so only the voices playing cost CPU. A note after a silence starts at another point of the oscillator's cycle, at the same level and without a click.
 - **Sample rates**: the oscillator and filter run at twice the rate up to 50 kHz, and at the engine's rate above that.
 - Only the knob positions are saved.
+
+## Presets
+Five factory presets (right-click > Preset):
+- **Classic squelch**: the classic acid line: saw, low cutoff, high RES (under self-oscillation), strong ENV MOD, short decay, accents that bark.
+- **Deep sub bass**: an octave down, cutoff near the bottom, little RES and ENV MOD, so notes stay round under a mix.
+- **Rubbery mid bass**: square, mid cutoff, medium RES and ENV MOD, for a hollow, rubbery tone.
+- **Screaming lead**: an octave up, RES 92 % (it may whistle at the top of the sweep), deep ENV MOD, long decay and strong accents.
+- **Soft pluck**: square, low cutoff, light RES, the shortest decay: short, soft notes for arpeggios.

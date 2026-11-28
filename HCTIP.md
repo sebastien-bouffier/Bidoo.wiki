@@ -9,7 +9,7 @@ HCTIP is an FFT pitch shifter. It moves the pitch of the input by -12 to +24 sem
 ## Quick start
 1. Patch a signal into IN.
 2. Patch OUT to your mixer.
-3. Turn the knob: -12 to +12 semitones.
+3. Turn **PITCH**: -12 to +12 semitones.
 
 ## How to use it
 - **Octave doubling**: send the same signal to the mixer dry and through HCTIP with the knob at +12 or -12 for an octave layer.
@@ -19,12 +19,12 @@ HCTIP is an FFT pitch shifter. It moves the pitch of the input by -12 to +24 sem
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| Knob (pitch) | -12..+12 semitones | Pitch shift. |
+| PITCH | -12..+12 semitones | Pitch shift. |
 
 ## Inputs
 | Input | Description |
 |---|---|
-| CV (under the knob) | Pitch CV, 1V/oct, added to the knob. The total is limited to -12..+24 semitones. Polyphonic: one pitch per channel. |
+| CV (under PITCH) | Pitch CV, 1V/oct, added to the knob. The total is limited to -12..+24 semitones. Polyphonic: one pitch per channel. |
 | IN | Audio. Polyphonic: each channel is shifted on its own. |
 
 ## Outputs

@@ -37,7 +37,7 @@ BISTROT has no knobs or buttons.
 
 ## Notes
 - The format is sign and magnitude: bits 1-7 give the level in 127 steps of about 39 mV, bit 8 makes it negative. With all level bits high, OUT is 5 V (or -5 V with bit 8).
-- The channel count is the highest among IN and the D/A inputs.
+- The channel count is the highest among IN and the D/A inputs. A mono cable (IN, a clock or a bit) acts on every channel.
 - The red lights show the A/D bits, the blue lights the D/A bits, for the first channel only.
 - Nothing is saved with the patch beyond the cables.
 - [[rabBIT]] does the same conversion with buttons to clear or flip bits.

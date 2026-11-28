@@ -27,18 +27,18 @@ bordL is [[dTrOY]] with more per-stage controls: a gate probability, a random pi
 | Control | Range | Description |
 |---|---|---|
 | CLOCK | 15-960 BPM (default 120) | Tempo of the internal clock. One clock = one pulse. Ignored when EXT CLK is patched. |
-| RUN | button | Starts and stops the sequencer. The green light is on while it runs. |
-| RESET | button | The next clock plays the first step. With the internal clock, the clock restarts at once and the first step plays now. |
+| RUN | round button | Starts and stops the sequencer. Lit orange while it runs. |
+| RESET | round button | The next clock plays the first step. With the internal clock, the clock restarts at once and the first step plays now. |
 | STEPS | 1-16 | Number of steps in steps count mode, or number of pulses in pulses count mode. Steps 9-16 play stages 1-8 again. |
 | KEY (root note) | C..B | Root of the scale. |
 | SCALE | No, Ionian ... Chromatic (46 entries) | Quantizer scale. "No" leaves the pitch unquantized. |
 | GATE (gate length) | 10-100 % | Gate length as a fraction of one pulse. |
 | SLIDE (slide curve) | 10-100 % | Shape of the glide on slide stages: 100 % is linear, lower values move faster at the start. The glide always lasts one pulse. |
-| PLAY (play mode) | button | Cycles forward (blue), backward (cyan), ping-pong (green), random (yellow), brownian (red). |
-| COUNT (count mode) | button | Toggles steps (blue) / pulses (green) count mode. |
+| PLAY (play mode) | round button | Cycles forward, backward, ping-pong, random, brownian. The screen shows the mode. |
+| COUNT (count mode) | round button | Toggles steps / pulses count mode. The screen shows the mode. |
 | PATTERN (edited pattern) | 1-16 | Pattern shown and edited by the panel. It is also the played pattern when the PATTERN input is not patched. |
 | S (pitch sensitivity) | 10-100 % | Scales the stage pitches before transposition and quantizing. |
-| CPY/PST | button | Copy then paste a pattern (see Notes). The green light shows a copy is waiting. |
+| CPY/PST | round button | Copy then paste a pattern (see Notes). Lit while a copy is waiting. |
 | SHIFTS ◄ ► | buttons | Rotate all 8 stages (every per-stage setting) left or right. |
 | SHIFTS ▲ ▼ | buttons | Transpose every stage pitch knob up or down by 1/12 V (one semitone at 100 % sensitivity). |
 | PITCH 1-8 | -4..+6 V | Pitch of each stage. |
@@ -48,8 +48,8 @@ bordL is [[dTrOY]] with more per-stage controls: a gate probability, a random pi
 | PULSE 1-8 | 1-8 | Number of clocks each stage lasts. |
 | PROB 1-8 (probability) | 0-100 % | Chance that the stage's gate plays. Drawn once when the stage starts and kept for all its pulses. The pitch still moves when the gate is muted. |
 | GATE 1-8 (gate mode) | Rest / Single / Multiple / Hold / G1 / G2 | Rest: no gate. Single: one gate on the first pulse. Multiple: one gate on every pulse. Hold: the gate stays open for the whole stage. G1, G2: the GATE output copies the G1 or G2 input for the whole stage. |
-| SL 1-8 (slide) | button | Toggles slide on the stage: the pitch glides from the previous note during the first pulse. |
-| SK 1-8 (skip) | button | Toggles skip: the stage is left out of the sequence. |
+| SL 1-8 (slide) | round button | Toggles slide on the stage: the pitch glides from the previous note during the first pulse. |
+| SK 1-8 (skip) | round button | Toggles skip: the stage is left out of the sequence. |
 
 The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value stored in the edited pattern, so a MIDI-mapped button flips them too.
 
@@ -84,7 +84,7 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 - The main display shows the play mode (►, ◄, ►◄, ►* random, ►? brownian), "steps:N" or "pulses:N", the root note (including the KEY CV) and scale, the edited pattern "Pn" and the played pattern, blinking (0.5 s on, 0.25 s off).
 - The display above the PITCH row shows each stage's note name after sensitivity, transposition and quantizing (without the random offset).
 - The display above the PULSE row shows each pulse count; the one above the GATE row shows each gate mode as an icon (empty bar = Rest, empty bar with a filled first square = Single, three squares = Multiple, full bar = Hold, G1, G2).
-- The SL and SK lights show the slide and skip state; they flash (inverted) when the stage plays.
+- The SL and SK buttons light while slide or skip is on; they flash (inverted) when the stage plays.
 
 ## Context menu
 
@@ -98,7 +98,7 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 - **Count modes**: in steps mode, the first STEPS steps play. In pulses mode, steps play until their pulses add up to STEPS; the last stage is shortened if needed and the rest is skipped. Skipped stages count no pulses.
 - **Play modes**: ping-pong turns around on the first and last playing steps. Random picks any non-skipped step. Brownian moves one step forward or back at random.
 - **Patterns**: 16 patterns. Everything on the panel except CLOCK, RUN and RESET is stored per pattern, including the probability, random and V knobs. When the PATTERN input changes the played pattern, the play position carries over.
-- **Copy/paste**: press CPY/PST on the source pattern (the light turns on), turn PATTERN to the target and press CPY/PST again. Pressing it twice on the same pattern cancels.
+- **Copy/paste**: press CPY/PST on the source pattern (the button lights), turn PATTERN to the target and press CPY/PST again. Pressing it twice on the same pattern cancels.
 - **Saved with the patch**: all 16 patterns, the run state, the edited and played patterns and the stage-output option.
 - **Undo**: Edit > Undo (Ctrl+Z) reverses paste, the SLIDE, SKIP, play mode and count mode buttons, transpose and rotate, and the Randomize lines of the menu, named in the menu. A knob on a pattern goes back on that pattern, even with another one selected. The pattern is put back within a few samples: the change goes through the audio thread, with no lock.
 - **Initialize** resets all 16 patterns. Rack's **Randomize** randomizes the knobs (not the pattern selector or the buttons) and also the slides and skips of the edited pattern.

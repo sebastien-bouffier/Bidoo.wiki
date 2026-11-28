@@ -48,7 +48,7 @@ ChUTE simulates a ball dropped from a height and bouncing until it rests. Each i
 
 ## Display and mouse
 
-- The blue strip shows the ball of channel 1 falling and bouncing.
+- The black screen down the right shows the ball of channel 1 (yellow) falling and bouncing.
 
 ## Notes
 

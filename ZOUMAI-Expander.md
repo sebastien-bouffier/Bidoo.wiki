@@ -25,9 +25,9 @@ The zOù MAï Expander adds performance controls to each of the 8 tracks of [[ZO
 
 | Control | Range | Description |
 |---|---|---|
-| FILL 1-8 | on / off | Per-track fill. It is combined (OR) with zOù MAï's FILL. Green light = on. |
-| FORCE 1-8 | on / off | Every active trig of the track plays, whatever its condition. Green light = on. |
-| KILL 1-8 | on / off | Trigs with a condition stay silent. Plain trigs (DICE at 100) still play. Force wins over kill. Green light = on. |
+| FILL 1-8 | on / off | Per-track fill. It is combined (OR) with zOù MAï's FILL. Lit orange when on. |
+| FORCE 1-8 | on / off | Every active trig of the track plays, whatever its condition. Lit orange when on. |
+| KILL 1-8 | on / off | Trigs with a condition stay silent. Plain trigs (DICE at 100) still play. Force wins over kill. Lit orange when on. |
 | DICE 1-8 (dice offset) | -100..+100 % | Added to the Val. % of every DICE trig of the track. |
 | TRSP 1-8 (transpose mode) | octaves (blue) / semitones (green) | Scale of the TRSP input: octaves = 1 V/oct, semitones = 1 V per semitone. |
 | SHIFT 1-8 (rotation steps) | 1-64 | Number of steps a LEFT or RIGHT trigger rotates the track. |

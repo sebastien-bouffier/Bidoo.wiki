@@ -27,9 +27,9 @@ The enCORE Expander adds performance controls to each of the 8 tracks of [[ENCOR
 
 | Control | Range | Description |
 |---|---|---|
-| FILL 1-8 | on / off | Per-track fill. It is combined (OR) with enCORE's FILL. Green light = on. |
-| FORCE 1-8 | on / off | Every active trig of the track plays, whatever its condition. Green light = on. |
-| KILL 1-8 | on / off | Trigs with a condition stay silent. Plain trigs (DICE at 100) still play. Force wins over kill. Green light = on. |
+| FILL 1-8 | on / off | Per-track fill. It is combined (OR) with enCORE's FILL. Lit orange = on. |
+| FORCE 1-8 | on / off | Every active trig of the track plays, whatever its condition. Lit orange = on. |
+| KILL 1-8 | on / off | Trigs with a condition stay silent. Plain trigs (DICE at 100) still play. Force wins over kill. Lit orange = on. |
 | DICE 1-8 (dice offset) | -100..+100 % | Added to the Val. % of every DICE trig of the track. |
 | TRSP 1-8 (transpose mode) | octaves (blue) / semitones (green) | Scale of the TRSP input: octaves = 1 V/oct, semitones = 1 V per semitone. |
 | SHIFT 1-8 (rotation steps) | 1-64 | Number of steps a LEFT or RIGHT trigger rotates the track. |
@@ -54,7 +54,7 @@ None. The expander sends everything to enCORE through the expander connection.
 ## Notes
 
 - **Rotation edits the pattern**: the trigs really move in enCORE's current pattern, and the result is saved with enCORE. Rotation works while stopped too.
-- **Per pattern**: SHIFT and LEN are stored for each of enCORE's 16 patterns; the knobs follow when the pattern changes.
+- **Per pattern**: SHIFT and LEN are stored for each of enCORE's 16 patterns; the knobs follow when the pattern changes. Values set while the expander is not beside enCORE are kept too.
 - **Saved with the patch**: the transpose modes and the SHIFT / LEN values of every pattern. The FILL, FORCE and KILL states are not saved.
 - **Initialize** sets SHIFT to 1 and LEN to 16 on every pattern, turns FILL, FORCE and KILL off and sets the transpose modes to octaves.
 - When the expander is removed, enCORE turns off every effect it applied.

@@ -39,7 +39,7 @@ eDsaroS is a polyphonic, pitched sample player in the style of a classic hardwar
 | L MODE (loop mode) | None / Forward / Ping-pong | What happens while the gate is held. None: plays to S END. Forward: loops from L STRT to L END. Ping-pong: plays back and forth between them. The small box below shows ⇥, ⇉ or ⇄. |
 | R MODE (release mode) | Cut / Play to the end / Forward loop / Ping-pong loop | What happens after the gate falls. Default: Play to the end. Cut: the sound stops at once. Play to the end: plays on to S END with the release envelope. Forward loop: loops from R STRT to S END. Ping-pong: back and forth between R STRT and S END. The box below shows -, ⇥, ⇉ or ⇄. |
 | LINK (link points mode) | None / Offset / Offset widening / Offset narrowing | Makes the other points follow S STRT. Offset: they move by the same amount as the start. Widening: they move further than the start, so the region grows as the start moves later. Narrowing: they move less, so the region shrinks. The box below shows -, ⇥, ⇉ or ⇄. |
-| Z+ (zero crossing) | On / Off | Snaps every point to the nearest zero crossing of the sample (start points snap forward, end points backward), to avoid clicks. The green light shows it is on. |
+| Z+ (zero crossing) | On / Off (round button) | Snaps every point to the nearest zero crossing of the sample (start points snap forward, end points backward), to avoid clicks. The button is lit orange while it is on. |
 
 ## Inputs
 | Input | Description |

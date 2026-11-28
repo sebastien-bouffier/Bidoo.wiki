@@ -12,7 +12,7 @@ enCORE is [[ZOUMAI]] with a finer timing grid: each step is divided into 96 tick
 
 1. Patch a fast clock into **CLK**, for example [[tOCAnTe]]'s **/128** output for 16th-note steps. A step lasts 32 clocks at Speed x1 (each clock advances a track by 3 of the step's 96 ticks, times Speed): at Speed x8, 4 clocks make one step (a 16th-note step needs a 16 PPQN clock). With a MIDI clock (24 PPQN) and 16th-note steps, use Speed x16/3: 6 clocks a step.
 2. Click **RUN** (or send a trigger to the RUN input). The sequencer starts from the top of every track.
-3. Track 1 is selected (**SEL** light). Shift+click some of the 16 step buttons at the bottom to turn trigs on (green).
+3. Track 1 is selected (its **SEL** button is lit orange). Shift+click some of the 16 step buttons at the bottom to turn trigs on (green).
 4. Click a step to select it, then click the keyboard and **OCT** buttons to set its note. The lower display shows its settings.
 5. Patch **GATE 1** to an envelope and **V/O 1** to an oscillator's V/OCT input. Select another track with **SEL** and repeat.
 
@@ -67,16 +67,16 @@ Note entry and navigation:
 | Control | Range | Description |
 |---|---|---|
 | Keyboard (12 keys) | C..B | Click a key to give the selected trig that note and turn it on. Click the key it already has to turn the trig on or off. |
-| OCT 1-7 | -3..+3 V | Octave of the selected trig (OCT 4 = 0 V, C4). |
+| OCT 1-7 | -3..+3 V | Octave of the selected trig (OCT 4 = 0 V, C4). The octave in use is lit orange. |
 | Step buttons (16) | | Click: select the trig for editing. Shift+click: turn the trig on/off and select it. |
 | PAGE 1:4-4:4 | | Show steps 1-16, 17-32, 33-48 or 49-64 on the step buttons. The selected trig moves to the same position in the new page. |
 | PTRN knob | 1-16 | Pattern. |
 | ON/OFF 1-8 | | Click: mute / unmute the track. Shift+click: solo / unsolo the track and select it. |
-| SEL 1-8 | | Select the track to edit. |
-| FILL | button | Toggles fill mode (blue light). |
-| RUN | button | Starts / stops. Starting plays every track from the top, including tracks whose own RST input is patched. |
-| REC | on / off | Live recording on the selected track (red when on). |
-| QNT | on / off (default on) | Quantize recorded notes to the nearest step. Off: notes keep their timing as trim. |
+| SEL 1-8 | | Select the track to edit. The selected track's button is lit orange. |
+| FILL | button | Toggles fill mode (lit orange while on). |
+| RUN | button | Starts / stops (lit orange while running). Starting plays every track from the top, including tracks whose own RST input is patched. |
+| REC | on / off | Live recording on the selected track (lit orange when on). |
+| QNT | on / off (default on, lit orange) | Quantize recorded notes to the nearest step. Off: notes keep their timing as trim. |
 
 ## Inputs
 
@@ -110,8 +110,8 @@ Note entry and navigation:
 - Lower display: "Trig n", then two rows for the two knob rows: Len., Puls., Dist., Type, Trim, Slide, then CV1, CV2, Prob., Val., Base and the slide Type (page 2: one row, CV1 End, CV2 End, Pitch, Dist.). Val. and Base appear only for the conditions that use them, and their knobs hide too.
 - Step lights: red = playhead of the selected track, green = trig on, bright blue = selected trig (on), dim blue = selected trig (off), dim white = off.
 - PAGE lights: blue = the page shown, red = the page the playhead is in.
-- ON/OFF lights: green = track playing; in solo mode, blue = soloed track. SEL light: blue = selected track.
-- Keyboard and OCT lights show the selected trig's note and octave (the note light is dimmer when the trig is off).
+- ON/OFF lights: green = track playing; in solo mode, blue = soloed track. The SEL button of the selected track is lit orange.
+- The keyboard lights show the selected trig's note (dimmer when the trig is off), and its OCT button is lit orange.
 
 ### Keyboard shortcuts
 

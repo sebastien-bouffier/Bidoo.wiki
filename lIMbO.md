@@ -46,9 +46,17 @@ lIMbO is a stereo 4-pole (24 dB/oct) low-pass ladder filter, polyphonic. In LIN 
 
 Outputs are softly limited above 8 V so they stay under 10 V.
 
+## Presets
+Right-click > Preset has five factory presets:
+- **Clean lowpass**: a transparent low-pass at 1.2 kHz in LIN, a touch of RES, F.MOD at 1 V/oct for keyboard or envelope sweeps.
+- **Warm drive**: NON LIN at 1.6 kHz with moderate RES and GAIN, round harmonics on a synth or a drum bus.
+- **Resonant sweep**: LIN at 610 Hz with RES at 85 %, for an envelope or LFO on the FREQ input (1 V/oct).
+- **Crushed lows**: NON LIN at 220 Hz with heavy GAIN: a kick or a bass turns thick and dark.
+- **Acid squelch**: NON LIN, full RES, 470 Hz, F.MOD at 1 V/oct: put an envelope on FREQ for the squelch of a saw.
+
 ## Notes
 - **Polyphony**: up to 16 channels; the channel count is the larger of IN L and IN R. The CV inputs are read per channel (a mono CV drives all channels).
-- **Bypass**: Rack's bypass passes IN L to OUT L and IN R to OUT R.
+- **Bypass**: Rack's bypass passes IN L to OUT L and IN R to OUT R. With IN R unpatched, IN L goes to both outputs, as when the module runs.
 - The cutoff, with CV, stays between 10 Hz and 0.45 x the sample rate.
 - In NON LIN mode the saturation depends on the input level too: a 5 V signal drives it harder than a 1 V one.
 - Nothing is saved besides the knob positions.

@@ -44,7 +44,7 @@ OUAIve is a stereo sample player with three trigger modes: one-shot trigger, gat
 | Output | Description |
 |---|---|
 | End of cycle (top right, tiny) | 10 V pulse, 1 ms long, each time playback stops (end of the sample or slice, or gate closed). One channel per voice. |
-| OUT L / R | Audio, ±5 V for a full-scale sample. A mono file plays on both. A stereo file plays in stereo when both outputs are patched; with only one patched, it gets the mono sum. One channel per voice. |
+| OUT L / R (bottom right) | Audio, ±5 V for a full-scale sample. A mono file plays on both. A stereo file plays in stereo when both outputs are patched; with only one patched, it gets the mono sum. One channel per voice. |
 
 ## Display and mouse
 - Top line: the loaded file's name between two arrows. Click ◄ or ► to load the previous or next WAV or AIFF of the same folder (by name, round from the last to the first).
@@ -62,4 +62,4 @@ OUAIve is a stereo sample player with three trigger modes: one-shot trigger, gat
 - In TRIG and SLICE modes, repeat keeps looping until the next trigger. To stop it, send a trigger to the reset input.
 - No clicks: starts, retriggers, stops, resets and loop jumps crossfade over 2 ms, and playback that stops at the end of the sample or slice fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (files longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long files.
 - Polyphonic (since version 2.7.2): one voice per channel of the TRIG, POS or V/O cable, up to 16, each with its own head (and its own slice in SLICE mode); a mono cable acts on every voice. A polyphonic POS with one trigger plays several slices at once; a polyphonic V/O plays the sample in chords. The reset input and the modes are shared. The display shows a head per playing voice.
-- Saved with the patch: the sample path (not the audio), the trigger mode and the read mode. Keep the file where it is. The file is resampled to the engine rate, with its timing and length kept exactly, and loaded again if you change the engine sample rate. A sample loads even while the module is bypassed.
+- Saved with the patch: the sample path (not the audio), the trigger mode and the read mode. Keep the file where it is. A patch or preset saved with no sample empties the module when it loads (it no longer keeps the sample loaded before). Initialize sets the trigger mode back to TRIG and the read mode to forward; the sample stays. The file is resampled to the engine rate, with its timing and length kept exactly, and loaded again if you change the engine sample rate. A sample loads even while the module is bypassed.

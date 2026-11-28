@@ -18,6 +18,7 @@ pARtiCuLeS takes **grains** from a stereo buffer and plays them. The buffer is t
 - **FREEZE** (button or gate) stops the recording while it is on, and holds the reverb's tail.
 - **Load a sample**: right-click the module, or drop a file on it (WAV, AIFF or FLAC; two minutes at most). The file is read in the background: the screen shows LOADING... and the old buffer plays on until the new one is ready (loading another file meanwhile replaces the first). REC goes off so that the sample stays; press REC to record over it. **Clear the buffer** in the menu goes back to an empty live buffer.
 - Grains playing from the old buffer fade out over 3 ms when a new one comes.
+- Recording onto a buffer at another rate (a FLAC file at another rate, or after Rack's rate changed) first resamples it to Rack's rate in the background, so the grains keep their pitch.
 - The buffer is saved with the patch while it is not recording (in the patch's storage, as FLAC).
 
 ## Where the grains come from
@@ -54,7 +55,7 @@ A 16-line reverb (the same core as Bidoo's Grotte), after the grains.
 | TRIG | Starts COUNT grains |
 | REC | Record gate: while patched, it decides instead of the button |
 | FREEZE | Freeze gate (with the button: either one) |
-| IN L, IN R | The input; IN R follows IN L when unpatched |
+| IN L, IN R | The input; IN R follows IN L when unpatched. Polyphonic cables are summed |
 | V/O | Pitch, polyphonic (the grains take the channels in turn) |
 | CLOCK, RESET | The clock for CLOCK mode, and its reset |
 | SCAN | Added to SCAN; 5 V is the whole range |

@@ -8,7 +8,7 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 
 ## Quick start
 1. Patch the audio you want to capture into **IN L** (and **IN R** for stereo; R copies L when unpatched).
-2. Press **REC** to start recording (the red light turns on), press it again to stop. The waveform appears in the display.
+2. Press **REC** to start recording (the button lights orange), press it again to stop. The waveform appears in the display.
 3. Patch a clock or trigger into the lower **G/T** jack (trigger input).
 4. Patch **OUT L** and **OUT R** to a mixer. Each trigger plays the sample from STRT.
 5. Set **READ** to loop, and shape the playback with **STRT**, **LEN**, the pitch knob over **V/O** and **ENV**.
@@ -23,14 +23,14 @@ cANARd is a stereo live sampler. Record from its inputs (or load a file), then p
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| REC | button | Starts recording, press again to stop. The red light is on while recording. |
+| REC | round button | Starts recording, press again to stop. Lit orange while recording. |
 | STRT (start) | 0-100 % | Start of the played region, as a fraction of the sample, or of the current slice in slice mode. |
 | LEN (length) | 0-100 % | Length of the played region, as a fraction of the sample or slice. Never goes past the end of the slice. Default 100 %. |
 | READ (read mode) | Once / Loop / Ping-pong | Once: plays the region once and sends an EOC pulse. Loop: starts again at the start. Ping-pong: plays back and forth. |
 | Tune (the knob over V/O) | -48..+48 semitones (-4..+4 octaves) | Transposes the playback, vinyl style (the speed changes with the pitch). Default 0: the sample at its own pitch. Use **Reverse** in the menu to play backward. |
 | ENV (fade) | 0-50 % | Fade in at the start and fade out at the end of the region, as a fraction of the region length. Default 0. |
 | IND (slice index) | 0-10 | In slice mode, chooses the slice: the range is spread over all the slices (0 = first, 10 = last). |
-| CLR (clear) | button | Removes the sample. |
+| CLR (clear) | round button | Removes the sample. |
 | Threshold trimpot (under EOC) | 0.01-10 | Sensitivity of transient detection: higher values find fewer, louder hits. Shift-click it to run the detection. Default 1. |
 | Slice switch | Off (bottom) / On (top) | On: slice mode. Playback uses the slice chosen by IND, slice markers are shown, and a new recording is appended to the sample as a new slice. Off: plays the whole sample, and a new recording replaces it. |
 

@@ -58,6 +58,17 @@ rICOcHEt is a stereo delay with six characters: Digital, Tape, BBD, Lo-fi, Diffu
 |---|---|
 | OUT L, OUT R | Audio, softly limited above 8 V so they stay under 10 V. |
 
+## Presets
+Five factory presets (right-click > Preset). Each sets the clock's pulses per beat to 4 (a 16th-note clock).
+
+| Preset | What it is for |
+|---|---|
+| Tape slapback | One quick, slightly worn and dark tape repeat behind a voice or a guitar (110 ms free). |
+| Dotted eighth clock | Clean digital repeats on a dotted eighth with a clock patched, to fill the gaps of eighth-note lines. Free, it is a 63 ms doubler. |
+| BBD ping-pong | Warm bucket brigade repeats bouncing left and right, with some wobble and grit. |
+| Lo-fi crunch | Each repeat comes back crunchier through fewer bits and a lower rate, with a thin tone. |
+| Dub feedback | Long, dark, worn tape repeats that ring for bars, just under self-oscillation: ride TIME for swoops and FREEZE for a held loop. |
+
 ## Notes
 - **The screen** shows the output of the delay rolling by, newest on the right, the left side above the line and the right side below it, over about four repeats. It is in dB (48 dB from the centre line to the edge, faint lines at -12, -24 and -36 dB), so each repeat of a fading echo is as tall as the one before minus what FEEDBACK takes: the slope of the train shows the feedback. The input is drawn in blue behind, with a blue outline over everything, and the echoes in pink, each column its peak with its RMS (its loudness) as a brighter core: a sound and its repeats read side by side (the legend IN / ECHOES at the top). The dotted yellow lines mark the delay time back from now, one per repeat: the echoes of a sound fall on them.
 - **Timing**: with Digital and a free time, repeats fall on the same sample every time. Measured at 44.1, 48 and 96 kHz through the module, every gap was within a third of a sample of the clock's period. Tape moves by its wow and flutter, about ±0.6 ms at the lowest CHARACTER.

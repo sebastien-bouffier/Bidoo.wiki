@@ -22,8 +22,8 @@ fLAME is a stereo scrolling spectrum display (a waterfall of FFT frames). Draw a
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| FFT SIZE 512 / 1024 / 2048 | 512 / 1024 / 2048 points | FFT frame size. Larger sizes resolve frequencies better and scroll slower. Changing it clears the history. |
-| COLOR NaCl / CuCl₂ / CuSO₄ | Yellow / Blue / Green | Colour of the spectrum. |
+| FFT SIZE 512 / 1024 / 2048 | 512 / 1024 / 2048 points (round buttons) | FFT frame size. Larger sizes resolve frequencies better and scroll slower. Changing it clears the history. The size in use is lit orange. |
+| COLOR NaCl / CuCl₂ / CuSO₄ | Yellow / Blue / Green (round buttons) | Colour of the spectrum. The colour in use is lit: NaCl in orange, CuCl₂ in its flame's blue, CuSO₄ in its flame's green. |
 
 ## Inputs
 | Input | Description |
@@ -35,7 +35,7 @@ fLAME is a stereo scrolling spectrum display (a waterfall of FFT frames). Draw a
 | Output | Description |
 |---|---|
 | BAND L, BAND R | The audio of each side, filtered to the frequencies the box covers: a steep high-pass at its left edge and a steep low-pass at its right edge (48 dB per octave, no latency). Full level inside the band. A box from the left edge of the display has no high-pass, one up to the right edge has no low-pass. Silent when there is no box. The edges glide when you move the box, so dragging it doesn't click. |
-| AMP L, AMP R | Amplitude of each side inside the box, in volts: a 5 V sine inside the box gives 5 V. 0 V when there is no box. With nothing in IN R, AMP R equals AMP L. Older patches keep their AMP L cable (it was OUT). |
+| AMP L, AMP R | Amplitude of each side inside the box, in volts: a 5 V sine inside the box gives 5 V, kept within 0 to 10 V. 0 V when there is no box. With nothing in IN R, AMP R equals AMP L. Older patches keep their AMP L cable (it was OUT). |
 
 ## Display and mouse
 - The display shows both sides at once: for each frequency, the RMS of left and right. A mono signal looks the same as one side alone.
@@ -50,3 +50,4 @@ fLAME is a stereo scrolling spectrum display (a waterfall of FFT frames). Draw a
 
 ## Notes
 - Saved with the patch: the box, the FFT size and the colour.
+- Rack's bypass (Ctrl+E) passes IN L and IN R straight to BAND L and BAND R.

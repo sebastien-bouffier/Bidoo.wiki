@@ -64,5 +64,5 @@ maGma plays one sample as up to 16 polyphonic voices, each with its own slice, s
 - Stereo files are summed to mono. The file is resampled to the engine rate, with its timing and length kept exactly, and loaded again if you change the engine sample rate.
 - A sample loads even while the module is bypassed.
 - No clicks: starts, retriggers, gate releases, chokes and loop jumps crossfade over 2 ms, and a slice played to its end fades out over its last 2 ms. Pitched up, the sample is read from band-limited copies, so it does not alias (files longer than about 5.8 min at 48 kHz play without these copies). Pitch stays exact far into long files.
-- Saved with the patch: the sample path (not the audio) and the settings of all 16 channels.
+- Saved with the patch: the sample path (not the audio) and the settings of all 16 channels. A patch or preset saved with no sample empties maGma when it loads.
 - Randomize changes the settings of all 16 channels (start, length, speed, loop, mode, filter, kill). Reset sets all 16 channels back to default and selects channel 1.

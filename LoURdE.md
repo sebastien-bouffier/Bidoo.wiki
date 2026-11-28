@@ -49,5 +49,5 @@ LoURdE is a weighted comparator, built like a single artificial neuron. It multi
 
 - There is 0.1 of hysteresis: the output turns on when the sum reaches threshold + 0.1 and turns off when it falls below threshold - 0.1. This avoids chatter when the sum sits on the threshold.
 - With every weight at 0 (the default), the sum is 0, so OUT is 10 V for any threshold at or below -0.1 V and 0 V above.
-- Polyphony: the channel count follows the widest of IN1-IN3. Weight and threshold CVs can be mono (shared) or polyphonic.
+- Polyphony: the channel count follows the widest input, weight and threshold CVs included (a polyphonic CV with mono inputs gives one voice per CV channel). A mono cable is shared by every channel.
 - Nothing extra is saved with the patch.

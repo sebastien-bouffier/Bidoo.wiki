@@ -156,7 +156,7 @@ run in order, 1 to 8, each one on what the one before gave.
 ## Outputs
 | Output | Description |
 |---|---|
-| OUT L, OUT R | The mix: the live input and the remix, as IN/OUT, MIX and the mix law say. |
+| OUT L, OUT R | The mix: the live input and the remix, as IN/OUT, MIX and the mix law say. Kept under 10 V: linear up to 8 V, then a soft bend, so a hot or summed polyphonic input cannot blow up. |
 | WET L, WET R | The remix alone, whatever IN/OUT says. Limited to about 4.9 V. |
 | BAR | A 1 ms trigger at every bar line while the clock runs. |
 | REC | A gate, high while a capture records. |

@@ -35,6 +35,6 @@ lambda (λ on the panel) is a six-stage analog shift register. On each clock it 
 
 ## Notes
 
-- The held values of all six stages, for all 16 channels, are saved with the patch, so a patch reopens with the same notes.
+- The held values of all six stages, for all 16 channels, are saved with the patch, so a patch reopens with the same notes. Values read back from a patch are kept within ±12 V, so a damaged patch cannot put huge voltages on the outputs.
 - The values are passed through unchanged: no quantizing, no slew.
 - There is no reset input; the stages only change on a clock. Initialize (right-click) clears them.

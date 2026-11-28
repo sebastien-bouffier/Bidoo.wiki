@@ -9,7 +9,7 @@ antN plays an internet radio stream or an online audio file inside Rack. Pick a 
 ## Quick start
 1. Right-click the module > **Stations**, pick a continent, *News & talk* or *Music*, then a station: antN starts it at once. Or click the large text field and type or paste the URL of a stream or of a .pls / .m3u playlist.
 2. Patch **OUT L** and **OUT R** to VCV Audio (through a mixer if you like).
-3. Press **LISTEN** (not needed after choosing a station). The light turns green while antN connects and fills its buffer (about 1 second of audio), then blue when it plays.
+3. Press **LISTEN** (not needed after choosing a station). The button blinks orange while antN connects and fills its buffer (about 1 second of audio), then stays lit while it plays.
 4. Set the level with **GAIN**. Press LISTEN again to stop.
 
 ## How to use it
@@ -23,7 +23,7 @@ antN plays an internet radio stream or an online audio file inside Rack. Pick a 
 |---|---|---|
 | URL field (top display) | text | The stream address. Spaces and line breaks are removed. |
 | GAIN | 0-3 (x1 default) | Output level. At 1, a full-scale stream gives ±5 V. |
-| LISTEN | button | Starts the stream; pressed again, stops it. |
+| LISTEN | round button | Starts the stream; pressed again, stops it. Lit while it plays (see below). |
 
 ## Outputs
 | Output | Description |
@@ -35,7 +35,7 @@ antN plays an internet radio stream or an online audio file inside Rack. Pick a 
 - The text field is the URL entry. Below it, the status lines show the station's name (the one chosen in the menu, else the name the server announces) and the stream: format, bitrate and sample rate (for example `AAC+ 64 kbps 44.1 kHz`), or why it does not play. With no URL it reads `right-click: Stations`; with a URL but stopped, `stopped`. A changed URL is used the next time you press LISTEN. Emptying the field clears the URL and stops playback.
 - **DATA BUFFER** bar: compressed data received but not yet decoded.
 - **AUDIO BUFFER** bar: decoded audio waiting to be played (full at about 5 s at 48 kHz).
-- The light in the LISTEN button: red = stopped; blinking red = the last stream failed (bad URL, network error, unsupported format; the status line says which); green = connecting or buffering; blue = playing; blue with green = playing but the buffer runs low.
+- The LISTEN button lights orange: steady = playing; blinking = waiting for the network (connecting, filling the buffer, or the buffer running low); off = stopped, or the last stream failed (bad URL, network error, unsupported format; the status line says which).
 
 ## Station menu
 Right-click > **Stations** lists about 120 stations in six continents (Europe, North America, Latin America, Africa, Asia, Oceania), each split into **News & talk** and **Music**, about ten per list. They are public broadcasters (Radio France, Deutschlandfunk, BBC World Service, RTÉ, SRF, Sveriges Radio, NPR stations, CBC and Radio-Canada, Radio Nacional Argentina, RTVC, SABC, RTHK, ABC, RNZ...) and well-known independent stations (KEXP, WFMU, SomaFM, Radio Paradise, NTS, Radio Panik, 3RRR...). News and talk are in each station's own language. Each entry shows the station and its country, with the format at the right. The playing station is ticked, and so are the continent and list it is in.

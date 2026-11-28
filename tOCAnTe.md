@@ -10,7 +10,7 @@ tOCAnTe is a master clock with a time signature. It sends the bar, the beat and 
 
 1. Set the tempo with BPM (and FINE for decimals).
 2. Set BEATS and BAR for the time signature; the display shows it, e.g. `4/4`.
-3. Click RUN. The RUN light turns on.
+3. Click RUN. The RUN button lights orange.
 4. Patch /16 to a sequencer clock input and M to its reset input.
 
 ## How to use it
@@ -30,8 +30,8 @@ tOCAnTe is a master clock with a time signature. It sends the bar, the beat and 
 | FINE | 0.00-0.99 | Adds hundredths of a BPM. |
 | BEATS (beats per measure) | 1-32 | Number of beats in a bar. |
 | BAR (note value) | /2, /4, /8, /16 | The note value of one beat. Knob positions 1-4 give 2, 4, 8 and 16. Default /4. |
-| RESET | button | Rewinds to the start of the bar and sends a pulse at the output jack below it. While running, every output fires at once. The blue light flashes. |
-| RUN | button | Starts or stops the clock. Starting always begins at the start of the bar. The light shows the running state. |
+| RESET | round button | Rewinds to the start of the bar and sends a pulse at the output jack below it. While running, every output fires at once. The button flashes orange. |
+| RUN | round button | Starts or stops the clock. Starting always begins at the start of the bar. Lit orange while running. |
 
 ## Inputs
 

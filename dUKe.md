@@ -25,8 +25,8 @@ dUKe is a 4-slider CV controller. Each slider sweeps its output between a MIN an
 | MIN 1-4 | 0-10 V | Output when the slider is at the bottom. |
 | Range switch 1-4 (-5V/+5V · 0V/+10V) | 0 to 10 V / -5 to 5 V | The bipolar setting subtracts 5 V from MIN and MAX. |
 | Slider 1-4 | 0-100% | Position between MIN and MAX. |
-| ▲ button | button | All four sliders to the top. |
-| ▼ button | button | All four sliders to the bottom. |
+| ▲ button | round button | All four sliders to the top. |
+| ▼ button | round button | All four sliders to the bottom. |
 
 ## Inputs
 | Input | Description |

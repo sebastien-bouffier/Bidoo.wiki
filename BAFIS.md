@@ -52,3 +52,12 @@ bAFIs is a 4-band distortion. Three crossovers split the signal into four bands;
 - **Bands**: Linkwitz-Riley crossovers (24 dB/oct). Band 1 is a low-pass at crossover 1; bands 2 and 3 are a high-pass at the previous crossover followed by a low-pass at the next; band 4 is a high-pass at crossover 3. The bands are phase-aligned so that they add up flat when every Q is at minimum. A band's Q raises the resonance only at its own edges.
 - The input is scaled so that 5 V reaches full scale in the distortion: louder inputs distort more at the same GAIN. The tanh and digital curves are scaled so a 5 V input still comes out at about 5 V whatever the drive; the sin curve folds over at high drive, so its peak level can drop.
 - The distortion runs oversampled (2x, with extra anti-aliasing on tanh and digital at high drive), so high drives stay clean of aliasing.
+- A NaN or infinite input is read as silence, so it does not stop the module until a reset.
+
+## Presets
+Five factory presets (right-click > Preset):
+- **Warm saturation**: gentle tanh on every band, distorted before the filters, the highs barely touched: about unity on a mix.
+- **Crunchy mids**: lows and highs clean, the low mids through tanh and the high mids hard-clipped, after their filters. For guitars, leads and snares.
+- **Fuzz bass**: the sub under 120 Hz stays clean and full while the mids are hard-clipped and fuzzed; the top band turned down to tame the fizz.
+- **High exciter**: everything under 5 kHz clean at unity, the air band folded by sin: presence and sparkle for dull pads, vocals or hats.
+- **Telephone**: lows and highs muted, the voice band hard-clipped with resonant edges: a narrow, honky radio sound.

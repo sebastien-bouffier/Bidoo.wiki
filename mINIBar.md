@@ -22,7 +22,7 @@ mINIBar is the compact, polyphonic version of [[baR]]. It runs one peak compress
 ## Controls
 | Control | Range | Description |
 |---|---|---|
-| LED button (top) | Off / On | Bypass. Fades the compression in or out over 5 ms. Lit while bypassed. |
+| Bypass button (under the title) | Off / On | Bypass. Fades the compression in or out over 5 ms. The round button is lit orange while bypassed. |
 | TRSH (threshold) | -93.6..0 dB | Level above which the gain goes down. 0 dBFS = 5 V. |
 | RATIO | 1:1..20:1 | Compression ratio. |
 | ATTACK | 1-100 ms | How fast the gain goes down. |
@@ -55,4 +55,4 @@ mINIBar is the compact, polyphonic version of [[baR]]. It runs one peak compress
 - The detector follows peaks at once and falls back with the release time (at most 25 ms), so even a 1 ms release works.
 - The output is soft-limited above 8 V.
 - The bypass state is saved with the patch. Rack's bypass (Ctrl+E) passes IN to OUT.
-- When the LED bypass is on, the lookahead delay stays: the output keeps the same delay, so no audio is skipped or repeated when you switch the bypass.
+- When the bypass button is on, the lookahead delay stays: the output keeps the same delay, so no audio is skipped or repeated when you switch the bypass.

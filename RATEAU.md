@@ -8,7 +8,7 @@ ratEaU is a trigger generator modelled on the Tiptop Audio Trigger Riot. Each of
 
 ## Quick start
 
-1. Patch the right-hand outputs into four drum voices. With CLK unpatched, ratEaU runs on its own clock at 120 BPM (the blue RUN light in the CLK box is on).
+1. Patch the right-hand outputs into four drum voices. With CLK unpatched, ratEaU runs on its own clock at 120 BPM (the small round RUN button in the CLK box is lit orange).
 2. Make sure the DIV page is selected (yellow) and MATRIX is lit.
 3. Turn knob 1 up a little (hold Ctrl while dragging for fine steps): the display shows `# 1 => n`. With n = 4, the first right-hand output fires every four sixteenth notes.
 4. Turn other knobs to other values (3, 5, 7...) for polyrhythms. Each knob also feeds the bottom output of its column.
@@ -27,13 +27,13 @@ ratEaU is a trigger generator modelled on the Tiptop Audio Trigger Riot. Each of
 
 | Control | Range | Description |
 |---|---|---|
-| RUN (small button in the CLK box) | button | Starts or stops the internal clock. The blue light is on while it runs. No effect on an external clock. |
-| INDEP A / B (independent mode) | button | Independent mode: the right-hand outputs read one set of settings (A) and the bottom outputs another (B). A edits the right-hand set, B the bottom set. |
-| MATRIX | button | Matrix mode: one set of settings per knob, feeding both its row and its column output. |
+| RUN (small round button in the CLK box) | button | Starts or stops the internal clock. Lit orange while it runs. No effect on an external clock. |
+| INDEP A / B (independent mode) | button | Independent mode: the right-hand outputs read one set of settings (A) and the bottom outputs another (B). A edits the right-hand set, B the bottom set. The button of the set in use is lit orange. |
+| MATRIX | button | Matrix mode: one set of settings per knob, feeding both its row and its column output. Lit orange in matrix mode. |
 | PTRN (pattern) | 1-16 | Pattern in use. A change resets the cycle (or waits for the cycle start, see the context menu). |
 | DIV, STP, PRB, SPD, CKS, TMS, PW (pages) | radio | Choose what the 16 knobs edit (see the table below). |
 | Knobs 1-16 | page value | Each knob edits the selected page's value for its own division, in the current mode. |
-| Small buttons left of each row and above each column (mutes) | Off / On | Mute the matching output. Green light = playing, red = muted. |
+| Small round buttons left of each row and above each column (mutes) | Off / On | Mute the matching output. The light on the button: green = playing, red = muted. |
 
 What the knobs set on each page:
 
