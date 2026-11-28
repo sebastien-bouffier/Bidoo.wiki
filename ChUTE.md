@@ -57,3 +57,10 @@ ChUTE simulates a ball dropped from a height and bouncing until it rests. Each i
 - A new trigger always restarts the fall, even in the middle of a bounce.
 - Polyphony: the channel count follows TRIG. The CV inputs can be mono (shared) or polyphonic.
 - Nothing extra is saved with the patch.
+
+## Presets
+Four factory presets (right-click > Preset). Patch a trigger into TRIG or click the drop button:
+- **Bouncing ball**: the default, 1 m on Earth with a rubber ball: about 20 accelerating hits over 2.5 s.
+- **Ping-pong roll**: a 25 cm drop of a very elastic ball: hits 0.4 s apart that tighten into a buzz over 3.5 s, a roll or a speeding ratchet.
+- **Moon drop**: 1.5 m in lunar gravity: the first hit 1.4 s after the drop, then a few slow, spaced hits; long, slow CVs on ALT and TOP.
+- **Falling delay**: no bounce (restitution 0): one hit 375 ms after each trigger (a dotted 8th at 120 BPM), and a falling curve on ALT.

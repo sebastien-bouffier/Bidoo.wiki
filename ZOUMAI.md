@@ -188,3 +188,13 @@ The menu prints the same key next to each item.
 - **Initialize** erases all patterns. Rack's **Randomize** applies "random track" to all tracks of the current pattern.
 - **Expander**: place a [[ZOUMAI-Expander]] directly to the right. Without it, all its effects are off.
 - Not polyphonic: 8 monophonic tracks on separate outputs.
+
+## Presets
+Seven factory presets (right-click > Preset), each a whole pattern (pattern 1) with named tracks. Patch a clock (one pulse per step) and press RUN: the run state is not saved. CV1 carries velocity or accent on every track.
+- **House groove**: kick on the beats, clap on 2 and 4, off-beat open hats, swung closed hats with DICE ghosts, a rim on COUNT, an off-beat A minor bass; FILL brings a clap roll at the end of the bar.
+- **Breakbeat**: a two-bar break (32 steps) with ghost snares on DICE, a snare flam, swung 8th hats and a crash on the first pass only (FIRST).
+- **Trap hats and ratchets**: half-time kick and snare, hats with ratchets (a pair, a triplet, a six-hit roll that speeds up and fades), a gliding 808 line in C minor, a falling tom fill every 4th bar.
+- **Euclidean polymeter**: six euclidean rhythms of different lengths (16, 8, 12, 16, 5, 9) drifting against each other.
+- **Acid line**: a 16-step A minor bass line with rests, octave jumps, tied slides, accents on CV1 and a cutoff contour on CV2, over a kick.
+- **Arpeggio 3 against 4**: a 12-step C minor arpeggio over a 16-step bass, with a slow gliding counter-melody at x1/2.
+- **Generative melody**: a D minor pentatonic lead in random walk with a DICE chance on every note, a bass that picks one of two notes (DICE then !PRE) and changes every other bar (COUNT), and a NEI note that answers it.

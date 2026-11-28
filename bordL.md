@@ -103,3 +103,12 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 - **Undo**: Edit > Undo (Ctrl+Z) reverses paste, the SLIDE, SKIP, play mode and count mode buttons, transpose and rotate, and the Randomize lines of the menu, named in the menu. A knob on a pattern goes back on that pattern, even with another one selected. The pattern is put back within a few samples: the change goes through the audio thread, with no lock.
 - **Initialize** resets all 16 patterns. Rack's **Randomize** randomizes the knobs (not the pattern selector or the buttons) and also the slides and skips of the edited pattern.
 - Not polyphonic: one voice, monophonic outputs.
+
+## Presets
+Six factory presets (right-click > Preset). Each is a whole sequence, running at once on the internal clock (sixteenths at 120 BPM) or on EXT CLK; patch V to a filter cutoff or an accent input:
+- **Acid accents**: A minor bass, one bar of 16 pulses, slides and 8 V accents on the strong notes.
+- **Generative pentatonic**: C minor pentatonic lead over 16 steps, gate probabilities of 50 to 100 %, a little random pitch and random V.
+- **Ghost ratchets**: E Dorian bass whose ratchets play only 50 to 60 % of the time, accented downbeats.
+- **Breathing arp**: a steady D Dorian arpeggio with a new random V on every note, for a moving filter.
+- **Random steps**: G Mixolydian in random play mode, held notes at 80 % probability, random V.
+- **Sparse bells**: high G pentatonic notes, 2 to 4 pulses long, playing 30 to 60 % of the time.

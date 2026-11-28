@@ -52,3 +52,14 @@ ForK is a formant oscillator: it sings vowels. Four formants, each with a freque
 - Saved with the patch: the preset position, so Presets goes on from the next vowel after a reload. The knob values are saved as usual.
 - Initialize (right-click > Initialize) goes back to the first preset: the next press loads the second one.
 - Very high pitches lose the vowel character, because the formants then fall between few harmonics.
+
+## Presets
+Eight factory presets (right-click > Preset). Those built on one of the module's 9 vowels also set the Presets button's position, so the next press goes on from that vowel.
+- **Ah choir**: the open "ah" at C4, the choir pad vowel; play it polyphonic through a VCA and a slow envelope.
+- **Oh tenor**: a round "oh" an octave down, a tenor voice for slow melodies.
+- **Oo bass**: a dark "oo" two octaves down, the talking bass; sweep formants 1 and 2 to make it speak.
+- **Ee lead**: a bright, thin "ee" at C4 that cuts through as a lead.
+- **Ay voice**: the closed "ay" (French é) at C4, between "ee" and "ah": a soft, open lead.
+- **Aw horn**: "aw" an octave down, formant 2 above formant 1: a hollow, horn-like voice.
+- **Nasal reed**: a custom vowel with formants 3 and 4 at the top and full, an octave up: a nasal, reedy buzz like an oboe or a muted brass.
+- **Throat drone**: a custom vowel, formant 1 low and formant 2 strong, three octaves down: a deep, buzzing growl for drones.

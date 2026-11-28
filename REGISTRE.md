@@ -139,3 +139,14 @@ Arm one or more tracks (the dot beside each lane, the REC view or `a`) and punch
 - Parts: a part sets, per track, a loop (start and end steps; either may be left out) and a reset step. A part without reset steps (a "naked" loop) carries on from where the tracks are. Loops and reset steps follow their steps when steps are inserted or deleted around them.
 - Every edit (values, steps, patterns, MATH, tables, parts, groups, recordings, snapshot loads, MIDI imports) is undoable with Rack's undo. The song, the snapshots and their names, and which tracks are armed are saved in the patch.
 - Inspired by the ideas of indexed sequencing (steps pointing into tables of voltages) and of a sequencing environment with parts and transforms.
+
+## Presets
+Eight factory presets (right-click > Preset), each a whole song; they play as soon as a clock (4 pulses a beat) is patched into CLOCK:
+- **Chord progression**: Am, F, C, G, a bar each, as four voices on the four tracks: patch POLY A and POLY G to a polyphonic voice.
+- **Bass and lead**: an eighth-note bass and a lead with glides, both in C minor (MINOR tables: indices are scale degrees, MATH + transposes in the key).
+- **Pentatonic melody**: a four-bar phrase in the major pentatonic half of PENTA, with a roll and a slide, and a slower counter-line at /2 in its minor half.
+- **Polyrhythm**: loops of 3, 5, 7 and 4 steps of different lengths (two tracks at x2) in C minor pentatonic, phasing against each other.
+- **Modulation**: CVs, no notes: a triangle LFO and its inverse (track 1), a slewed random line with a stepped one on B (track 2), a saw with a gate on each fall (track 3), a clock divided by 3 (track 4, triggers).
+- **Drums with rolls**: kick, snare, closed and open hat on GATE 1-4, velocity on B, ghost snares and ratchet rolls (tracks at x2).
+- **Verse and chorus**: two parts, a verse (Am, G) looping in part 1; the screen shows part 2, so GO switches to the chorus (F, C, G, Am) at the end of the loop.
+- **Octaves on X**: a 16th-note bass whose every other step is in group 1: X GATE high plays those steps an octave up (and B 4 V higher), Y CV transposes them alone.

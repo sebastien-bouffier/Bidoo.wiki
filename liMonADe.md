@@ -8,13 +8,13 @@ liMonADe is a wavetable oscillator with a built-in wavetable editor. A wavetable
 
 ## Quick start
 1. Press the first load button (**≈**, top-left of the button grid) and open a wavetable WAV file, or drop a WAV, AIFF or PNG file on the panel.
-2. Patch **OUT** to a mixer or VCV Audio, and a 1V/oct pitch into the jack under **FREQ**.
+2. Patch **OUT** to a mixer or VCV Audio, and a 1V/oct pitch into **V/O** (the jack under FREQ).
 3. Turn **SCAN** to move through the frames. The red line in the 3D view shows the frame being played.
 4. Patch a slow LFO into the SCAN input and open the small attenuverter under SCAN to animate the timbre.
 5. Turn **UNI** to 2 or 3 and raise **RNG** for a thicker, detuned sound.
 
 ## How to use it
-- **Classic wavetable sweep**: load a wavetable, then VCV MIDI-CV V/OCT into the jack under FREQ, an ADSR from the same MIDI-CV into the SCAN input (attenuverter at about +50 %) and OUT through VCV VCA. Each note opens up through the table as the envelope rises.
+- **Classic wavetable sweep**: load a wavetable, then VCV MIDI-CV V/OCT into V/O (under FREQ), an ADSR from the same MIDI-CV into the SCAN input (attenuverter at about +50 %) and OUT through VCV VCA. Each note opens up through the table as the envelope rises.
 - **Make a table from two waves**: on an empty table, press **+** to add a frame and load a single-cycle WAV into it with **~**. Press **+** again, turn the green knob fully right so the new frame is the edited one, and load a second WAV. Then press **∞** (spectral morph): the two frames are spread over the whole table with 254 in-between frames. Scan it with an LFO.
 - **Record a wavetable from a patch**: set the frame size field to 2048, patch any sound (for example a [[TiARE]] being swept) into **IN** and press the red **≈** button. liMonADe records 256 frames in a row (about 11 s at 48 kHz) and plays them right away.
 - **Draw your own spectrum**: add a frame with **+** on an empty table, then drag up in the top half of the large display on bin 1, 2, 3... to build a sound harmonic by harmonic. Turn on the **e** button to see the resulting waveform.
@@ -106,6 +106,19 @@ The file dialogs open in the folder of the last loaded file, which is saved with
 - **Export > Wavetable to PNG image...**: saves the table as an 8-bit grayscale PNG, 2048 pixels wide, one row per frame, frame 1 at the bottom. It loads back with the ☺ button.
 
 The export items are greyed out while the table is empty. While a long edit (a morph, an FFT) is running, their right side reads "busy": the menu and the screens never wait for it.
+
+## Presets
+Ten factory presets (right-click > Preset), each with its own wavetable of 4 to 8 frames, morphed over the whole table on load:
+- **Basic shapes**: sine, triangle, saw and square, crossfaded; SCAN sits between triangle and saw.
+- **PWM strings**: pulse width from 50 % to 6 % across the table (an LFO on SCAN is PWM), 3 detuned voices.
+- **Sync sweep**: a hard-synced saw, the slave from 1x to 6.5x the pitch: an envelope on SCAN for a tearing sync lead.
+- **Vowels**: A, E, I, O, U, morphed by spectrum; FREQ an octave down (C3), where the formants are right.
+- **Drawbar organ**: four registrations (flute, jazz 888, gospel, full); SCAN pulls the drawbars. FREQ an octave down: the table's fundamental is the 16'.
+- **Bell**: church-bell partials (hum, prime, minor third, fifth, nominal...) from the strike to the hum: sweep SCAN with a decaying envelope. FREQ 4 octaves down: the strike note plays at the V/O pitch.
+- **Resonant bass**: a saw through a resonant low-pass climbing from the 2nd to the 40th harmonic, an octave down: SCAN is the filter.
+- **Wavefolder**: a sine folded harder and harder, from round to buzzy.
+- **Bitcrush**: a sine losing bits and sample rate, ending in byte patterns: harsh and digital on purpose.
+- **Evolving pad**: square, reed, saw, even and glassy spectra morphed by spectrum, 3 detuned voices: a slow LFO on SCAN.
 
 ## Notes
 - Polyphony: up to 16 notes from V/O, each with 1 to 3 unison voices. Mono FM, SYNC, SCAN and RNG cables apply to all notes.

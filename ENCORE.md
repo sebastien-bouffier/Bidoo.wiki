@@ -167,3 +167,12 @@ The menu prints the same key next to each item.
 - **Initialize** erases all patterns. Rack's **Randomize** applies "random track" to all tracks of the current pattern.
 - **Expander**: place an [[ENCORE-Expander]] directly to the right. The [[ZOUMAI-Expander]] does not work with enCORE. Without it, all its effects are off.
 - Not polyphonic: 8 monophonic tracks on separate outputs.
+
+## Presets
+Six factory presets (right-click > Preset), drum patterns that use the 96-tick grid, each a whole pattern (pattern 1) with named tracks. Patch a fast clock (32 pulses per step, [[tOCAnTe]]'s /128 for 16th-note steps) and press RUN: the run state is not saved. CV1 carries velocity on every track.
+- **Techno micro timing**: 4x4 kick, a clap 4 ticks late, hats pushed 3 ticks early on DICE, a random ride, a triplet tom ratchet every other bar.
+- **Garage shuffle**: a 2-step kick, snare on 2 and 4, hats and rim swung 66.67 % (an exact triplet shuffle), DICE ghosts.
+- **Triplet trap**: half-time kick and snare, exact triplet hat ratchets, a 32nd-triplet roll that slows down and fades, a gliding 808 line in F minor.
+- **Speed ratios**: five euclidean tracks at x1, x3/2, x1/2, x2 and x3/4, so they run at different tempos.
+- **Fills and conditions**: a crash on the first pass only (FIRST), snare rolls that rise in pitch in fill (FILL / !FILL), an open hat every 4th bar (COUNT), hats on DICE followed by PRE hats.
+- **Jungle break**: a two-bar break for 160-175 BPM with dragged ghost snares on DICE, a snare triplet ratchet and swung rides.

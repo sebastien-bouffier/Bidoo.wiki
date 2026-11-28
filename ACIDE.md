@@ -4,10 +4,10 @@
 
 **Synth voice · Oscillator · Filter** · 10 HP
 
-aCiDe is an acid bass voice in the style of the classic silver acid box: one oscillator, a diode ladder filter, a filter envelope, a volume envelope, accent, slide and a VCA. It has no sequencer: a sequencer plays it through V/OCT, GATE, ACCENT and SLIDE. The filter follows published analyses of the original circuit. It has not been compared with a real unit, so judge it by ear.
+aCiDe is an acid bass voice in the style of the classic silver acid box: one oscillator, a diode ladder filter, a filter envelope, a volume envelope, accent, slide and a VCA. It has no sequencer: a sequencer plays it through V/O, GATE, ACCENT and SLIDE. The filter follows published analyses of the original circuit. It has not been compared with a real unit, so judge it by ear.
 
 ## Quick start
-1. Patch zOù MAï's track 1 GATE to **GATE** and V/O to **V/OCT**.
+1. Patch zOù MAï's track 1 GATE to **GATE** and V/O to **V/O**.
 2. Patch CV1 to **ACCENT** and CV2 to **SLIDE**. On a trig, CV1 at 10 V makes an accent, and CV2 at 10 V ties the note to the next one.
 3. Patch **OUT** to your mixer or Audio module.
 4. Set a pattern of 16th notes around A1 to A2 at about 130 BPM.
@@ -18,7 +18,7 @@ aCiDe is an acid bass voice in the style of the classic silver acid box: one osc
 - **Repeated accents**: with RES high, several accented notes in a row each sweep the filter higher than the last, as a capacitor in the accent circuit charges up. Turn RES down and each accent is a short, equal jump.
 - **Slides**: raise SLIDE before the gate falls, or keep the gate high into the next note (a trig longer than its step on zOù MAï). The pitch glides, and neither envelope restarts.
 - **Accent sets the decay**: on an accented note the filter envelope is always short, whatever DECAY says.
-- **Polyphonic cables** (since version 2.7.4): one voice per channel of V/OCT or GATE, up to 16, each with its own accent, slide and CVs (a mono cable acts on every voice); OUT has one channel per voice. With mono cables it is the mono voice it always was, slide included: slides glide within each voice.
+- **Polyphonic cables** (since version 2.7.4): one voice per channel of V/O or GATE, up to 16, each with its own accent, slide and CVs (a mono cable acts on every voice); OUT has one channel per voice. With mono cables it is the mono voice it always was, slide included: slides glide within each voice.
 
 ## Controls
 | Control | Range | Description |
@@ -37,7 +37,7 @@ Hover over or turn a knob to see its value in place of its name.
 ## Inputs
 | Input | Description |
 |---|---|
-| V/OCT | Pitch, 1 V/oct, 0 V = C4. |
+| V/O | Pitch, 1 V/oct, 0 V = C4. |
 | GATE | A rising edge starts a note, unless it is tied. Read at every sample. |
 | ACCENT | High (above 1 V) at the start of a note makes it an accented note. |
 | SLIDE | High (above 1 V) when the gate falls ties the note to the next gate, for up to 1 s. High at a new gate while the last note is still sounding also ties. |

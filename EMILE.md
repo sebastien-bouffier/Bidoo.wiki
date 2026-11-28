@@ -12,9 +12,9 @@ EMILE turns an image into sound. It plays one row of pixels at a time, the row u
 Switch between them with right-click > **Image read as**.
 
 ## Quick start
-1. Patch **OUT** to a mixer and a V/OCT into **VO** (VCV MIDI-CV, a sequencer).
+1. Patch **OUT** to a mixer and a V/OCT into **V/O** (VCV MIDI-CV, a sequencer).
 2. Right-click the panel and choose **Load image (png)**, or click the pencil under the screen and draw.
-3. You hear the row under the blue line, at the note on VO (C4 at 0 V). Turn **POS** to move through the image, or patch an LFO into the POS input.
+3. You hear the row under the blue line, at the note on V/O (C4 at 0 V). Turn **POS** to move through the image, or patch an LFO into the POS input.
 4. **CURVE** sets how many harmonics the row is cut into, **GAIN** the level and the drive, **TUNE** the octave.
 
 ## How to use it
@@ -28,7 +28,7 @@ Switch between them with right-click > **Image read as**.
 | Control | Range | Description |
 |---|---|---|
 | RED / GREEN / BLUE / ALPHA buttons | On / Off | Which channels of the image are heard. A pixel's level is the average of the channels that are on. Lit orange when on; all on for a new module, and Initialize turns them on again. EMILE is silent with all four off. |
-| TUNE | -4..+6 octaves | The octave, added to VO. In harmonics mode it moves the note; in spectrum mode it shifts every frequency. |
+| TUNE | -4..+6 octaves | The octave, added to V/O. In harmonics mode it moves the note; in spectrum mode it shifts every frequency. |
 | POS (position) | 0-100 % | The row being played: 0 % = top row, 100 % = bottom row. |
 | CURVE | 0.01-0.1 | Harmonics mode: how many harmonics the row is cut into, from 16 (left) to 256 (right); about 55 at the default. Spectrum mode: how the width maps to frequency (low values squeeze the picture toward the bass). The knob's tooltip follows the mode. |
 | GAIN | x0.1 - x10 | Output level before a soft saturation. High values add drive. |
@@ -37,7 +37,7 @@ Switch between them with right-click > **Image read as**.
 | Input | Description |
 |---|---|
 | Colour toggle inputs (under each button) | A trigger (rising edge above about 1 V) toggles that channel, like pressing its button. |
-| VO | 1V/oct, added to TUNE. In harmonics mode the fundamental is C4 at 0 V, and each volt is an octave. |
+| V/O | 1V/oct, added to TUNE. In harmonics mode the fundamental is C4 at 0 V, and each volt is an octave. |
 | POS | Bipolar, added to the POS knob: 1 V moves a tenth of the image, so a ±5 V LFO with the knob in the middle sweeps the whole image. |
 | CRV | Added to CURVE: 10 V = +0.09 (0 to 10 V). |
 
@@ -64,6 +64,17 @@ Picking a colour, the eraser or the gradient turns drawing on. With drawing on:
 - **Ctrl+Z** undoes a stroke, a gradient or a clear, and **Ctrl+Shift+Z** redoes it, through Rack's own history (Edit menu too).
 
 The first stroke starts from the image shown: a loaded picture becomes a canvas of at most 512 px on its long side (a bigger image is replaced by that smaller copy once you draw on it). With no image, the canvas is 256 × 256, black.
+
+## Presets
+Right-click > Preset. Each one loads an image shipped with the plugin (harmonics mode); draw on it to start your own.
+- **Saw**: 32 harmonics at 1/k, the classic bright saw.
+- **Square bass**: odd harmonics only, an octave down.
+- **Drawbar organ**: 16', 8' and 5 1/3' full, a little 4' and 2'.
+- **Filter sweep on POS**: a saw at the top closing to a sine at the bottom; an envelope or LFO on POS sweeps it like a low-pass.
+- **PWM on POS**: a pulse from 50 % (top) to 5 % (bottom); an LFO on POS is pulse width modulation.
+- **Vowels on POS**: a, e, i, o, u from top to bottom, for notes around C3; sweep POS slowly.
+- **Glass**: odd high partials over a quiet fundamental, an octave up.
+- **Harmonic stairs**: the harmonics come in one by one down the image; a ramp on POS builds the tone up.
 
 ## Context menu
 - **Load image (png)**: opens a file dialog in the folder of the last image. PNG files up to 25 megapixels. Loading a file replaces the drawing.

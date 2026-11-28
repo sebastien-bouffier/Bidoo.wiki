@@ -96,3 +96,13 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 - **Undo**: Edit > Undo (Ctrl+Z) reverses paste, the SLIDE, SKIP, play mode and count mode buttons, transpose and rotate, and the Randomize lines of the menu, named in the menu. A knob on a pattern goes back on that pattern, even with another one selected. The pattern is put back within a few samples: the change goes through the audio thread, with no lock.
 - **Initialize** resets all 16 patterns. Rack's **Randomize** randomizes the knobs (not the pattern selector) and also the slides and skips of the edited pattern.
 - Not polyphonic: one voice, monophonic outputs.
+
+## Presets
+Seven factory presets (right-click > Preset). Each is a whole sequence, running at once on the internal clock (sixteenths at 120 BPM, eighths for Gliding lead) or on EXT CLK:
+- **Acid bassline**: C minor, one bar of 16 pulses with octave jumps, slides, a ratchet and short gates.
+- **Ping-pong arp**: A minor pentatonic over two octaves, up and down.
+- **Metropolis ratchets**: D Dorian bass where pulse counts stretch the stages, with ratchets, held notes, a rest and a slide.
+- **Gliding lead**: F Lydian, 4 to 8 pulses per note, held gates and long slides.
+- **Brownian wander**: C major pentatonic, the brownian play mode walks the line up and down the scale.
+- **12 over 16**: E Phrygian bass in pulses mode with STEPS at 12 and one stage skipped: a 12-pulse loop over a 16-step bar.
+- **Four chord patterns**: one arpeggio shape over Am, F, C and G in patterns 1-4: step a CV into PATTERN (0, 0.7, 1.3, 1.9 V) to play the progression.

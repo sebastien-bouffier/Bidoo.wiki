@@ -50,3 +50,10 @@ lATe adds swing to a clock or a gate stream. Every second clock is delayed by a 
 - Everything is counted in samples, so the result is identical in real time and when rendering.
 - Polyphony: the channel count follows IN. The CV and RST inputs can be mono (shared by every channel) or polyphonic.
 - Nothing extra is saved with the patch.
+
+## Presets
+Four factory presets (right-click > Preset):
+- **Light swing 55**: 55 %, a loose human feel.
+- **Triplet shuffle 66**: exactly 66.7 %, the even clock on the last third of the pair (MPC swing 66).
+- **Hard swing 75**: 75 %, a dotted 16th-32nd skip.
+- **Drifting swing**: 60 % with the swing CV at 40 %, so a slow +-5 V LFO on CV moves the swing between 50 and 70 %.

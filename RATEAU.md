@@ -91,3 +91,13 @@ All outputs are 0/10 V gates; when several knobs of a row or column fire togethe
 - The knobs show the values of the current page, mode and pattern; switching any of these moves them.
 - Initialize clears every pattern and goes back to matrix mode, the DIV page and pattern 1.
 - Mono module, no polyphony.
+
+## Presets
+Seven factory presets (right-click > Preset). Each writes pattern 1 with a one-bar loop starting on the downbeat (the first clock after loading or a reset); patch a 16th-note clock into CLK or let the internal clock run at 120 BPM:
+- **Four on the floor**: independent mode. A1 kick on the beats, A2 clap on 2 and 4, A3 closed hat on the 8ths, A4 open hat on the off-beats; B1 crash on each bar, B2 a three-16th fill at the bar end, B3 dotted 8ths, B4 a 16th shaker at 70 %.
+- **Breakbeat**: an Amen-style kick (A1) and snare (A2) with ghost notes that come and go, hats on the 8ths (A3), open hat (A4); B1 a ride on the beats, B2 a bar pulse.
+- **Polyrhythm 4-3-5-7**: matrix mode, endless cycle. Knobs 1, 6, 11 and 16 divide by 4, 3, 5 and 7, plus three knobs that mix in, so the 8 outputs are 8 blends of the same lines.
+- **Triplets and ratchets**: the SPD page. Kick on the beats, 8th-note triplets against the 16ths, 32nd hats at 55 % for ratchets, quarter-note triplets, 16th-note triplet flams, snare on 2 and 4.
+- **Shuffle**: the TMS page. A3 hats with their off-beat 16ths a third of a 16th late (time shift 120 deg); kick, snare, ghost snare and a cowbell around it; B2 the same 16ths straight to compare.
+- **Generative percussion**: a steady kick, snare and hat on A, and four probability lines on B (16ths at 30 %, off-beats at 50 %, dotted 8ths at 60 %, fives at 70 %), over a two-bar loop.
+- **Clock divider**: square clocks (50 %) from a 16th clock: A1-A4 /2, /4, /8, /16; B1-B4 /3, /6, /32, /64, all starting together.

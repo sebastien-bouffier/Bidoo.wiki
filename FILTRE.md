@@ -15,13 +15,13 @@ FiLTRe plays all 71 filter types of the Potion synth, with the same code, so the
 6. If the screen shows a MORPH line for the type, turn MORPH to hear what it does.
 
 ## How to use it
-- **Keyboard tracking**: patch the same V/oct as your oscillator into V/OCT. The filter follows the notes. With a comb at high RES this tunes the comb to the note.
-- **Polyphonic filter**: patch a polyphonic oscillator into IN L and a polyphonic envelope into V/OCT: every voice gets its own filter and envelope. The screen's curve is voice 1; the spectra are the sum of all voices.
+- **Keyboard tracking**: patch the same V/oct as your oscillator into V/O. The filter follows the notes. With a comb at high RES this tunes the comb to the note.
+- **Polyphonic filter**: patch a polyphonic oscillator into IN L and a polyphonic envelope into V/O: every voice gets its own filter and envelope. The screen's curve is voice 1; the spectra are the sum of all voices.
 - **Vowels**: choose Formant or Formant F and send a slow LFO into MORPH: the filter moves through A, E, I, O, U.
 - **Sequenced types**: send a stepped CV into TYPE. Each step selects another type, with an 8 ms crossfade between them.
 - **Parallel blend**: lower MIX to bring the dry signal back. The curve shows the result, so a comb at 50 % has shallower teeth.
-- **Audio-rate modulation**: right-click the panel and set **Controls and CV are read** to every sample, then patch an oscillator into V/OCT.
-- **Factory presets**: right-click > Preset > Factory presets: Warm ladder, Acid squelch, Vowels, Tuned comb (patch V/OCT) or Phaser blend.
+- **Audio-rate modulation**: right-click the panel and set **Controls and CV are read** to every sample, then patch an oscillator into V/O.
+- **Factory presets**: right-click > Preset > Factory presets: Warm ladder, Acid squelch, Vowels, Tuned comb (patch V/O) or Phaser blend.
 
 ## Controls
 Each column has a knob, an attenuverter under it and a CV jack under that.
@@ -42,7 +42,7 @@ Each column has a knob, an attenuverter under it and a CV jack under that.
 | IN L | Left audio, polyphonic. 5 V is the filter's full scale. |
 | IN R | Right audio, polyphonic. When unpatched, it takes the L signal. |
 | TYPE | Added to the knob: at 100 %, 1 V = 7 types, so 10 V covers them all. |
-| V/OCT | Cutoff: at 100 %, 1 V/oct. |
+| V/O | Cutoff: at 100 %, 1 V/oct. |
 | RES, DRIVE, MORPH, MIX | Added to the knob: at 100 %, 10 V = the full range. |
 
 All CV inputs are polyphonic: each voice reads its own channel, and a mono CV drives all voices.

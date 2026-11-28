@@ -8,7 +8,7 @@ sOUNAiRe is a 16-voice sampler with two modes. In KEYS mode it plays one sample 
 
 ## Quick start
 1. Drag a WAV, AIFF or FLAC file from your file browser onto the module (or use **Load sample...** in the context menu).
-2. Patch the V/OCT and GATE outputs of VCV MIDI-CV into V/OCT and GATE. Set MIDI-CV to 8 or 16 polyphony channels if you want chords.
+2. Patch the V/OCT and GATE outputs of VCV MIDI-CV into V/O and GATE. Set MIDI-CV to 8 or 16 polyphony channels if you want chords.
 3. Patch L and R (OUT) to your Audio module.
 4. Play a note, or click a key on the piano under the display. The root note was found when the sample loaded (shown on the line under the waveform); if it is wrong, set ROOT by hand.
 5. Drag the white markers in the display to choose the part of the sample that plays. Turn the mouse wheel over the display to zoom in.
@@ -19,10 +19,10 @@ This is KEYS mode, the default. For SLICES mode, see below.
 - **Sustained instrument**: load a held note (pad, string, organ), set LOOP to Forward, then turn on a loop region in the steady part of the sound with LOOP IN and LOOP OUT (or drag the yellow markers). Raise X-FADE until the loop seam is smooth, and set RELEASE to taste. The loop keeps running during the release.
 - **Drum or one-shot over the keyboard**: load a hit, leave LOOP Off and set LOW and HIGH to a single key or a small range, so other notes from your sequencer are ignored. Use several sOUNAiRe modules fed by the same V/oct and gate to split one keyboard into zones.
 - **Slice by voltage**: patch a VCV SEQ-3 CV row (or VCV Random) into START (0-10 V goes through the start-end region). Each new note starts from a different point of the sample, which turns a drum loop or a phrase into a playable slice set.
-- **Change tempo, keep pitch**: set TIME to one of the Stretch modes and turn SPEED: the sample plays slower or faster but stays at the same pitch; V/OCT still transposes. Use "Stretch, keep formants" on voices to avoid the chipmunk effect when you transpose far.
+- **Change tempo, keep pitch**: set TIME to one of the Stretch modes and turn SPEED: the sample plays slower or faster but stays at the same pitch; V/O still transposes. Use "Stretch, keep formants" on voices to avoid the chipmunk effect when you transpose far.
 - **Velocity and filter**: patch the VEL output of MIDI-CV into VEL, set FILTER to Low-pass with CUTOFF around the middle, and patch a VCV ADSR (polyphonic) into the CUTOFF input for a plucked, per-voice filter sweep.
 - **Sweep a loop**: set LOOP to Forward, hold a note and patch a slow LFO into LP IN and LP OUT (or just one of them): the loop travels through the sample without clicks and without changing the pitch. A fast LFO on LP OUT turns it into a stutter. The two points may cross; the loop never gets shorter than 2 ms, where it buzzes around 500 Hz at the sample's own pitch.
-- **Transpose a whole part**: patch a sequencer or a quantizer into PITCH. Every note moves by that interval, on top of V/OCT, so you can shift a played part without changing the keys.
+- **Transpose a whole part**: patch a sequencer or a quantizer into PITCH. Every note moves by that interval, on top of V/O, so you can shift a played part without changing the keys.
 
 ## SLICES mode
 Press the SLICES button (lit orange when on). The sample is cut into slices: slice 1 plays on the BASE key (the ROOT knob), slice 2 on the next key up, and so on, one key per slice. The key only picks the slice: every slice plays at the sample's own pitch, moved by PITCH, TUNE, FINE, BEND and the slice's own tuning. REVERSE and LEGATO do nothing in this mode; their buttons are faded. Each slice has a play type:
@@ -67,9 +67,9 @@ In the **Slice N** section of the context menu, the selected slice has its own:
 A new cut gives the new slice the settings of the slice it was cut from. **Find the transients again**, **Find about**, **Divide equally** and **One slice** reset every slice's settings (choke, level, tune, pan, envelope) and give every slice the play type of slice 1.
 
 ### How to use it
-- **Drum loop on a keyboard**: load a drum break, press SLICES and set ROOT to C2. Patch MIDI-CV (polyphonic) into V/OCT and GATE: each key from C2 plays one hit, so you can replay the break in a new order. Set the cymbals' slices to Gate to stop them when you let go of the key.
+- **Drum loop on a keyboard**: load a drum break, press SLICES and set ROOT to C2. Patch MIDI-CV (polyphonic) into V/O and GATE: each key from C2 plays one hit, so you can replay the break in a new order. Set the cymbals' slices to Gate to stop them when you let go of the key.
 - **Live play-type switching**: patch a VCV SEQ-3 CV row into PLAY, with steps at 0, 1, 2, 3... V. With the PLAY knob at "As set per slice", 1 V gives One shot, 3 V gives Loop, 5 V gives Reverse. Each note takes the type of its step, so a pattern of slices turns into stutters and reversed hits.
-- **Pitched slices**: slice a vocal or a melodic phrase and patch a second V/oct line (a sequencer through a quantizer) into PITCH. V/OCT chooses the slice, PITCH plays it in tune with the song. Set TIME to "Stretch, keep formants" so transposed voices keep their timbre. For a melodic phrase, set **Find the transients of** to "Tonal material" before **Find the transients again**.
+- **Pitched slices**: slice a vocal or a melodic phrase and patch a second V/oct line (a sequencer through a quantizer) into PITCH. V/O chooses the slice, PITCH plays it in tune with the song. Set TIME to "Stretch, keep formants" so transposed voices keep their timbre. For a melodic phrase, set **Find the transients of** to "Tonal material" before **Find the transients again**.
 - **Shorter hits**: lower END to keep only the attack of every slice, or raise START to cut the attack off. START CV moves the start of each new note inside its slice.
 - **Mix the kit inside the sample**: select the kick and raise its Level, pan the hats a little left, tune the snare down 2 semitones, give the crash a long Release.
 
@@ -132,7 +132,7 @@ The top row of jacks is for playing; the bottom row is for slices, clock, record
 
 | Input | Description |
 |---|---|
-| V/OCT | Pitch, 1 V/oct, polyphonic. 0 V = C4 (MIDI note 60). Also selects which notes are inside LOW-HIGH. In SLICES mode it picks the slice (the key from BASE) and does not change the pitch. |
+| V/O | Pitch, 1 V/oct, polyphonic. 0 V = C4 (MIDI note 60). Also selects which notes are inside LOW-HIGH. In SLICES mode it picks the slice (the key from BASE) and does not change the pitch. |
 | GATE | Gate, polyphonic. A rising edge above 1 V starts a voice on that channel; the voice releases when the gate drops (One shot and Reverse slices play to their end). A new note on a busy channel fades the old one out over 3 ms. |
 | VEL | Velocity, polyphonic. 0-10 V gives 0-100 % amplitude, linear, read when a note starts. A mono cable applies to every voice. Unpatched = full level. Clicked keys and pads and TRIG always play at full velocity. |
 | BEND | Pitch bend, -5..+5 V = minus/plus the bend range set in the context menu (2 semitones by default). Polyphonic. |
@@ -140,7 +140,7 @@ The top row of jacks is for playing; the bottom row is for slices, clock, record
 | SPEED | Speed CV, 1 V doubles the speed (added to the SPEED knob in octaves). Range clamped to 1/16x..8x, clock included. Polyphonic: channel *n* drives voice *n*, a mono CV drives every voice. Followed while the note plays. |
 | CUTOFF | Cutoff CV, 1 V/oct, polyphonic, added to the CUTOFF knob. |
 | RES | Resonance CV, 0-10 V adds 0-100 %. Polyphonic, like SPEED. Followed while the note plays. |
-| PITCH | Transposition, 1 V/oct, polyphonic, in both modes. Added to every note, on top of V/OCT, TUNE and FINE. Followed while the note plays. |
+| PITCH | Transposition, 1 V/oct, polyphonic, in both modes. Added to every note, on top of V/O, TUNE and FINE. Followed while the note plays. |
 | PLAY | Slice play type CV, 1 V per step, added to the PLAY knob and rounded (0 V: knob position, 1 V: One shot ... 6 V: Reverse loop, with the knob at "As set per slice"). Polyphonic. Read when a note starts. SLICES mode only. |
 | TRIG | Slice trigger, SLICES mode only. Each trigger plays the next slice, or the one SLICE picks; held like a gate. Own voice (see Playing slices from triggers). |
 | SLICE | Slice select, 0-10 V across all the slices, read at each TRIG. Unpatched: TRIG plays the slices in turn. |
@@ -153,7 +153,7 @@ The top row of jacks is for playing; the bottom row is for slices, clock, record
 | LP IN | Loop in CV, added to the LOOP IN knob, same scale and polyphony as END. Followed while the note plays. Not used in SLICES mode. |
 | LP OUT | Loop out CV, added to the LOOP OUT knob, same scale and polyphony as END. Followed while the note plays. Not used in SLICES mode. |
 
-The number of V/oct voices is the larger of the channel counts on V/OCT and GATE.
+The number of V/oct voices is the larger of the channel counts on V/O and GATE.
 
 ## Outputs
 | Output | Description |
@@ -227,7 +227,7 @@ Mouse:
 Five reminder lines about the gestures close the menu (marker drag with Shift, wheel zoom and scroll, Ctrl+Shift+drag, Alt+click, slice click and double-click with Ctrl+Z).
 
 ## Notes
-- **Polyphony**: up to 16 voices, one per input channel, plus a voice for TRIG and one for the clicked key or pad. All the playing CV inputs are polyphonic (V/OCT, GATE, VEL, BEND, START, SPEED, CUTOFF, RES, PITCH, PLAY, END, LP IN, LP OUT); a mono cable on VEL, SPEED, CUTOFF, RES, PITCH, END, LP IN or LP OUT applies to every voice.
+- **Polyphony**: up to 16 voices, one per input channel, plus a voice for TRIG and one for the clicked key or pad. All the playing CV inputs are polyphonic (V/O, GATE, VEL, BEND, START, SPEED, CUTOFF, RES, PITCH, PLAY, END, LP IN, LP OUT); a mono cable on VEL, SPEED, CUTOFF, RES, PITCH, END, LP IN or LP OUT applies to every voice.
 - **Saved with the patch**: the sample itself, written as `sample.flac` in the patch storage as soon as it loads or a recording ends (16 or 24 bit, as the source, 24 bit for a recording; mono or stereo, only the first two channels of a multichannel file are kept). Markers and ROOT are kept when the patch reloads. The cuts and, for each slice, its play type, choke group, level, tune, pan, attack and release are saved too, as are the selected slice, the detector and sensitivity, the clock settings, the options of the context menu, the cents offset of the detected root and the sample name. Cuts read from a patch or preset are put back in order and kept at least 64 frames apart, as the edits keep them; cuts past the end of the sample already loaded are dropped.
 - **Stretch voices**: at most 6 voices are stretched at once; extra voices fall back to Repitch. The stretchers are prepared in the background the first time you pick a Stretch mode (or change sample rate), so the very first notes may play in Repitch. Switching between "default" and "cheaper" stops the stretched voices that are playing.
 - **Sample rate**: a loaded file (or recording) is resampled to Rack's sample rate once, in the background, so it plays at its true pitch and speed at any engine rate. When you change Rack's sample rate, the notes playing fade out and the sample is prepared again.

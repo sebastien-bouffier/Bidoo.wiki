@@ -4,7 +4,7 @@
 
 **Sampler** · 8 HP
 
-oAï is a 16-channel polyphonic sample player with one sample per channel. Each channel has its own sample, slice, speed, mode, filter and choke setting, the same set as [[MAGMA]]. It works as a compact drum machine voice: load a kick on channel 1, a snare on channel 2, and so on, and play them from one polyphonic cable.
+oAï is a 16-channel polyphonic sample player with one sample per channel. Each channel has its own sample, slice, tuning, mode, filter and choke setting, the same set as [[MAGMA]]. It works as a compact drum machine voice: load a kick on channel 1, a snare on channel 2, and so on, and play them from one polyphonic cable.
 
 ## Quick start
 1. Turn the big knob at the top to channel 1.
@@ -16,7 +16,7 @@ oAï is a 16-channel polyphonic sample player with one sample per channel. Each 
 ## How to use it
 - **Drum kit from one cable**: load kick, snare, closed hat and open hat on channels 1-4. Merge four gate rows of a sequencer with VCV Merge into TRIG. Split OUT with VCV Split if you want separate levels.
 - **Hi-hat choke**: closed hat on channel 3, open hat on channel 4. Select channel 3 and set KILL to 4: the closed hat cuts the open one. Set channel 4's KILL to 3 as well and each hat cuts the other: the one played last wins.
-- **Tuned one-shots**: patch the polyphonic V/OCT and GATE of VCV MIDI-CV into SPD and TRIG. Each held note plays its own channel's sample, transposed in 1V/oct.
+- **Tuned one-shots**: patch the polyphonic V/OCT and GATE of VCV MIDI-CV into V/O and TRIG. Each held note plays its own channel's sample, transposed in 1V/oct.
 - **Per-drum filter**: give the snare channel a band-pass with FLT.TYP. and FREQ, or patch an envelope into FREQ for filter-swept hits.
 - **Loops in gate mode**: set a channel to gate mode with LOOP on, load a loop, and hold a gate to keep it running. It restarts from START when it reaches the end of the slice.
 
@@ -26,7 +26,7 @@ oAï is a 16-channel polyphonic sample player with one sample per channel. Each 
 | Big knob (edited channel) | 1-16 | Chooses which channel the panel shows and edits, and which channel **Load sample** loads into. |
 | START | 0-100 % | Start of the slice, as a fraction of the channel's sample. |
 | LEN | 0-100 % | Length of the slice. The end never goes past the end of the sample. |
-| SPEED | x0.0625 - x16 (-4..+4 octaves) | Playback speed, vinyl style. Default x1. Playback is always forward. |
+| TUNE | -48..+48 semitones (±4 octaves) | Transposes the channel's sample, in semitones (pitch and speed change together, like a tape). Default 0: the sample's own pitch. Playback is always forward. |
 | FLT.TYP. (filter type) | Off / LP / BP / HP | Filter for this channel. Default Off. |
 | FREQ (cutoff) | 22 Hz - 16 kHz | Filter cutoff, exponential. Default 16 kHz. |
 | RES (resonance) | 1-10 | Filter resonance (Q). Default 1. |
@@ -39,7 +39,7 @@ oAï is a 16-channel polyphonic sample player with one sample per channel. Each 
 |---|---|
 | STRT | Added to START: 10 V = 100 %. Polyphonic. |
 | LEN | Added to LEN: 10 V = 100 %. Polyphonic. |
-| SPD | Speed in 1V/oct, added to the knob (total clamped to ±4 octaves). Polyphonic. |
+| V/O | 1 V per octave, added to TUNE (total clamped to ±4 octaves). 0 V plays the sample at its own pitch. Polyphonic. |
 | LOOP | Loop on/off: above 0.1 V = on. Only works when the LOOP switch is on. Polyphonic. |
 | FLTTP | Filter type, replaces the knob when patched: 0 V Off, 3.3 V LP, 6.7 V BP, 10 V HP. Polyphonic. |
 | FREQ | Cutoff in 1V/oct, added to the knob. Polyphonic. |
@@ -54,7 +54,7 @@ oAï is a 16-channel polyphonic sample player with one sample per channel. Each 
 | OUT | Polyphonic audio, one channel per TRIG channel. A full-scale sample gives ±5 V; peaks above 8 V are softly limited under 10 V. |
 
 ## Context menu
-- **Load sample**: loads a WAV or AIFF file into the selected channel.
+- **Load sample**: loads a WAV or AIFF file into the selected channel. The dialog opens in the last folder a sample was loaded from, in any Bidoo sampler, kept between Rack sessions.
 
 ## Notes
 - The light at the top shows the selected channel: red = no sample, green = sample loaded.
