@@ -85,7 +85,7 @@ Note entry and navigation:
 | CLK | Tick clock: each rising edge (high above 1 V, low below 0.1 V) moves the tracks by 3 x Speed ticks; 32 clocks make one step at x1. Nothing moves between clocks, so a trig between two clocks plays on the next one, less than one clock late: at most 1/48 step at x1, 5/32 step at x16/3, 23/96 step at x8. |
 | RST | Reset (high above 1 V, low below 0.1 V): all tracks restart from the top, except tracks whose own RST input is patched. |
 | GTE1, GTE2 | Signals passed to the gate outputs by trigs of Type GATE1 / GATE2. |
-| PTRN | Pattern CV, 0.625 V per pattern: 0-10 V adds 0-16 to the PTRN knob, result patterns 1-16. [[SAISON]] sets the right voltages by default; [[HUITre]] by default reaches patterns 1, 3, 5 ... 15. |
+| PTRN | Pattern CV, 0.625 V per pattern: 0-10 V adds 0-16 to the PTRN knob, result patterns 1-16. [[SAISON]] sets the right voltages by default; [[HUITre]] (8 slots) by default reaches patterns 1 to 8. |
 | RST 1-8 (track) | Restart that track from the top. |
 | ON/OFF 1-8 (track) | A trigger toggles the track's mute. |
 | FILL | When patched, sets fill mode: high (above 1 V) = fill on. The FILL button is then ignored. |

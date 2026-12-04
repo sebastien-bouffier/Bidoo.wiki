@@ -105,7 +105,7 @@ Note entry and navigation:
 | CLK | Clock, one pulse per step at Speed x1. Between clocks the playhead moves at the measured clock rate, so trims and lengths below one step work; it needs two clocks to measure. In the **Fast** clock mode: 32 pulses per step at x1 ([[tOCAnTe]]'s /128 output), and nothing moves between clocks, so a trig between two clocks plays on the next one (less than 1/32 step late at x1). |
 | RST | Reset: all tracks restart from the top, except tracks whose own RST input is patched. A clock up to 1 ms after a reset belongs to the reset. |
 | GTE1, GTE2 | Signals passed to the gate outputs by trigs of Type GATE1 / GATE2. |
-| PTRN | Pattern CV, 0.625 V per pattern: 0-10 V adds 0-16 to the PTRN knob, result patterns 1-16. [[SAISON]] sets the right voltages by default; [[HUITre]] by default reaches patterns 1, 3, 5 ... 15. |
+| PTRN | Pattern CV, 0.625 V per pattern: 0-10 V adds 0-16 to the PTRN knob, result patterns 1-16. [[SAISON]] sets the right voltages by default; [[HUITre]] (8 slots) by default reaches patterns 1 to 8. |
 | RST 1-8 (track) | Restart that track from the top. |
 | ON/OFF 1-8 (track) | A trigger toggles the track's mute. |
 | FILL | When patched, sets fill mode: high (above 1 V) = fill on. The FILL button is then ignored. |
