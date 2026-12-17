@@ -34,7 +34,7 @@ fLAME is a stereo scrolling spectrum display (a waterfall of FFT frames). Draw a
 ## Outputs
 | Output | Description |
 |---|---|
-| BAND L, BAND R | The audio of each side, filtered to the frequencies the box covers: a steep high-pass at its left edge and a steep low-pass at its right edge (48 dB per octave, no latency). Full level inside the band. A box from the left edge of the display has no high-pass, one up to the right edge has no low-pass. Silent when there is no box. The edges glide when you move the box, so dragging it doesn't click. |
+| BAND L, BAND R | The audio of each side, filtered to the frequencies the box covers: a steep high-pass at its left edge and a steep low-pass at its right edge (48 dB per octave, no latency). Full level inside the band, up to 8 V; above that a soft limit keeps the output under 10 V (since 2.7.17), so a loud polyphonic cable summed at the input cannot send tens of volts. A box from the left edge of the display has no high-pass, one up to the right edge has no low-pass. Silent when there is no box. The edges glide when you move the box, so dragging it doesn't click. |
 | AMP L, AMP R | Amplitude of each side inside the box, in volts: a 5 V sine inside the box gives 5 V, kept within 0 to 10 V. 0 V when there is no box. With nothing in IN R, AMP R equals AMP L. Older patches keep their AMP L cable (it was OUT). |
 
 ## Display and mouse

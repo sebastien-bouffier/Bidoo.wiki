@@ -59,11 +59,18 @@ A 16-line reverb (the same core as Bidoo's Grotte), after the grains.
 | V/O | Pitch, polyphonic (the grains take the channels in turn) |
 | CLOCK, RESET | The clock for CLOCK mode, and its reset |
 | SCAN | Added to SCAN; 5 V is the whole range |
-| GRAIN | A 1 ms trigger each time grains start |
-| ENV | The newest grain's envelope, 0 to 10 V |
-| OUT L, OUT R | The output |
+| GRAIN | A 1 ms trigger each time grains start (with Polyphonic outputs: one channel per V/O channel) |
+| ENV | The newest grain's envelope, 0 to 10 V (with Polyphonic outputs: one channel per V/O channel) |
+| OUT L, OUT R | The output (with Polyphonic outputs: one channel per V/O channel, dry) |
 
 The output is 16 samples late (the module works in blocks of 16).
+
+### Polyphonic outputs
+Right-click the module and tick **Polyphonic outputs** (since 2.7.17; off by default, saved with the patch) to process each note on its own. **OUT L**, **OUT R**, **GRAIN** and **ENV** then carry one channel per V/O channel:
+- A grain comes out on the channel of the note it took, and stays there until it ends. If V/O loses channels, the grains of the lost channels move to the last one left.
+- The sound is **dry**: the grains without the reverb or the shimmer, so MIX does nothing. LEVEL still applies, and each channel has its own soft limit under 10 V.
+- GRAIN sends its trigger on the channel where the grain starts, and ENV follows the newest grain of each channel.
+- With a mono V/O, or nothing in it, there is one channel, still dry.
 
 ## The screen
 The buffer's waveform, oldest at the left: bright pink in the window the grains are taken from (POSITION ± SPRAY, shaded, with a yellow bar at POSITION), dim elsewhere. Each grain is a blue speck at the place it is reading, brighter as its envelope opens. An orange head at the right edge while REC records. At the top: REC, FROZEN or the sample's name, the buffer's length; the mode, rate or division (and the clock's tempo). At the bottom: the size, COUNT, the direction, how many grains play, and the envelope's shape.
@@ -72,7 +79,7 @@ The buffer's waveform, oldest at the left: bright pink in the window the grains 
 - **Percussion from anything**: SIZE 10 to 30 ms, SHAPE and SOFT at 0, CLOCK on at 1/16, CHAOS at 30 %, SPRAY at 50 %: a rhythm cut from whatever went in.
 - **Pads**: SIZE 1 s, SHAPE 50 %, SOFT 100 %, RATE about 20 a second, DETUNE on fifths and octaves, MIX 50 %, SHIMMER 40 %.
 - **Time stretch**: FREEZE a phrase, SPRAY low, SCAN at 10 to 30 %, SIZE 100 to 200 ms, RATE 30 a second.
-- **Chords**: a polyphonic V/O from a chord generator, COUNT 3: each start plays the chord's notes together.
+- **Chords**: a polyphonic V/O from a chord generator, COUNT 3: each start plays the chord's notes together. Tick Polyphonic outputs to send each note to its own filter or VCA.
 - **Grains on a sequencer**: RATE fully left (TRIG only), a sequencer's gate into TRIG and its pitch into V/O.
 - **Factory presets**: right-click > Preset > Factory presets: Cloud pad, Percussion cuts, Time stretch, Shimmer wash or Grains on triggers. They leave the buffer, the sample and the clock's pulses per beat as they are.
 
