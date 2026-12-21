@@ -96,6 +96,7 @@ The SL and SK buttons, PLAY and COUNT are momentary buttons that flip the value 
 - **Undo**: Edit > Undo (Ctrl+Z) reverses paste, the SLIDE, SKIP, play mode and count mode buttons, transpose and rotate, and the Randomize lines of the menu, named in the menu. A knob on a pattern goes back on that pattern, even with another one selected. The pattern is put back within a few samples: the change goes through the audio thread, with no lock.
 - **Initialize** resets all 16 patterns. Rack's **Randomize** randomizes the knobs (not the pattern selector) and also the slides and skips of the edited pattern.
 - Not polyphonic: one voice, monophonic outputs.
+- **Pattern changes on the clock** (since 2.7.14): while PATTERN is patched, the module hears its clock, reset and external gate inputs 4 samples late (0.09 ms at 44.1 kHz), so a change sent on that same clock is taken on that clock, not one step later. Unpatched, nothing changes.
 
 ## Presets
 Seven factory presets (right-click > Preset). Each is a whole sequence, running at once on the internal clock (sixteenths at 120 BPM, eighths for Gliding lead) or on EXT CLK:

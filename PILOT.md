@@ -151,3 +151,4 @@ Right-click a scene knob:
 - Initialize clears every scene of every bank, sets all controls to blue with VOLTAGE blue (0 to 10 V), Root note to C and Scale to No, Const. override on and empty labels, and TYPE to Ф. Randomize fills all scenes of the current bank with random values and gives each control a random type (any of the five).
 - After loading a patch or adding the module, the first trigger leaves the scene MORPH sits on: from the bottom scene (MORPH at 0%) it morphs to the top scene, from the top scene it goes back to the bottom one.
 - POLY always carries 16 channels.
+- **Pattern changes on the clock** (since 2.7.14): while a scene or bank input is patched, the module hears its MOVE, RESET and GO triggers 4 samples late (0.09 ms at 44.1 kHz), so a change sent on that same clock is taken on that clock, not one step later. Unpatched, nothing changes.

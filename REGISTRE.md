@@ -139,6 +139,7 @@ Arm one or more tracks (the dot beside each lane, the REC view or `a`) and punch
 - Parts: a part sets, per track, a loop (start and end steps; either may be left out) and a reset step. A part without reset steps (a "naked" loop) carries on from where the tracks are. Loops and reset steps follow their steps when steps are inserted or deleted around them.
 - Every edit (values, steps, patterns, MATH, tables, parts, groups, recordings, snapshot loads, MIDI imports) is undoable with Rack's undo. The song, the snapshots and their names, and which tracks are armed are saved in the patch.
 - Inspired by the ideas of indexed sequencing (steps pointing into tables of voltages) and of a sequencing environment with parts and transforms.
+- **Pattern changes on the clock** (since 2.7.14): while PART or GO is patched, the module hears its clock, reset and run inputs 4 samples late (0.09 ms at 44.1 kHz), so a change sent on that same clock is taken on that clock, not one step later. Unpatched, nothing changes.
 
 ## Presets
 Eight factory presets (right-click > Preset), each a whole song; they play as soon as a clock (4 pulses a beat) is patched into CLOCK:

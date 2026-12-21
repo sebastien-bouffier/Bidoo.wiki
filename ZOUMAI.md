@@ -188,6 +188,7 @@ The menu prints the same key next to each item.
 - **Initialize** erases all patterns. Rack's **Randomize** applies "random track" to all tracks of the current pattern.
 - **Expander**: place a [[ZOUMAI-Expander]] directly to the right. Without it, all its effects are off.
 - Not polyphonic: 8 monophonic tracks on separate outputs.
+- **Pattern changes on the clock** (since 2.7.14): while PATTERN is patched, the module hears its clock, reset, run, track reset, G1 and G2 inputs 4 samples late (0.09 ms at 44.1 kHz), so a change sent on that same clock is taken on that clock, not one step later. Unpatched, nothing changes.
 
 ## Presets
 Seven factory presets (right-click > Preset), each a whole pattern (pattern 1) with named tracks. Patch a clock (one pulse per step) and press RUN: the run state is not saved. CV1 carries velocity or accent on every track.

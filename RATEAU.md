@@ -91,6 +91,7 @@ All outputs are 0/10 V gates; when several knobs of a row or column fire togethe
 - The knobs show the values of the current page, mode and pattern; switching any of these moves them.
 - Initialize clears every pattern and goes back to matrix mode, the DIV page and pattern 1.
 - Mono module, no polyphony.
+- **Pattern changes on the clock** (since 2.7.14): while PATTERN is patched, the module hears its clock, reset and start/stop inputs 4 samples late (0.09 ms at 44.1 kHz), so a change sent on that same clock is taken on that clock, not one step later. Unpatched, nothing changes.
 
 ## Presets
 Seven factory presets (right-click > Preset). Each writes pattern 1 with a one-bar loop starting on the downbeat (the first clock after loading or a reset); patch a 16th-note clock into CLK or let the internal clock run at 120 BPM:

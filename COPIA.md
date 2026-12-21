@@ -6,7 +6,7 @@
 
 cOPIA is a live resampler for the end of a patch. Press CAPTURE and it records 1 to 8 bars of the mix,
 starting on the next bar of its clock. It then plays them back in time with the clock and remixes them with
-eight effect slots: repeats, reverses, slicing, tape stops, grains and more. Each slot follows its own lane
+eight effect slots: repeats, reverses, slicing, tape stops, grains, time stretching, spectral effects and more. Each slot follows its own lane
 of blocks that you draw on the display, on a grid of 8ths, 16ths, 32nds or triplets. Eight scenes hold
 different remixes, and a morph moves from one to another. IN/OUT brings the remix in over the live mix or in
 its place, so one module does the whole job without a mixer. The captured loop is kept in the patch.
@@ -81,18 +81,35 @@ The effects (each has up to five settings in the slot's menu):
 | Tape | The tape stops, starts, stops and starts again, or scratches back and forth. |
 | Grain | Two overlapping grains: frozen where the block starts, following the sound, or backward; Size, Pitch, Jitter, Spray. |
 | Crush | Fewer bits, a lower sample rate. |
-| Drive | Razor, Shape, Fold or Shift distortion, with a tone control. |
-| Filter | Resonant low, high, band pass, notch, or a comb tuned to the cutoff. |
+| Drive | Distortion with a tone control. Curve: Razor, Shape, Fold, Shift, Warm, Tube, Tri fold or Degrade. Degrade is a soft clip followed by a lower sample rate and fewer bits, both set by the **Degrade** setting. |
+| Filter | Resonant filter. Type: Low pass, High pass, Band pass, Notch, Comb (tuned to Cutoff); HP+LP 12 and HP+LP 24 (a high pass at Cutoff into a low pass at **LP Cut**, 12 or 24 dB per octave); Comb minus (the comb with its feedback inverted); Formant A and Formant B (vowel filters: Cutoff walks through A, E, I, O, U, B for a higher voice). |
 | Delay | Synced echoes with feedback: Normal, Ping-pong or Tape. It keeps the dry sound: the block's level is the send. |
 | Ring | A ring modulator, its oscillator spread across the sides. |
 | Flanger | A swept short delay, as a flanger or a chorus. |
 | Phaser | 4 to 12 swept all-pass stages around a centre. |
 | Filter Pattern | A resonant filter stepping through one of twelve 16-step cutoff patterns on the grid. |
 | Reactor | A transient starts a loop of what follows it, played a number of times. |
+| Stretch | Time stretch: the sound from where the block starts, played Amount times slower (1x to 8x) at its own pitch, in grains of size Grain; Pitch transposes; it starts again from the present every Loop. |
+| Varispeed | Tape varispeed: the speed goes from normal to Speed (25-200 %) over Ramp, with the shape Curve; pitch and time move together; it starts again from the present every Loop. |
+| Pitch | Pitch shift that keeps the length: Semi (semitones, +12 when chosen) and Fine (cents). |
+| Freeze | Holds the spectrum of a moment and captures a new one every Refresh; Diffuse, and Glide from one capture to the next. |
+| Smear | Every frequency rings on for Time (0.05 to 8 s), with Blur and Diffuse. |
+| Scatter | Bands of the spectrum are taken from earlier moments (up to Range back), drawn again every Rate; Amount of the bands move, Width sets their size. |
+| Spread | Places the frequencies across the stereo image: Width, Bands, Motion (Hz), Decorrelate. |
+| Twist | Moves every frequency, by Shift (-2000 to +2000 Hz) and by a ratio (Stretch). |
+| Cascade | Echoes (Time, Feedback), each moved in pitch again by Step; with Sweep the highs come later. |
+| Corrupt | The damage of a poor codec and a poor line: Crush, Holes, Loss (lost packets of length Rate). |
 
-Repeat, Reverser, Slicer, Tape, Grain and Reactor take their sound from a recording: the loop (LP) or the
-live input (LV), as the slot's source says. The others process the sound coming down the chain. The slots
-run in order, 1 to 8, each one on what the one before gave.
+
+Repeat, Reverser, Slicer, Tape, Grain, Reactor, Stretch and Varispeed take their sound from a recording: the
+loop (LP) or the live input (LV), as the slot's source says. The others process the sound coming down the
+chain. The slots run in order, 1 to 8, each one on what the one before gave.
+
+Freeze, Smear, Scatter, Spread, Twist, Cascade and Corrupt work on the spectrum, in frames of about 21 ms at
+48 kHz (23 ms at 44.1 kHz). While a slot plays one of them, its output, the dry part included, comes out one
+frame late.
+
+Patches saved before 2.7.19 keep their Drive curve and Filter type, and sound the same.
 
 ## Scenes and morph
 - There are eight scenes. A scene holds the pattern (the lanes, the seed), the grid and length, and for each
@@ -136,7 +153,7 @@ run in order, 1 to 8, each one on what the one before gave.
 | MORPH | 0-100 % | From the scene playing to scene B. |
 | MIX | 0-100 % | How much of the remix, with the mix law. Default 100 %. |
 | IN/OUT | Out / In | Latching: brings the remix in. |
-| FX 1-8 | Off and 15 effects | The effect of each slot, in the scene playing. Choosing an effect sets its settings to their defaults. |
+| FX 1-8 | Off and 25 effects | The effect of each slot, in the scene playing. Choosing an effect sets its settings to their defaults. |
 | PUNCH 1-8 | 0-100 % | Above 2 %, the slot plays with this as its wet mix, over its lane. |
 
 ## Inputs
@@ -230,3 +247,4 @@ Three reminder lines about the lane gestures close the menu.
 - **Bypass**: IN L and IN R go straight to OUT L and OUT R.
 - **Where it comes from**: the effects, the lanes, the Chance lane, ratchets and probabilities are those of
   Mangle, Bidoo's glitch plug-in, through the shared bidoo-dsp library.
+- **Scenes on the clock** (since 2.7.14): while SCENE is patched, the module's grid runs 4 samples (0.08 ms at 48 kHz) late against its audio, so a scene sent on the clock is taken on that clock. CAPTURE, IN/OUT and pad changes follow that grid; BAR stays on the clock. Unpatched, nothing changes.
